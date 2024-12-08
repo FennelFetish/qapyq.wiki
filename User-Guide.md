@@ -106,3 +106,64 @@ Scaling and rotating are performed in a single transformation to minimize qualit
 - JPEG is a lossy format. Quality is set to maximum and chroma subsampling is disabled.
 
 PNG and WEBP support transparency (alpha channel).
+
+
+# Auxiliary Windows
+
+qapyq's interface is split into multiple windows which can be placed on multiple monitors.<br/>
+These windows all depend on the currently loaded and displayed image in the Main Window. When the image is changed, so does the content in the auxiliary windows.
+
+## Gallery
+
+The Gallery Window shows thumbnails of the currently loaded images. The images listed in the Gallery are the files that will be processed with the Batch Window. <br/>
+When a thumbnail is clicked in the gallery, it will be loaded into the Main Window.
+
+The thumbnails are generated when opening the Gallery, or when new files or folders are loaded. They are kept only in memory and are not cached to disk.
+
+These icons can appear on the thumbnails. They show the status and availability of the respective data:
+- Caption
+    - White if caption file exists. Red when changed. Green when changed and saved.
+- Mask
+    - White if mask exists. Red when changed. Green when changed and saved.
+- Crop State
+    - Green if the image was cropped and saved.
+
+> [!NOTE]
+> The icons are inconsistent and need to be improved. Don't rely on them.
+
+
+## Batch
+
+The Batch Window provides different ways to process all the loaded files at once. The files which are processed are the same as those listed in the Gallery.
+
+### Batch Caption
+A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/Captioning)
+
+- Caption
+    - Generate new captions and tags and save them in a .json file.
+- Rules
+    - Load existing tags from the .json file and transform them using pre-defined rules.
+    - Use the Caption Window to define the rules.
+        - Save the rules to a file and load them in the Batch Window Rules tab.
+        - Or load the rules from the Caption Window directly.
+- Transform
+    - Send prompts to a LLM to transform existing captions.
+    - Use variables in the prompt template to load existing captions or tags from the .json files.
+- Apply
+    - Save entries from the .json file in a .txt file.
+
+### Batch Image Editing
+- Scale
+    - Resize images to new dimensions.
+- Mask
+    - Run macros to generate masks.
+    - To create macros, use the Mask Tool and record your operations.
+- Crop
+    - Run macros and use the generated mask to define crop regions.
+    - The size of the cropped images will match the closest entry in the list of Target Size Buckets.
+
+
+## Caption
+The Caption Window allows manually creating and editing captions.
+
+A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/Captioning)
