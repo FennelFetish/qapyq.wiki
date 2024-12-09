@@ -159,6 +159,9 @@ When saving images, the destination path can be set in two ways:
 2. Dialog
     - Ask for the save location each time.
 
+The default export path can be changed in the `qapyq_config.json` file using the `path_export` setting.<br/>
+When using a relative path in the template, it will be based on this setting.
+
 ## Image Quality
 Scaling and rotating are performed in a single transformation to minimize quality loss. Interpolation is only applied once.
 
