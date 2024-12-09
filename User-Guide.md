@@ -82,6 +82,10 @@ This tool is for creating and editing greyscale masks for the loaded image. The 
 
 Upon loading or changing the image, it attempts to load an existing mask using the defined path template.
 
+Changes to all the mask's layers and their history are kept in memory even when selecting another image. Although the history is compressed, this may still consume a significant amount of RAM.<br/>
+Reloading the folder will clear the cached masks and history.
+
+
 ### Operations
 The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
 * Brush
