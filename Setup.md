@@ -45,6 +45,7 @@ Installing those requires downgrading torch and CUDA versions and may have to be
 * InternVL2 doesn't follow system prompts well.
 * InternVL2-26B couldn't see the images and only wrote about its hallucinations.
 * Qwen2VL raises out-of-memory error when visual layers are offloaded to CPU, or when describing very large images.
+* The onnx version of RMBG-2.0 issued warnings and was very slow. The transformers version works well.
 
 ## Example Configuration
 
