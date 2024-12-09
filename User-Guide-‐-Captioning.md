@@ -21,18 +21,16 @@ Edited captions are kept in memory even when another image is selected. However,
 
 ### Saving
 When the save button is clicked, the current text is saved either:
-
-- To a `.txt` file with the same name as the image, in the same folder.
-- Or a named entry in the `.json` file.
+* To a `.txt` file with the same name as the image, in the same folder.
+* Or a named entry in the `.json` file.
 
 The destination can be selected in the Settings tab.
 
 ### Icons in Gallery
 The Gallery Window shows little icons for the caption state:
-
-- A white icon means that a `.txt` file exists.
-- A red icon means that the caption was edited but hasn't been saved yet.
-- With a green icon, the caption was edited and saved.
+* A white icon means that a `.txt` file exists.
+* A red icon means that the caption was edited but hasn't been saved yet.
+* With a green icon, the caption was edited and saved.
 
 
 ## Settings Tab
@@ -45,11 +43,11 @@ For `.json` entries you also have to specify a name. The stored caption can late
 ### Rules
 When clicking the `Apply Rules` button at the bottom of the window, it will apply the settings here to the current caption. The groups described in the next chapter are also part of the rules.
 
-- Prefix is added in the front.
-- Suffix is added at the end.
-- Duplicate tags are removed (if selected).
-- Banned tags are removed.
-- Tags are sorted by groups.
+* Prefix is added in the front.
+* Suffix is added at the end.
+* Duplicate tags are removed (if selected).
+* Banned tags are removed.
+* Tags are sorted by groups.
 
 #### Banned Tags
 To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
@@ -57,10 +55,10 @@ You can also drag bubbles into the text field.
 
 #### Auto Apply Rules
 With `Auto apply rules` enabled, the rules are automatically applied when:
-- A different image is selected
-- Tags are inserted
-- Groups are edited
-- Caption is generated
+* A different image is selected
+* Tags are inserted
+* Groups are edited
+* Caption is generated
 
 #### Save and Load Rules
 When saving, all the current rules and groups are written into a `.json` file.
@@ -70,12 +68,12 @@ These rule sets can be loaded here in the Caption Window. Or loaded in the Batch
 
 ## Groups Tab
 The groups serve two purposes:
-- They define the sorting order of tags when rules are applied.
-- Click on them to quickly add a tag to the caption.
+* They define the sorting order of tags when rules are applied.
+* Click on them to quickly add a tag to the caption.
 
 Add tags to groups by either:
-- Dragging a bubble into a group.
-- Or by clicking the `Add Caption` button after putting the text cursor on the respective tag.
+* Dragging a bubble into a group.
+* Or by clicking the `Add Caption` button after putting the text cursor on the respective tag.
 
 Edit the text of an existing group-tag by right-clicking on it.
 
