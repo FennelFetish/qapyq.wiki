@@ -78,9 +78,68 @@ The different scaling modes define the target size based on the original image s
 
 
 ## Mask Tool
-Edit Masks.
+This tool is for creating and editing greyscale masks for the loaded image. The mask can consist of up to 4 layers which are exported as the RGBA channels of the resulting image.
 
-TBD
+### Operations
+The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
+* Brush
+  - Draw brush strokes while holding left mouse button.
+  - Erase while holding right mouse button.
+  - Adjust brush size with mouse wheel. Hold `SHIFT` to adjust in steps of 10.
+  - Supports pressure-sensitive pens and graphics tablets (pressure adjusts color).
+* Flood Fill
+  - Fill region with the selected color (left click).
+  - Fill region with black (right click).
+* Clear
+  - Reset whole layer to the selected color (left click).
+  - Reset to the inverse of the selected color (right lick).
+* Invert
+* Threshold
+  - Pixels above the selected color are set to 1.0.
+  - Pixels below the selected color are set to 0.0.
+* Normalize
+  - The range of values is adjusted to fit into the selected min and max color.
+* Morphology
+  - Grow (dilate), Shrink (erode), Close Holes (closing), Open Gaps (opening)
+  - The border setting defines how pixels outside the image are interpreted.
+    - Reflect: `fedcba|abcdefgh|hgfedcb`
+    - Replicate: `aaaaaa|abcdefgh|hhhhhhh`
+    - Const Black / Const White treasts outside pixels as 0.0 and 1.0, respectively.
+* Gaussian Blur
+  - Softens the layer
+  - Direction "outwards" keeps bright pixels bright
+  - Direction "inwards" keeps dark pixels dark
+* Blend Layers
+  - Blends another layer into the currently active layer.
+  - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
+    - The exception is "Subtract", which subtract the source layer from the active layer.
+* Run Macro
+  - Replay a previously recorded macro.
+* Detect
+  - Run a model that detects boxes (e.g. face detection).
+* Segment
+  - Run a model that segments the image with pixel-accuracy (e.g. masks foreground and removes background).
+
+### History
+A history of operations is kept per layer.<br/>
+When the history is spun back and a new operation is applied, the following history entries are deleted.
+
+Up to 20 steps can be undone. The maximum history length can be configured in `qapyq_config.json` by changing the `mask_history_size` setting.
+
+### Macro Recording
+Macros are sets of operations and the basis for Batch Masking and Cropping.
+
+After clicking the `Start Recording` button, all subsequent operations are recorded into a macro.<br/>
+Clicking "Stop & Save" will open a file save dialog to name the macro. This file name will also be the display name.
+
+Macros must be saved in the `qapyq/user/mask-macros/` folder (or subfolders) to be available for selection.
+
+Adding, deleting and changing layers are also recorded. Combined with the "Blend Layers" operation, this allows for powerful computations.<br/>
+Be careful with the amount of expected input layers. If you start recording with more than one layer, the macro might not work properly with Batch Masking/Cropping.
+
+It is currently not possible to record the "Run Macro" operation into a macro.
+
+
 
 # Image Export
 ## Path Settings
