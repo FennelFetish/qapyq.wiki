@@ -44,6 +44,7 @@ Installing those requires downgrading torch and CUDA versions and may have to be
 * For Ovis-1.6 to run multiple times, I had to make these changes to the model's code: [GitHub Issue](https://github.com/AIDC-AI/Ovis/issues/31#issuecomment-2395469771)
 * InternVL2 doesn't follow system prompts well.
 * InternVL2-26B couldn't see the images and only wrote about its hallucinations.
+* Qwen2VL raises out-of-memory error when visual layers are offloaded to CPU, or when describing very large images.
 
 ## Example Configuration
 
