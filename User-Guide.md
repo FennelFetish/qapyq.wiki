@@ -104,15 +104,15 @@ The following operations are provided for editing. If not specified, a left or r
   - The border setting defines how pixels outside the image are interpreted.
     - Reflect: `fedcba|abcdefgh|hgfedcb`
     - Replicate: `aaaaaa|abcdefgh|hhhhhhh`
-    - Const Black / Const White treasts outside pixels as 0.0 and 1.0, respectively.
+    - Const Black / Const White treats outside pixels as 0.0 and 1.0, respectively.
 * Gaussian Blur
   - Softens the layer
-  - Direction "outwards" keeps bright pixels bright
-  - Direction "inwards" keeps dark pixels dark
+  - Direction "outwards" keeps bright pixels bright.
+  - Direction "inwards" keeps dark pixels dark.
 * Blend Layers
   - Blends another layer into the currently active layer.
   - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
-    - The exception is "Subtract", which subtract the source layer from the active layer.
+    - The exception is "Subtract", which subtracts the source layer from the active layer.
 * Run Macro
   - Replay a previously recorded macro.
 * Detect
@@ -127,12 +127,13 @@ When the history is spun back and a new operation is applied, the following hist
 Up to 20 steps can be undone. The maximum history length can be configured in `qapyq_config.json` by changing the `mask_history_size` setting.
 
 ### Macro Recording
-Macros are sets of operations and the basis for Batch Masking and Cropping.
+Macros are sets of operations that describe how a mask is formed. They serve as the foundation for Batch Masking and Cropping.
 
 After clicking the `Start Recording` button, all subsequent operations are recorded into a macro.<br/>
-Clicking "Stop & Save" will open a file save dialog to name the macro. This file name will also be the display name.
+Clicking "Stop & Save" will open a file save dialog to name the macro. This file name will also be the display name.<br/>
+When the save dialog is cancelled, the recording is paused and can be continued.
 
-Macros must be saved in the `qapyq/user/mask-macros/` folder (or subfolders) to be available for selection.
+Macros must be saved in the `qapyq/user/mask-macros/` folder (or subfolders) to be available for selection.<br/>
 
 Adding, deleting and changing layers are also recorded. Combined with the "Blend Layers" operation, this allows for powerful computations.<br/>
 Be careful with the amount of expected input layers. If you start recording with more than one layer, the macro might not work properly with Batch Masking/Cropping.
