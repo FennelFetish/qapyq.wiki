@@ -19,7 +19,7 @@ The current caption is shown in the text field in the bottom half of the window.
 
 Edited captions are kept in memory even when another image is selected. However, when another file or directory is loaded, changes are lost!
 
-#### Saving
+### Saving
 When the save button is clicked, the current text is saved either:
 
 - To a `.txt` file with the same name as the image, in the same folder.
@@ -27,7 +27,7 @@ When the save button is clicked, the current text is saved either:
 
 The destination can be selected in the Settings tab.
 
-#### Icons in Gallery
+### Icons in Gallery
 The Gallery Window shows little icons for the caption state:
 
 - A white icon means that a `.txt` file exists.
@@ -36,9 +36,36 @@ The Gallery Window shows little icons for the caption state:
 
 
 ## Settings Tab
+
+### Source and Destination
 At the top, select where to load the captions from, and where to save them to (`.txt` or `.json` file).
 
+For `.json` entries you also have to specify a name. The stored caption can later be referenced in templates using this name (e.g. `{{tags.name}}`).
 
+### Rules
+When clicking the `Apply Rules` button at the bottom of the window, it will apply the settings here to the current caption. The groups described in the next chapter are also part of the rules.
+
+- Prefix is added in the front.
+- Suffix is added at the end.
+- Duplicate tags are removed (if selected).
+- Banned tags are removed.
+- Tags are sorted by groups.
+
+#### Banned Tags
+To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
+You can also drag bubbles into the text field.
+
+#### Auto Apply Rules
+With `Auto apply rules` enabled, the rules are automatically applied when:
+- A different image is selected
+- Tags are inserted
+- Groups are edited
+- Caption is generated
+
+#### Save and Load Rules
+When saving, all the current rules and groups are written into a `.json` file.
+
+These rule sets can be loaded here in the Caption Window. Or loaded in the Batch Window (Rules tab) to apply them to all files.
 
 ## Groups Tab
 In the `Groups` tab, add tags to groups by either dragging a bubble into a group, or by clicking the "Add Caption" button after putting the text cursor on the respective tag.
