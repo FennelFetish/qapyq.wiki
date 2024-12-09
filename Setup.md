@@ -16,6 +16,13 @@ If the setup scripts didn't work for you, but you manually got it running, pleas
 You can open files or folders directly in qapyq by associating the file types with the respective run script in your OS.<br/>
 For shortcuts, icons are available in the `qapyq/res` folder.
 
+### Update
+If git was used to clone the repository, simply use `git pull` to update.
+
+If the repository was downloaded as a zip archive, download it again and replace the installed files.
+
+New dependencies may be added. If the program crashes or fails to start, run the setup script again to install the missing packages.
+
 
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
