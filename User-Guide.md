@@ -78,7 +78,9 @@ The different scaling modes define the target size based on the original image s
 
 
 ## Mask Tool
-This tool is for creating and editing greyscale masks for the loaded image. The mask can consist of up to 4 layers which are exported as the RGBA channels of the resulting image.
+This tool is for creating and editing greyscale masks for the loaded image. The mask can consist of up to 4 layers, which are exported as the RGBA channels of the resulting image.
+
+Upon loading or changing the image, it attempts to load an existing mask using the defined path template.
 
 ### Operations
 The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
