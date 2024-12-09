@@ -1,7 +1,44 @@
+# Captions in Text Files vs JSON Files
+
+The AI training software (OneTrainer, kohya scripts, etc.) usually expects captions for each image in a `.txt` file in the same folder and with the same name as the image.
+
+One of qapyq's key concepts is saving the captions to intermediate `.json` files. These are structured text files that allow saving multiple captions and other data per image, acting like a small database for each image.
+
+When trying out training with different sets of captions, the contents of the `.txt` files can quickly be replaced with entries from the `.json` files. The old captions are not lost, as they remain in the `.json` files.
+
+Additionally, different captioning models might recognize different aspects on images. The `.json` files can store all versions, enabling us to inspect the differences. Afterwards, an LLM can summarize all captions into one, leveraging each model's strengths.
+
+JSON files can be read and edited with any text editor.
+
+
 # Caption Window
 
+The Caption Window allows manual editing of captions. It works best with lists of comma-separated tags.
+
+The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).
+
+Edited captions are kept in memory even when another image is selected. However, when another file or directory is loaded, changes are lost!
+
+#### Saving
+When the save button is clicked, the current text is saved either:
+
+- To a `.txt` file with the same name as the image, in the same folder.
+- Or a named entry in the `.json` file.
+
+The destination can be selected in the Settings tab.
+
+#### Icons in Gallery
+The Gallery Window shows little icons for the caption state:
+
+- A white icon means that a `.txt` file exists.
+- A red icon means that the caption was edited but hasn't been saved yet.
+- With a green icon, the caption was edited and saved.
+
+
 ## Settings Tab
-TBD
+At the top, select where to load the captions from, and where to save them to (`.txt` or `.json` file).
+
+
 
 ## Groups Tab
 In the `Groups` tab, add tags to groups by either dragging a bubble into a group, or by clicking the "Add Caption" button after putting the text cursor on the respective tag.
@@ -11,20 +48,6 @@ To remove a tag from the group, drag it into the trash bin below the groups.<br/
 Alternatively, when renaming a tag to an empty name, the tag is also removed from the group.
 
 Click on a tag inside a group to append it to the text.
-Reorder existing tags by dragging the bubbles with the mouse.
-
-When the save button is clicked, the current text is saved to a `.txt` file with the same name as the image, in the same folder.
-Edited captions are kept in memory even when another image is selected. However, when another file or directory is loaded, changes are lost!
-
-The Gallery Window shows little icons for the caption state:
-- A white icon means that a `.txt` file exists.
-- A red icon means that the caption was edited but hasn't been saved yet.
-- With a green icon, the caption was edited and saved.
-
-
-> [!NOTE]
-> The caption is loaded from and saved to the `.txt` file directly,
-> unlike the Batch Window that saves captions to a `.json` file instead.
 
 
 # Batch Window
