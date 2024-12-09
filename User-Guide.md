@@ -137,7 +137,7 @@ These icons can appear on the thumbnails. They show the status and availability 
 The Batch Window provides different ways to process all the loaded files at once. The files which are processed are the same as those listed in the Gallery.
 
 ### Batch Caption
-A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/Captioning)
+A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning)
 
 - Caption
     - Generate new captions and tags and save them in a .json file.
@@ -166,4 +166,4 @@ A more detailed guide for captioning can be found here: [Captioning](https://git
 ## Caption
 The Caption Window allows manually creating and editing captions.
 
-A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/Captioning)
+A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning)
