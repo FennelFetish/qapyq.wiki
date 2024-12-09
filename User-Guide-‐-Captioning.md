@@ -65,16 +65,24 @@ With `Auto apply rules` enabled, the rules are automatically applied when:
 #### Save and Load Rules
 When saving, all the current rules and groups are written into a `.json` file.
 
-These rule sets can be loaded here in the Caption Window. Or loaded in the Batch Window (Rules tab) to apply them to all files.
+These rule sets can be loaded here in the Caption Window. Or loaded in the Batch Window (Rules tab) and applied to all files.
+
 
 ## Groups Tab
-In the `Groups` tab, add tags to groups by either dragging a bubble into a group, or by clicking the "Add Caption" button after putting the text cursor on the respective tag.
+The groups serve two purposes:
+- They define the sorting order of tags when rules are applied.
+- Click on them to quickly add a tag to the caption.
 
-Edit the text of an existing tag by right-clicking on it. Reorder tags inside a group or move them between groups by dragging them around.<br/>
-To remove a tag from the group, drag it into the trash bin below the groups.<br/>
+Add tags to groups by either:
+- Dragging a bubble into a group.
+- Or by clicking the `Add Caption` button after putting the text cursor on the respective tag.
+
+Edit the text of an existing group-tag by right-clicking on it.
+
+Reorder tags inside a group or move them between groups by dragging them around.
+
+To remove a tag from a group, drag it into one of the two trash bins below the groups.<br/>
 Alternatively, when renaming a tag to an empty name, the tag is also removed from the group.
-
-Click on a tag inside a group to append it to the text.
 
 
 # Batch Window
@@ -137,7 +145,10 @@ In the Batch Window, you can define prompt and save formats using templates. Con
 | `{{prompts.X}}` | Prompt that was used to generate caption `X` |
 | `{{tags.X}}` | Tags that were stored with name `X` |
 | `{{path}}` | Full path of the image |
+| `{{path.ext}}` | Full path of the image with extension |
 | `{{name}}` | File name of the image |
+| `{{name.ext}}` | File name of the image with extension |
 | `{{folder}}` | Folder name of the image |
+| `{{folder-1}}` | Parent folder 1 (or 2, 3...) |
 
 Variables are highlighted in different colors, and the preview shows the replacement text in the same color.
