@@ -40,6 +40,31 @@ Models need to be downloaded manually from https://huggingface.co.
 These should work, but the required packages are not installed by default.
 Installing those requires downgrading torch and CUDA versions and may have to be built from source.
 
+## Configuration
+
+### Caption / LLM
+These models may require a great amount of video memory (VRAM). To reduce VRAM usage, you can enable quantization and/or load layers into your normal RAM.
+
+The available quantization options can compress the model's weights to 4 or 8 bits. This will reduce the quality of the output, though quantized large models might still perform better than smaller models. The inference speed with quantization depends on hardware support.
+
+The Model Settings allow to specify the number of layers that should be loaded into the GPU's VRAM. `-1` means all layers. The number of layers are different for each model.
+
+Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM on the GPU and offload some visual layers to the CPU first.
+
+### Tags
+
+These models output all the known tags together with a confidence score. The `threshold` setting defines how to filter the tags: Only tags with a confidence score above the threshold are kept.
+
+If your results contain lots of inaccurate tags, try raising the threshold a bit. If you want to include more uncertain tags, lower the threshold.
+
+### Mask
+
+Some models, like YOLO detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.
+
+Often, we're only interested in a few of the classes. Put these classes into the text box and separate them with comma. You can create presets using the same model, but for different classes.<br/>
+If the text box is empty, all detections are added to the mask.
+
+
 ## Known Issues
 * For Ovis-1.6 to run multiple times, I had to make these changes to the model's code: [GitHub Issue](https://github.com/AIDC-AI/Ovis/issues/31#issuecomment-2395469771)
 * InternVL2 doesn't follow system prompts well.
@@ -51,7 +76,7 @@ Installing those requires downgrading torch and CUDA versions and may have to be
 
 ### Model Settings for 24GB VRAM
 
-Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM on the GPU and offload some visual layers to the CPU first.
+
 
 | Model | Quantization | LLM GPU Layers | Visual GPU Layers |
 | ----- | ------------ | -------------- | ----------------- |
