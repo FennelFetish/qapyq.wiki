@@ -10,6 +10,6 @@
 
 ![Apply sorting and filtering rules](https://www.alchemists.ch/qapyq/rules.gif)
 
-![Draw masks manually or apply automatic detection and segmentation](https://www.alchemists.ch/qapyq/mask.gif)
+![Draw masks manually or apply automatic detection and segmentation](https://www.alchemists.ch/qapyq/mask-2.gif)
 
 ![Create masks and record operations into macros, which serve as basis for automated cropping.](https://www.alchemists.ch/qapyq/macro.jpg)
