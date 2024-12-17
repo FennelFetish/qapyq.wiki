@@ -71,7 +71,7 @@ The different scaling modes define the target size based on the original image s
 - Fixed
   - Scale to exactly this size. May change aspect ratio.
 - Fixed Width/Height
-  - Scale to a fixed width/heigh and calculate the other side based on aspect ratio.
+  - Scale to a fixed width/height and calculate the other side based on aspect ratio.
 - Fixed Smaller/Larger Side
   - The shorter/longer side is set to the specified length. The other side is calculated based on the aspect ratio.
 - Factor
