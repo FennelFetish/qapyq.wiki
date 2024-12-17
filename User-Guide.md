@@ -20,8 +20,15 @@ For example, the Crop Tool uses the mouse wheel for adjusting the crop region in
 
 In these cases, you can hold `CTRL` to switch back to zooming and panning.
 
+To navigate between images, press the `LEFT` or `RIGHT` arrow key, or the forward/backward mouse button.<br/>
+Pressing the `UP` and `DOWN` arrow keys will navigate to the next or previous folder.
 
 # Tools
+
+## Slideshow Tool
+In this viewing mode you can navigate through images with the mouse wheel.
+
+Press `SPACE` to start or pause the automatic image changing.
 
 ## Measure Tool
 1. Right click starts and freezes the measurement.
