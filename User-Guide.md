@@ -53,16 +53,15 @@ Load a second image
 3. Use the mouse to select the crop region.
 4. Press the left mouse button **twice**.
     - The first click fixes the selection, the second click confirms it.
-    - To reset the selection, right click anywhere or left click outside of the selected region.
+    - To reset the selection, left click outside of the selected region, or use the "Reset Selection" option in the context menu.
     - A green flash effect confirms that the export has started.
-
 
 Adjust the selection size with the mouse wheel:
   - Hold `SHIFT` to adjust in 1px steps.
   - Hold `CTRL` to pan and zoom.
 
-Target size presets can be edited in the Batch Window under the Batch Crop tab (Target Size Buckets).<br/>
-Currently, the application needs to be restarted for the updated size presets to appear in the Crop Tool.
+Pressing the right mouse button will open a context menu for quick access to size presets.<br/>
+Target size presets can be edited in the Batch Window under the Batch Crop tab (Target Size Buckets).
 
 
 ## Scale Tool
