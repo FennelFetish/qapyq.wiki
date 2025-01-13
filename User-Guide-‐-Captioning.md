@@ -135,13 +135,14 @@ As shown in this example, these prompts also can have names.
 
 
 # Templates
-In the Batch Window, you can define prompt and save formats using templates. Contents from the `.json` file can be referenced with these variables:
+In the Batch Window, you can define prompt and save formats using templates. Contents from the `.json` or `.txt` file can be referenced with these variables:
 
 | Variable | Replaced with |
 | -------- | -------- |
 | `{{captions.X}}` | Caption that was stored with name `X` |
 | `{{prompts.X}}` | Prompt that was used to generate caption `X` |
 | `{{tags.X}}` | Tags that were stored with name `X` |
+| `{{text}}` | Text from .txt file |
 | `{{path}}` | Full path of the image |
 | `{{path.ext}}` | Full path of the image with extension |
 | `{{name}}` | File name of the image |
