@@ -138,6 +138,7 @@ Result: `black denim pants`, `short blue hair`, `hair bun`, `striped pants`
 Note how `striped pants` was not included in the resulting tag because it is not part of the group.<br>
 `hair bun` was not included because the last word is different.
 
+Yes, it's a bit tedious to setup the groups for all kinds of colors and combinations. I might add wildcards in the future. For now, the list of tags in the Stats Window and a filter can help. There, you can right-click on a tag and add it to a group.
 
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
