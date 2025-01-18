@@ -116,6 +116,28 @@ Reorder tags inside a group or move them between groups by dragging them around.
 
 You can reorder the groups themselves by using the drag handle on the far left of each group and dragging it to its new place.
 
+### Mutual Exclusive
+When "Mutual Exclusive" is enabled, only one of the tags can be present in the caption. This rule is applied before sorting, meaning it will keep the last tag that occurs in the caption.
+
+This is useful for correcting colors for example.<br>
+Group with tags: `blue eyes`, `green eyes`, `brown eyes`, Mutually Exclusive enabled<br>
+When the caption is `green eyes, brown eyes`, it will keep only the last one: `brown eyes`
+
+When "Auto Apply" is enabled, this effectively becomes a switch where the previous color is replaced by the newly selected color.
+
+### Combine Tags
+When "Combine Tags" is enabled, it will try to merge the tags of the group into one tag. This rule is applied after sorting, so the order inside the group defines the order of words in the resulting tag (when sorting is enabled).
+
+It will only combine tags that have the same last word.
+
+Example:<br>
+Group with tags: `black pants`, `denim pants`, `short hair`, `blue hair`, `hair bun`, Combine Tags enabled<br>
+Original caption: `blue hair`, `hair bun`, `denim pants`, `striped pants`, `black pants`, `short hair`<br>
+Result: `black denim pants`, `short blue hair`, `hair bun`, `striped pants`
+
+Note how `striped pants` was not included in the resulting tag because it is not part of the group.<br>
+`hair bun` was not included because the last word is different.
+
 
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
