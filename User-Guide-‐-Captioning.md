@@ -17,15 +17,20 @@ The Caption Window allows manual editing of captions. It works best with lists o
 
 The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).
 
+The Caption Window can also be used to define rules for the automatic modification of tags.
+
+## Loading and Saving Captions
+At the bottom right of the window, select where to load the captions from, and where to save them to. You can select either:
+* A `.txt` file with the same name as the image, in the same folder.
+* A named entry in the `.json` file.
+
+For `.json` entries you also have to specify a name. The stored caption can later be referenced in templates using this name (e.g. `{{tags.name}}`).
+
+### Saving
 The save button turns red when a caption is edited, indicating that the displayed text hasn't been saved yet.<br>
 Edited captions are kept in memory even when another image is selected. However, **when a new file or directory is loaded, changes are lost!**
 
-### Saving
-When `Ctrl+S` is pressed while the Caption Window is focused, or the save button is clicked, the current text is saved either:
-* To a `.txt` file with the same name as the image, in the same folder.
-* Or a named entry in the `.json` file.
-
-The destination can be selected in the Settings tab.
+When `Ctrl+S` is pressed while the Caption Window is focused, or the save button is clicked, the current text is saved to the selected destination.
 
 ### Icons in Gallery
 The Gallery Window shows little icons for the caption state:
@@ -34,43 +39,69 @@ The Gallery Window shows little icons for the caption state:
 * With a green icon, the caption was edited and saved.
 
 
-## Settings Tab
+## Rules
 
-### Source and Destination
-At the top, select where to load the captions from, and where to save them to (`.txt` or `.json` file).
+When clicking the `Apply Rules` button at the bottom of the window, it will apply the current rules to the current caption. The groups described in the next chapter are also part of the rules.
 
-For `.json` entries you also have to specify a name. The stored caption can later be referenced in templates using this name (e.g. `{{tags.name}}`).
+The rules are applied in this order:
+1. Full text search and replace
+2. Mutually exclusive tags are removed (as specified in the groups).
+3. Banned tags are removed.
+4. Duplicate tags and subsets are removed (if selected).
+5. Tags are sorted by groups (if selected).
+6. Tags are combined (as specified in the groups).
+7. Prefix is added in the front.
+8. Suffix is added at the end.
 
-### Rules
-When clicking the `Apply Rules` button at the bottom of the window, it will apply the settings here to the current caption. The groups described in the next chapter are also part of the rules.
 
-* Prefix is added in the front.
-* Suffix is added at the end.
-* Duplicate tags are removed (if selected).
-* Banned tags are removed.
-* Tags are sorted by groups.
+### Search and Replace
+Enter your search text in the left cell of the table, and the replacement text in the right cell. After adding an entry, a new row will appear.<br>
+To delete text from the caption, leave the replacement text empty. You might need to include space characters in the search pattern.
 
-#### Banned Tags
+The search patterns support regex and they are matched against the full text of the caption. This is relevant only for advanced regex patterns, as they may match across separators/punctuation. Referencing parts of the pattern in the replacement text is currently not supported.
+
+The order in which the processing happens is defined by the order in which the patterns are added, and currently there's no way to change that order through the GUI (it can be changed in the .json file after saving the rules). As the list is sorted alphabetically, the GUI might display it in the wrong order.
+
+
+### Banned Tags
 To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
-You can also drag bubbles into the text field.
+You can also drag bubbles into the area for the banned tags.
 
-#### Auto Apply Rules
-With `Auto apply rules` enabled, the rules are automatically applied when:
+The banned tags are sorted alphabetically.
+
+### Subsets
+A tag is considered a subset if all its words also appear in another, longer tag.
+
+Example: `bamboo`, `forest`, `bamboo forest` becomes `bamboo forest` only.<br>
+`bamboo` and `forest` are removed because they are subsets of `bamboo forest`.
+
+When tags are combined because "Combine Tags" is enabled in groups, and a new tag is added that is also part of that group, the "Remove Subsets" rule will remove the new tag because its words already exist in the combined tag.<br>
+For example: When `black pants` and `denim pants` were combined into `black denim pants`, and another `black pants` tag is added to the caption, the new tag is considered a subset of `black denim pants` and is consequently removed.
+
+The order of words doesn't matter. In the example above, `denim black` would also be removed.
+
+### Auto Apply Rules
+With `Auto Apply` enabled (next to the "Apply Rules" button), the rules are automatically applied when:
 * A different image is selected
 * Tags are inserted
 * Groups are edited
 * Caption is generated
 
-#### Save and Load Rules
+### Save and Load Rules
+Access save and load options via the burger menu in the bottom left corner of the Caption Window.<br>
+The current set of rules can also be saved as the defaults. These default rules are automatically loaded when qapyq starts or a new tab is opened.
+
 When saving, all the current rules and groups are written into a `.json` file.
 
 These rule sets can be loaded here in the Caption Window. Or loaded in the Batch Window (Rules tab) and applied to all files.
 
 
-## Groups Tab
-The groups serve two purposes:
-* They define the sorting order of tags when rules are applied.
-* Click on them to quickly add a tag to the caption.
+## Groups
+The groups serve multiple purposes:
+* When rules are applied, they
+  - define the sorting order of tags.
+  - define which tags are combined into one.
+* Click on a tag to quickly append it to the caption.
 
 Add tags to groups by either:
 * Dragging a bubble into a group.
@@ -78,10 +109,12 @@ Add tags to groups by either:
 
 Edit the text of an existing group-tag by right-clicking on it.
 
-Reorder tags inside a group or move them between groups by dragging them around.
-
 To remove a tag from a group, drag it into one of the two trash bins below the groups.<br/>
 Alternatively, when renaming a tag to an empty name, the tag is also removed from the group.
+
+Reorder tags inside a group or move them between groups by dragging them around.
+
+You can reorder the groups themselves by using the drag handle on the far left of each group and dragging it to its new place.
 
 
 # Batch Window
