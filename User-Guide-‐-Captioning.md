@@ -17,10 +17,11 @@ The Caption Window allows manual editing of captions. It works best with lists o
 
 The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).
 
-Edited captions are kept in memory even when another image is selected. However, when another file or directory is loaded, changes are lost!
+The save button turns red when a caption is edited, indicating that the displayed text hasn't been saved yet.<br>
+Edited captions are kept in memory even when another image is selected. However, **when a new file or directory is loaded, changes are lost!**
 
 ### Saving
-When the save button is clicked, the current text is saved either:
+When `Ctrl+S` is pressed while the Caption Window is focused, or the save button is clicked, the current text is saved either:
 * To a `.txt` file with the same name as the image, in the same folder.
 * Or a named entry in the `.json` file.
 
