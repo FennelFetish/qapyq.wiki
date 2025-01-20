@@ -144,6 +144,8 @@ Up to 20 steps can be undone. The maximum history length can be configured in `q
 Macros are sets of operations that describe how a mask is formed. They serve as the foundation for Batch Masking and Cropping.
 
 After clicking the `Start Recording` button, all subsequent operations are recorded into a macro.<br/>
+Undoing operations through the history will also remove them from the recording.
+
 Clicking "Stop & Save" will open a file save dialog to name the macro. This file name will also be the display name.<br/>
 When the save dialog is cancelled, the recording is paused and can be continued.
 
