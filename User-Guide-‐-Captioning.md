@@ -162,7 +162,7 @@ Condense all this information into a detailed summary using prose without bullet
 In above example, the name `final` is given to the last answer. The trailing dashes are optional. During batch processing, the answer is saved under this name and can be referenced later using the `{{captions.final}}` variable.
 If no name is specified, the default name (default storage key) is used. When there are duplicate names, an increasing counter is appended.
 
-With correct syntax, separate prompts are displayed in different colors.
+With correct syntax, the separator line is displayed as bold text.
 
 ## Ignore answers
 If the name starts with a `?`, the answer is still part of the conversation, but it's excluded from the output:
