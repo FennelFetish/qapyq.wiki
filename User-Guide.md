@@ -197,13 +197,6 @@ When a thumbnail is clicked in the gallery, the image is loaded into the Main Wi
 
 Thumbnails are generated when opening the Gallery, or when new files or folders are loaded. They are stored only in memory and are not cached to disk.
 
-The Gallery supports two viewing modes, which can be changed at the bottom of the window:
-- Grid View
-- List View with captions
-
-The source of captions in the List View can be selected in the top right corner of the window. After changing the caption source, the captions need to be reloaded by pressing the reload (↻) button.<br>
-This selector has no effect in Grid View.
-
 At the top of the window, the current folder is displayed and updates as you scroll through the Gallery. Clicking on it lists all loaded folders, and selecting a folder scrolls to its respective images.<br>
 The folder paths are shortened: If they have a common root at the beginning, these similar parts are hidden.
 
@@ -217,6 +210,17 @@ These icons can appear on the thumbnails. They show the status and availability 
 
 > [!NOTE]
 > The icons are inconsistent and need to be improved. Don't rely on them.
+
+The Gallery supports two viewing modes, which can be changed at the bottom of the window:
+- Grid View
+- List View with captions
+
+### List View with Captions
+The source and destination of captions in the List View can be selected in the top right corner of the window. After changing the caption source, the captions need to be reloaded by pressing the reload (↻) button.<br>
+This selector has no effect in Grid View.
+
+Captions can be edited in-place. Pressing `Ctrl+S` or the Save button will save the text to the selected destination.<br>
+You can use `Ctrl+PageDown` and `Ctrl+PageUp` to navigate to the next/previous caption.
 
 
 ## Batch
