@@ -5,7 +5,7 @@ Use the toolbar at the top of the Main Window to select tools and toggle windows
 
 ## Main Window
 - Burger menu in top left corner of Main Window:
-  - Shows available keyboard shortcuts.
+  - Shows available keyboard shortcuts (global shortcuts that work in all windows).
   - Use the Model Settings to configure your models.
 - Load image by drag and dropping files or folders into the Main Window.
   - Hold SHIFT while dropping to append files.
@@ -22,6 +22,8 @@ In these cases, you can hold `CTRL` to switch back to zooming and panning.
 
 To navigate between images, press the `LEFT` or `RIGHT` arrow key, or the forward/backward mouse button.<br/>
 Pressing the `UP` and `DOWN` arrow keys will navigate to the next or previous folder.
+
+When another window is focused, like when editing captions in the Gallery's list view, you can change the image with `Ctrl+PageDown` and `Ctrl+PageUp`.
 
 # Tools
 
@@ -104,7 +106,7 @@ The following operations are provided for editing. If not specified, a left or r
   - Fill region with black (right click).
 * Clear
   - Reset whole layer to the selected color (left click).
-  - Reset to the inverse of the selected color (right lick).
+  - Reset to the inverse of the selected color (right click).
 * Invert
 * Threshold
   - Pixels above the selected color are set to 1.0.
@@ -191,9 +193,19 @@ These windows all depend on the currently loaded and displayed image in the Main
 ## Gallery
 
 The Gallery Window shows thumbnails of the currently loaded images. The images listed in the Gallery are the files that will be processed with the Batch Window. <br/>
-When a thumbnail is clicked in the gallery, it will be loaded into the Main Window.
+When a thumbnail is clicked in the gallery, the image is loaded into the Main Window.
 
-The thumbnails are generated when opening the Gallery, or when new files or folders are loaded. They are kept only in memory and are not cached to disk.
+Thumbnails are generated when opening the Gallery, or when new files or folders are loaded. They are stored only in memory and are not cached to disk.
+
+The Gallery supports two viewing modes, which can be changed at the bottom of the window:
+- Grid View
+- List View with captions
+
+The source of captions in the List View can be selected in the top right corner of the window. After changing the caption source, the captions need to be reloaded by pressing the reload (↻) button.<br>
+This selector has no effect in Grid View.
+
+At the top of the window, the current folder is displayed and updates as you scroll through the Gallery. Clicking on it lists all loaded folders, and selecting a folder scrolls to its respective images.<br>
+The folder paths are shortened: If they have a common root at the beginning, these similar parts are hidden.
 
 These icons can appear on the thumbnails. They show the status and availability of the respective data:
 - Caption
