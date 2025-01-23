@@ -137,6 +137,7 @@ The following operations are provided for editing. If not specified, a left or r
   - Sets the whole layer to white if the values are inside the range, to black otherwise.
   - Use this together with "Detect" and "Blend Layers" in macros to, for example, conditionally skip images with multiple people. Or to only process images where the head and feet are detected.
   - All pixel values above 0 will connect regions. If your background is not black, you may need to binarize your mask first using "Threshold".
+  - You can copy the layer with the detections to a new layer (Blend Layers - Add), do the processing there and evaluate the condition, then multiply the result back into the original layer.
 * Run Macro
   - Replay a previously recorded macro.
 * Detect
