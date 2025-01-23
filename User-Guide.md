@@ -127,6 +127,16 @@ The following operations are provided for editing. If not specified, a left or r
   - Blends another layer into the currently active layer.
   - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
     - The exception is "Subtract", which subtracts the source layer from the active layer.
+* Condition: Color Range
+  - Retrieves the minimum and maximum color values from the mask and compares them to the specified range.
+  - Sets the whole layer to white if the values are inside the range.
+  - Sets the whole layer to black otherwise.
+  - Use this in macros to, for example, conditionally invert an empty black input layer to white when some images were manually masked and others were not.
+* Condition: Region Count
+  - Retrieves the number of connected white regions from the mask and compares it to the specified range.
+  - Sets the whole layer to white if the values are inside the range, to black otherwise.
+  - Use this together with "Detect" and "Blend Layers" in macros to, for example, conditionally skip images with multiple people.
+  - All pixel values above 0 will connect regions. If your background is not black, you may need to binarize your mask first using "Threshold".
 * Run Macro
   - Replay a previously recorded macro.
 * Detect
@@ -151,7 +161,7 @@ When the save dialog is cancelled, the recording is paused and can be continued.
 
 Macros must be saved in the `qapyq/user/mask-macros/` folder (or subfolders) to be available for selection.<br/>
 
-Adding, deleting and changing layers are also recorded. Combined with the "Blend Layers" operation, this allows for powerful computations.<br/>
+Adding, deleting and changing layers are also recorded. Combined with the "Blend Layers" and condition operations, this allows for powerful computations.<br/>
 Be careful with the amount of expected input layers. If you start recording with more than one layer, the macro might not work properly with Batch Masking/Cropping.
 
 It is currently not possible to record the "Run Macro" operation into a macro.
