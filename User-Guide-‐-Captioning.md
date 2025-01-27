@@ -206,5 +206,33 @@ In the Batch Window, you can define prompt and save formats using templates. Con
 | `{{name.ext}}` | File name of the image with extension |
 | `{{folder}}` | Folder name of the image |
 | `{{folder-1}}` | Parent folder 1 (or 2, 3...) |
+| `{{folder:/home}}` | Folder hierarchy from `/home` to the image |
 
 Variables are highlighted in different colors, and the preview shows the replacement text in the same color.
+
+## Functions
+You can transform the values of variables by calling functions on them. The functions have a name and they may take arguments. To apply a function, write `#` after the variable name, followed by the function name. Function arguments are separated by `:`.
+
+Since `#` and `:` have a special meaning, avoid using these characters for separators or for storing captions.
+
+| Function | Arguments and Defaults | Description |
+| -------- | --------- | ----------- |
+| `#lower` |  | Converts to lowercase |
+| `#upper` |  | Converts to uppercase |
+| `#strip` |  | Removes whitespace like space and newlines from the beginning and the end. |
+| `#oneline` |  | Removes all line separators and condenses the value to one line. |
+| `#replace` | `search string`, `replacement` | Replaces all occurences of `search string` with `replacement`.<br>The replacement string can be empty. Does not support regex. |
+| `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
+| `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
+| `#join` | `variable`, `separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality#, }}` |
+
+Examples:<br>
+`{{captions.caption#lower}}`<br>
+This will convert the caption to lowercase.
+
+`{{tags.tags#shufflekeep:3}}`<br>
+This will randomize the order of tags while keeping the first 3 tags at the beginning. It uses `, ` as the separator by default.
+<br>
+
+You can chain multiple functions: `{{captions.caption#lower#replace:,:#shufflekeep:1:. }}`<br>
+This will convert the caption to lowercase, remove all commas and shuffle the sentences while keeping the first sentence at the beginning.
