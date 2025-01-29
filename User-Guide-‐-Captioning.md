@@ -224,6 +224,7 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#replace` | `search string`, `replacement` | Replaces all occurences of `search string` with `replacement`.<br>The replacement string can be empty. Does not support regex. |
 | `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
 | `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
+| `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
 | `#join` | `variable`, `separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality:, }}` |
 
 Examples:<br>
