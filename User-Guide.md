@@ -128,12 +128,12 @@ The following operations are provided for editing. If not specified, a left or r
   - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
     - The exception is "Subtract", which subtracts the source layer from the active layer.
 * Condition: Color Range
-  - Retrieves the minimum and maximum color values from the mask and compares them to the specified range.
+  - Retrieves the minimum and maximum color values from the mask layer and compares them to the specified range.
   - Sets the whole layer to white if the values are inside the range.
   - Sets the whole layer to black otherwise.
   - Use this in macros to, for example, conditionally invert an empty black input layer to white when some images were manually masked and others were not.
 * Condition: Region Count
-  - Retrieves the number of connected white regions from the mask and compares it to the specified range.
+  - Retrieves the number of connected white regions from the mask layer and compares it to the specified range.
   - Sets the whole layer to white if the values are inside the range, to black otherwise.
   - Use this together with "Detect" and "Blend Layers" in macros to, for example, conditionally skip images with multiple people. Or to only process images where the head and feet are detected.
   - All pixel values above 0 will connect regions. If your background is not black, you may need to binarize your mask first using "Threshold".
