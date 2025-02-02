@@ -51,7 +51,9 @@ Load a second image
 ## Crop Tool
 1. Load a bunch of images.
 2. Set the export path by clicking on the path preview in the bottom right.
-    - A preview of the destination path is shown at the bottom.
+    - The preview shows the destination path.
+    - When overwriting files is enabled, the preview will turn red when the file already exists.
+    - When overwriting is disabled, an increasing counter (`_001`) is appended to the filename.
 3. Set the target size.
     - Exported images will be exactly this size.
 4. Use the mouse to select the crop region.
