@@ -229,7 +229,7 @@ Scaling and rotating are performed in a single transformation to minimize qualit
 - WEBP export is done using lossless compression with maximum quality.
 - JPEG is a lossy format. Quality is set to maximum and chroma subsampling is disabled.
 
-PNG and WEBP support transparency (alpha channel).
+PNG and WEBP support transparency (alpha channel). The color channels are preserved.
 
 
 # Auxiliary Windows
