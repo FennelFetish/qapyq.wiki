@@ -50,20 +50,34 @@ Load a second image
 
 ## Crop Tool
 1. Load a bunch of images.
-2. Set export path.
+2. Set the export path by clicking on the path preview in the bottom right.
     - A preview of the destination path is shown at the bottom.
-3. Use the mouse to select the crop region.
-4. Press the left mouse button **twice**.
+3. Set the target size.
+    - Exported images will be exactly this size.
+4. Use the mouse to select the crop region.
+5. Press the left mouse button **twice**.
     - The first click fixes the selection, the second click confirms it.
     - To reset the selection, left click outside of the selected region, or use the "Reset Selection" option in the context menu.
     - A green flash effect confirms that the export has started.
 
+The toolbar on the right side of the window has a section "Export Settings" which is hidden by default. Click on that title to expand the section. There, you can select the file format and a scaling preset which defines the interpolation method used when exporting images.<br>
+Read more about it here: [Image Export](https://github.com/FennelFetish/qapyq/wiki/User-Guide/_edit#image-export)
+
 Adjust the selection size with the mouse wheel:
   - Hold `SHIFT` to adjust in 1px steps.
-  - Hold `CTRL` to pan and zoom.
+  - Hold `CTRL` to pan and zoom instead.
+
+After fixing the selection by clicking with the mouse, the selection rectangle can be adjusted:
+  - Arrow keys: Nudge the position of the selection.
+  - Ctrl+Arrow key: Grow the selection in the direction of the arrow key.
+  - Alt+Arrow key: Shrink the selection in the direction of the arrow key.
+  - Hold `SHIFT` to do the above in bigger steps.
 
 Pressing the right mouse button will open a context menu for quick access to size presets.<br/>
 Target size presets can be edited in the Batch Window under the Batch Crop tab (Target Size Buckets).
+
+Pressing the middle mouse button (or clicking the Swap button) will swap the target size from vertical to horizontal or vice versa.<br>
+When another size preset is selected, this orientation is kept.
 
 
 ## Scale Tool
@@ -83,6 +97,8 @@ The different scaling modes define the target size based on the original image s
 - Quantized
   - Scale both sides by a factor and make them a multiple of Q. This may change the aspect ratio.
   - Closest/Wider/Taller defines in which way the size is rounded.
+
+The export settings regarding path, file format, interpolation and AI scaling are similar to those in the Crop Tool.
 
 
 ## Mask Tool
@@ -182,6 +198,19 @@ When saving images, the destination path can be set in two ways:
 
 The default export path can be changed in the `qapyq_config.json` file using the `path_export` setting.<br/>
 When using a relative path in the template, it will be based on this setting.
+
+## Scaling Presets
+The Crop and Scale Tool allow choosing a scaling preset to be used when exporting images.<br>
+In addition to defining interpolation methods for up and downscaling, the presets can define which AI model is used for upscaling (optional).
+Use the Model Settings to create and edit presets.
+
+The presets allow using different models depending on the scaling factor. For each of the three upscale levels you can define a scaling factor as a threshold. When upscaling by a factor larger than this threshold, it will use the associated model.<br>
+When the first level has a scaling factor above 1.0 (1.25 for example), it will use the defined upscaling interpolation up to that threshold.
+
+Since the models have a fixed scaling factor, the output images are then further scaled to your selected target size. For this resizing, it will also use the selected interpolation method. This means when you want to scale an image by 1.5 and use an AI model that scales by 2.0, the model's output is **downscaled** using your selected **downscaling interpolation**.
+
+AI scaling has not been implemented for batch processing yet. From my testing, the quality of the output varies a lot and I wouldn't want to include AI upscaled images in my datasets without manual inspection.
+
 
 ## Image Quality
 Scaling and rotating are performed in a single transformation to minimize quality loss. Interpolation is only applied once.
