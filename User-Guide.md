@@ -74,6 +74,7 @@ After fixing the selection by clicking with the mouse, the selection rectangle c
   - Ctrl+Arrow key: Grow the selection in the direction of the arrow key.
   - Alt+Arrow key: Shrink the selection in the direction of the arrow key.
   - Hold `SHIFT` to do the above in bigger steps.
+  - Click on the selection or press `Ctrl+E` to export the cropped image.
 
 Pressing the right mouse button will open a context menu for quick access to size presets.<br/>
 Target size presets can be edited in the Batch Window under the Batch Crop tab (Target Size Buckets).
@@ -83,7 +84,7 @@ When another size preset is selected, this orientation is kept.
 
 
 ## Scale Tool
-Right click onto the image saves it at the defined destination.
+Right clicking onto the image or pressing `Ctrl+E` saves it at the defined destination.
 
 The different scaling modes define the target size based on the original image size:
 - Fixed
@@ -108,9 +109,11 @@ This tool is for creating and editing greyscale masks for the loaded image. The 
 
 Upon loading or changing the image, it attempts to load an existing mask using the defined path template.
 
-Changes to all the mask's layers and their history are kept in memory even when selecting another image. Although the history is compressed, this may still consume a significant amount of RAM.<br/>
+Changes to all the mask's layers and their history are kept in memory even when selecting another image. New or loaded masks are not stored, but editing a mask will use additional memory. Although the history is compressed, this may still consume a significant amount of RAM when many masks are edited.<br/>
 Reloading the folder will clear the cached masks and history.
 
+The "Export" button in the bottom right will turn red when changes are made.<br>
+To save the current layers, press the "Export" button or `Ctrl+E`.
 
 ### Operations
 The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
