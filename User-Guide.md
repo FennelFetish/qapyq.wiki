@@ -63,7 +63,7 @@ Load a second image
     - A green flash effect confirms that the export has started.
 
 The toolbar on the right side of the window has a section "Export Settings" which is hidden by default. Click on that title to expand the section. There, you can select the file format and a scaling preset which defines the interpolation method used when exporting images.<br>
-Read more about it here: [Image Export](https://github.com/FennelFetish/qapyq/wiki/User-Guide/_edit#image-export)
+Read more about it here: [Image Export](https://github.com/FennelFetish/qapyq/wiki/User-Guide#image-export)
 
 Adjust the selection size with the mouse wheel:
   - Hold `SHIFT` to adjust in 1px steps.
