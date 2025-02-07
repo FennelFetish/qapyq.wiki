@@ -91,7 +91,7 @@ For training on only a filtered selection of images:
    - Mode: Create Symlinks
      - On Windows you'd have to enable permission for symlinks first, or use the Copy mode instead.
    - Verify the base path.
-   - Include images, captions and masks.
+   - Include images, .txt captions and masks.
 
 This will write folders into the target folder, reflecting the folder hierarchy in the original dataset,<br>but only including the filtered files as symlinks. The symlinks won't take extra space and modifications of the captions or masks in your original dataset are reflected in this subset (and vice versa!).
 
