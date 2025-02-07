@@ -74,6 +74,7 @@ Use the Stats Window and select all these tags. Select "List files with: Multipl
    - In this mode we're focusing on a specific aspect of the image.
 7. Pressing the shortcut key will now:
    - Add the tag (if it doesn't exist)
+     - When "Mutual Exclusive" is enabled, all other focus tags are removed.
      - Pressing `0` will remove all existing focus tags.
    - Auto save the tags.
    - Auto skip to the next image in that tab (filtered).
