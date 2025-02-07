@@ -79,3 +79,19 @@ Use the Stats Window and select all these tags. Select "List files with: Multipl
    - Auto skip to the next image in that tab (filtered).
    - Skipping won't loop and will stop at the last image. When it doesn't go further, you're done.
 
+
+# Training on Subsets
+For training on only a filtered selection of images:
+
+1. Filter your images using the Stats Window.
+2. Open the filtered files in a new tab.
+3. Use the "File" tab in the Batch Window.
+   - Choose a target folder.
+   - Mode: Create Symlinks
+     - On Windows you'd have to enable permission for symlinks first, or use the Copy mode instead.
+   - Verify the base path.
+   - Include images, captions and masks.
+
+This will write folders into the target folder, reflecting the folder hierarchy in the original dataset,<br>but only including the filtered files as symlinks. The symlink won't take extra space and modifications of the captions or masks in your original dataset are reflected in this subset.
+
+Load this folder in your training software.
