@@ -2,7 +2,7 @@ The other user guide describes how the separate tools work. In these tips here, 
 
 
 # Grounding
-Use existing tags as grounding by including them in prompts to a VLM. This can improve the model's accuracy if the tags themselves are accurate. Editing tags is much faster than editing prose, and with grounding you can steer the VLM to include certain aspects in the caption.
+Use existing tags as grounding by including them in prompts to a captioning model. This can improve the model's accuracy if the tags themselves are accurate. Editing tags is much faster than editing prose, and with grounding you can steer the VLM to include certain aspects in the caption.
 
 Auto-generated tags should be cleaned up manually and then further refined using rules. See the next section on how to rapidly correct tags.
 
