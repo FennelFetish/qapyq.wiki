@@ -92,6 +92,6 @@ For training on only a filtered selection of images:
    - Verify the base path.
    - Include images, captions and masks.
 
-This will write folders into the target folder, reflecting the folder hierarchy in the original dataset,<br>but only including the filtered files as symlinks. The symlink won't take extra space and modifications of the captions or masks in your original dataset are reflected in this subset.
+This will write folders into the target folder, reflecting the folder hierarchy in the original dataset,<br>but only including the filtered files as symlinks. The symlinks won't take extra space and modifications of the captions or masks in your original dataset are reflected in this subset.
 
 Load this folder in your training software.
