@@ -54,7 +54,7 @@ Some tags (for example color, length, position) are sometimes mutually exclusive
 You can either use Batch Rules and a group with "mutual exclusive" enabled and filter them automatically. Tags that appear earlier in the text have a higher confidence score, but the rules will keep the last tag because that works better for editing. To work around that, you could reverse the tags first using the Apply tab in the Batch Window and use `{{tags.tags#reversed}}` as the template, write it to a new key, refine that value with Batch Rules, and then reverse it again.
 
 But often, when multiple tags appear, it means it was difficult for the model to distinguish them and I'd rather correct them manually.<br>
-Use the Stats Window and select all these tags. Select "List files with: Multiple" and it will display all images with more than one of the conflicting tags.
+Use the Stats Window and select all these tags (hold CTRL). Select "List files with: Multiple" and it will display all images with more than one of the conflicting tags.
 
 
 ## Correcting tag-by-tag
