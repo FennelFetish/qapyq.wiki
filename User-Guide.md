@@ -323,7 +323,7 @@ If masks are placed next to the image with a distict suffix (like the default `-
 And selecting that row together with `Negate` will show images without mask.
 
 When images exist with duplicate filenames but different extension (`image.png` and `image.jpg` for example) in the same folder, they can be found by selecting multiple extensions and combining them with `List files with: Multiple`.<br>
-(Such files would share the same `.txt` caption and mask file and should be renamed.)
+(Such images would share the same `.txt` caption and mask file and should be renamed.)
 
 ## Batch
 
