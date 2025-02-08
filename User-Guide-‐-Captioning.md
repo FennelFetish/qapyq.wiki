@@ -32,6 +32,11 @@ Edited captions are kept in memory even when another image is selected. However,
 
 When `Ctrl+S` is pressed while the Caption Window is focused, or the save button is clicked, the current text is saved to the selected destination.
 
+By default, the save destination is synchronized with the source: Changing the loading source will also change the destination.<br>
+Use the toggle button to the left of the save button to change the destination separately.
+
+On the right side there's another toggle button for automatically selecting the next image after saving.
+
 ### Icons in Gallery
 The Gallery Window shows little icons for the caption state:
 * A white icon means that a `.txt` file exists.
