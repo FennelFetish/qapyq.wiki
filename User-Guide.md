@@ -301,7 +301,8 @@ Note that each tab has its own state for all the windows and tools.
 #### Tag Count
 Use the selector at the top to change the data source.
 
-This table will show all tags with their total count. It uses the colors of the rules and groups in the Caption Window.
+This table will show all tags with their total count. It uses the colors of the rules and groups in the Caption Window.<br>
+Right-clicking on a row will open the context menu from where you can add the tag to the caption in the Caption Window, to groups, focus or bans.
 
 #### JSON Keys
 This table will show the names of all existing keys found in `.json` files.<br>
