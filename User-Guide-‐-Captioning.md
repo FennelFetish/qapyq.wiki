@@ -221,7 +221,8 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#upper` |  | Converts to uppercase |
 | `#strip` |  | Removes whitespace like space and newlines from the beginning and the end. |
 | `#oneline` |  | Removes all line separators and condenses the value to one line. |
-| `#replace` | `search string`, `replacement` | Replaces all occurences of `search string` with `replacement`.<br>The replacement string can be empty. Does not support regex. |
+| `#replace` | `search string`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
+| `#replacevar` | `search string`, `variable`<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with another `variable`.<br>Example: `{{captions.caption#replacevar:car:tags.car_model:1}}` |
 | `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
 | `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
 | `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
