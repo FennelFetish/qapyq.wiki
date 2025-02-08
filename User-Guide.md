@@ -270,9 +270,62 @@ Captions can be edited in-place. Pressing `Ctrl+S` or the Save button will save 
 You can use `Ctrl+PageDown` and `Ctrl+PageUp` to navigate to the next/previous caption.
 
 
+## Stats
+The Stats Window provides summaries of your loaded images in sortable tables. After loading the data, you can select rows in the table and the associated images will be listed on the right. In the case of tags for example, each row is a tag, and the listed files are the images with captions containing that tag.
+
+Rows can be filtered using the text box to the left. It supports regex.<br>
+To filter for multiple words at once, write it like this: `tag1|tag2` (no spaces)
+
+Hold `CTRL` while clicking to select multiple rows. Above the list of files you can choose how to combine the selected rows:
+
+- Any (Union)
+  - Lists images which are associated with at least one selected row.
+- One
+  - Only lists images which are associated with exactly one row.
+- Multiple
+  - Only lists images which are associated with more than one row.
+- All (Intersection)
+  - Only lists images which are associated with all selected rows.
+
+The `Negate` checkbox will invert the list and display all images which would otherwise be hidden if the checkbox was unchecked.<br>
+In the case of tags for example, selecting one tag and negating the list will show all images WITHOUT the tag.
+
+The `With Files...` button shows actions for the listed images. Most notably, you can open them in a new image tab in the Main Window.<br>
+The new tab will only contain the filtered images. Batch processing, the gallery, and also the Stats Window will only handle these filtered images.<br>
+This also allows you to chain filters and apply a further restricted selection in the new tab.
+
+Note that each tab has its own state for all the windows and tools.
+
+### Tables
+
+#### Tag Count
+Use the selector at the top to change the data source.
+
+This table will show all tags with their total count. It uses the colors of the rules and groups in the Caption Window.
+
+#### JSON Keys
+This table will show the names of all existing keys found in `.json` files.<br>
+This is useful together with `Negate` to find images which have no caption for example.
+
+#### Image Size
+This table groups the images by resolution.
+
+This is useful for estimating the size buckets for training, and to find buckets which lack images to fill a batch.<br>
+It can also be used for filtering out low-res images during image acquisition.
+
+#### File Suffix
+This table groups images by existing filename suffixes. It scans the folders and tries to associate files with the loaded images. If a filename begins with the same name as the image, and lies in the same folder, it will be associated with that image.
+
+One suffix is the file extension. It will show image formats and show the images which have associated `.json` or `.txt` files.
+
+If masks are placed next to the image with a distict suffix (like the default `-masklabel.png`), it will show images with these masks too.<br>
+And selecting that row together with `Negate` will show images without mask.
+
+When images exist with duplicate filenames but different extension (`image.png` and `image.jpg` for example) in the same folder, they can be found by selecting multiple extensions and combining them with `List files with: Multiple`. 
+
 ## Batch
 
-The Batch Window provides different ways to process all the loaded files at once. The files which are processed are the same as those listed in the Gallery.
+The Batch Window provides different ways to process all the loaded files in a tab at once. The files which are processed are the same as those listed in the Gallery.
 
 ### Batch Caption
 A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning)
