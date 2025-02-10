@@ -45,15 +45,18 @@ When the path is empty, it will use the default monospace font as defined in you
 Masks are not loaded as images. They are ignored when loading files and folders, and they don't appear in the Gallery.<br>
 The Gallery will check if a mask exists and display an icon.
 
-The identification of masks is based on the `mask_suffix` setting in the config file. Currently, it simply checks if the filename ends with this suffix. For showing icons, the Gallery will only consider masks with `.png` extension, while the file loader will ignore all extensions. This works well with the format that OneTrainer expects, but might not work properly with other tools.
+The identification of masks is based on the `mask_suffix` setting in the config file. The default is `-masklabel`.
+Currently, it simply checks if the filename ends with this suffix. For showing icons, the Gallery will only consider masks with `.png` extension, while the file loader will ignore all extensions. This works well with the format that OneTrainer expects, but might not work properly with other tools.
 
 The Mask Tool allows defining a more flexible path template for loading and saving masks.
 
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
 
-qapyq makes no internet connections (except during the setup script) and does not automatically download models.
+qapyq makes no internet connections (except during the setup script) and does not automatically download models.<br>
 Models need to be downloaded manually from https://huggingface.co.
+
+An exception is the `transparent_background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
 
 - GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
 - The WD tagging models need the `.onnx` file + the `selected_tags.csv`.
