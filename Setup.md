@@ -24,6 +24,31 @@ If the repository was downloaded as a zip archive, download it again and replace
 New dependencies may be added. If the program crashes or fails to start, run the setup script again to install the missing packages.
 
 
+# Configuration
+Most configuration can be done in the GUI. The settings are stored in `qapyq_config.json` inside the application's folder.
+
+Some settings that are worth changing manually are listed below.
+
+## Default export path
+The `path_export` setting in the config file is used as the default path for file choosers.<br>
+When using a relative path in a path template for exporting files, it will also be based on this setting.
+
+The default is the application's installation folder which is probably impractical. I suggest changing it to the top path of your datasets folder.
+
+## Font
+For better readability, qapyq uses a monospace font throughout the interface.  A default font is included (DejaVu).
+
+To change the font, edit the `font_monospace` path in the config file and point it to another TTF font file.<br>
+When the path is empty, it will use the default monospace font as defined in your OS.
+
+## Filename suffix for masks
+Masks are not loaded as images. They are ignored when loading files and folders, and they don't appear in the Gallery.<br>
+The Gallery will check if a mask exists and display an icon.
+
+The identification of masks is based on the `mask_suffix` setting in the config file. Currently, it simply checks if the filename ends with this suffix. For showing icons, the Gallery will only consider masks with `.png` extension, while the file loader will ignore all extensions. This works well with the format that OneTrainer expects, but might not work properly with other tools.
+
+The Mask Tool allows defining a more flexible path template for loading and saving masks.
+
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
 
