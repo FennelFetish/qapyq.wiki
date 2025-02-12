@@ -122,6 +122,9 @@ The following operations are provided for editing. If not specified, a left or r
   - Erase while holding right mouse button.
   - Adjust brush size with mouse wheel. Hold `SHIFT` to adjust in steps of 10.
   - Supports pressure-sensitive pens and graphics tablets (pressure adjusts color).
+* Rectangle
+  - Draw a rectangle while holding left mouse button.
+  - Erase: Draw black rectangle while holding right mouse button.
 * Flood Fill
   - Fill region with the selected color (left click).
   - Fill region with black (right click).
@@ -153,6 +156,11 @@ The following operations are provided for editing. If not specified, a left or r
   - Sets the whole layer to white if the values are inside the range.
   - Sets the whole layer to black otherwise.
   - Use this in macros to, for example, conditionally invert an empty black input layer to white when some images were manually masked and others were not.
+* Condition: Filled Area
+  - Counts the non-zero pixels in the mask layer and compares the area (in percentage) to the specified range.
+  - Sets the whole layer to white if the area is inside the range, to black otherwise.
+  - Can be used in macros to discard wrong detections. Florence2 will always return a result, even when the prompted object is not present. Typically, the wrong box will have a large area.
+  - Use the Measure Tool to estimate the area percentage.
 * Condition: Region Count
   - Retrieves the number of connected white regions from the mask layer and compares it to the specified range.
   - Sets the whole layer to white if the values are inside the range, to black otherwise.
