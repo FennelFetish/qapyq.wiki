@@ -205,6 +205,8 @@ In the Batch Window, you can define prompt and save formats using templates. Con
 | `{{prompts.X}}` | Prompt that was used to generate caption `X` |
 | `{{tags.X}}` | Tags that were stored with name `X` |
 | `{{text}}` | Text from .txt file |
+| `{{current}}` | Caption Window only: Current text from text field |
+| `{{refined}}` | Caption Window only: Current text with rules applied |
 | `{{path}}` | Full path of the image |
 | `{{path.ext}}` | Full path of the image with extension |
 | `{{name}}` | File name of the image |
