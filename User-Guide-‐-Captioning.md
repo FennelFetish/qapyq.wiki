@@ -197,7 +197,7 @@ As shown in this example, these prompts also can have names.
 
 
 # Templates
-In the Batch Window, you can define prompt and save formats using templates. Contents from the `.json` or `.txt` file can be referenced with these variables:
+In the Caption and Batch Window, you can define prompt and save formats using templates. Contents from the `.json` or `.txt` file can be referenced with these variables:
 
 | Variable | Replaced with |
 | -------- | -------- |
