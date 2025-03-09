@@ -230,11 +230,13 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#oneline` |  | Removes all line separators and condenses the value to one line. |
 | `#first` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and returns the first `count` elements. |
 | `#replace` | `search string`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
-| `#replacevar` | `search string`, `variable`<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with another `variable`.<br>Example: `{{captions.caption#replacevar:car:tags.car_model:1}}` |
+| `#replacevar` | `search string`, `variable`,<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with another `variable`.<br>Example: `{{captions.caption#replacevar:car:tags.car_model:1}}` |
 | `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
 | `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
 | `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
 | `#join` | `variable`, `separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality:, }}` |
+| `#noprefix` | `prefixes` = `A ,a ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
+| `#nosubsets` | `variable`, `separator` = `, `, `variable separator` = `,.:;` | Removes elements from the value for which all words exist in any element of `variable`. Ignores case. Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
 
 Examples:<br>
 `{{captions.caption#lower}}`<br>
