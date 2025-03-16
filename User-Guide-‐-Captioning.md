@@ -211,6 +211,7 @@ In the Caption and Batch Window, you can define prompt and save formats using te
 | `{{path.ext}}` | Full path of the image with extension |
 | `{{name}}` | File name of the image |
 | `{{name.ext}}` | File name of the image with extension |
+| `{{ext}}` | File extension of the image |
 | `{{folder}}` | Folder name of the image |
 | `{{folder-1}}` | Parent folder 1 (or 2, 3...) |
 | `{{folder:/home}}` | Folder hierarchy from `/home` to the image |
