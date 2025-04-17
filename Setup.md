@@ -27,7 +27,7 @@ New dependencies may be added. If the program crashes or fails to start, run the
 # Configuration
 Most configuration can be done in the GUI. The settings are stored in `qapyq_config.json` inside the application's folder.
 
-Some settings that are worth changing manually are listed below.
+Some settings that may be worth changing manually in the config file are listed below.
 
 ## Default export path
 The `path_export` setting in the config file is used as the default path for file choosers.<br>
@@ -36,10 +36,13 @@ When using a relative path in a path template for exporting files, it will also 
 The default is the application's installation folder which is probably impractical. I suggest changing it to the top path of your datasets folder.
 
 ## Font
-For better readability, qapyq uses a monospace font throughout the interface.  A default font is included (DejaVu).
+For better readability, qapyq uses a monospace font throughout the interface. A default font is included (DejaVu).
 
 To change the font, edit the `font_monospace` path in the config file and point it to another TTF font file.<br>
 When the path is empty, it will use the default monospace font as defined in your OS.
+
+## GUI Scale
+The user interface should be scaled automatically to your display's DPI and OS settings. If you wish to scale it further for better readability or space utilization, you can change the `gui_scale` setting in the config file.
 
 ## Filename suffix for masks
 Masks are not loaded as images. They are ignored when loading files and folders, and they don't appear in the Gallery.<br>
@@ -54,9 +57,9 @@ The Mask Tool allows defining a more flexible path template for loading and savi
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
 
 qapyq makes no internet connections (except during the setup script) and does not automatically download models.<br>
-Models need to be downloaded manually from https://huggingface.co.
+Models need to be downloaded manually from https://huggingface.co. Some links to the model download pages are listed in the [Readme](https://github.com/FennelFetish/qapyq?tab=readme-ov-file#supported-models).
 
-An exception is the `transparent_background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
+An exception is the `transparent-background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
 
 - GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
 - The WD tagging models need the `.onnx` file + the `selected_tags.csv`.
@@ -71,13 +74,15 @@ Installing those requires downgrading torch and CUDA versions and may have to be
 ## Configuration
 
 ### Caption / LLM
-These models may require a great amount of video memory (VRAM). To reduce VRAM usage, you can enable quantization and/or load layers into your normal RAM.
+Visual models consists of a LLM and a visual part, which translates the image into something the LLM can understand. These models may require a great amount of video memory (VRAM). To reduce VRAM usage, you can enable quantization and/or load layers into your normal RAM on the CPU side. The more layers are loaded to the GPU, the faster the model will work. Support for quantization and layer offloading depends on the model and its version.
 
 The available quantization options can compress the model's weights to 4 or 8 bits. This will reduce the quality of the output, though quantized large models might still perform better than smaller models. The inference speed with quantization depends on hardware support.
 
-The Model Settings allow to specify the number of layers that should be loaded into the GPU's VRAM. `-1` means all layers. The number of layers are different for each model.
+The Model Settings allow to specify the number of layers that should be loaded into the GPU's VRAM. It accepts relative values from `0%` (only CPU) to `100%` (fully loaded to GPU). While loading the model, the actual number of layers is logged to the console. The values may be different for each model.
 
-Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM on the GPU and offload some visual layers to the CPU first.
+Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM on the GPU and offload some visual layers to the CPU first by reducing the `%` value in the Model Settings.
+
+Use your OS' system monitor or your GPU driver's control panel to see the VRAM usage and adjust the layer settings accordingly.
 
 ### Tags
 
@@ -104,15 +109,13 @@ If the text box is empty, all detections are added to the mask.
 
 ### Model Settings for 24GB VRAM
 
-
-
 | Model | Quantization | LLM GPU Layers | Visual GPU Layers |
 | ----- | ------------ | -------------- | ----------------- |
-| InternVL2 1B-8B | None | -1 | -1 |
-| InternVL2 40B | NF4 | -1 | 0 |
-| MiniCPM-V-2.6 32K Context | Q8 / f16 | -1 | -1 |
-| Molmo-7B-D | None | -1 | -1 |
-| Ovis1.6-Gemma2-9B | None | -1 | 0 |
-| Qwen2-VL 2B/7B | None | -1 | -1 |
+| InternVL2 1B-8B | None | 100% | 100% |
+| InternVL2 40B | NF4 | 100% | 0% |
+| MiniCPM-V-2.6 32K Context | Q8 / f16 | 100% | 100% |
+| Molmo-7B-D | None | 100% | 100% |
+| Ovis1.6-Gemma2-9B | None | 100% | 0% |
+| Qwen2-VL 2B/7B | None | 100% | 100% |
 
 I haven't tried InternVL-2-76B or Qwen2-VL-72B.
