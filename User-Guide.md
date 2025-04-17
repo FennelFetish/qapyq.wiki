@@ -313,7 +313,7 @@ These windows all depend on the currently loaded and displayed image in the Main
 
 ## Gallery
 
-The Gallery Window shows thumbnails of the currently loaded images. The images listed in the Gallery are the files that will be processed with the Batch Window. <br/>
+The Gallery Window shows thumbnails of the currently loaded images. The images listed in the Gallery are the files that will be processed with the Batch Window.<br/>
 When a thumbnail is clicked in the gallery, the image is loaded into the Main Window.
 
 Thumbnails are generated when opening the Gallery, or when new files or folders are loaded. They are stored only in memory and are not cached to disk.
@@ -330,7 +330,7 @@ These icons can appear on the thumbnails. They show the status and availability 
     - Green if the image was cropped and saved.
 
 > [!NOTE]
-> The icons are inconsistent and need to be improved. Don't rely on them.
+> The icons can sometimes be inconsistent. Don't overly rely on them.
 
 The Gallery supports two viewing modes, which can be changed at the bottom of the window:
 - Grid View
@@ -342,6 +342,47 @@ This selector has no effect in Grid View.
 
 Captions can be edited in-place. Pressing `Ctrl+S` or the Save button will save the text to the selected destination.<br>
 You can use `Ctrl+PageDown` and `Ctrl+PageUp` to navigate to the next/previous caption.
+
+### Folder Menu
+The images in the Gallery are divided into a section for each folder. Each folder header shows its name at the left, and the number of images at the far right side.
+
+Clicking on the image count or menu icon inside the folder header opens a menu with actions for the folder's images:
+- Select images
+- Open Files in New Tab
+- Unload Files
+
+Note that unloading files will currently rebuild the whole Gallery, which may take a moment for large number of files.
+
+### Image Selection
+Multiple images in the Gallery can be selected. Right-clicking on one of the selected images will open a menu:
+- Clear Selection
+- Open Selected Files in New Tab
+- Unload Selected Files
+
+Selected images are shown with a dashed border. The active image, which is displayed in the Main Window, has a solid and thicker border.<br>
+The active image is always part of the selection, and the Gallery's status bar shows the number of selected images.
+
+Most notably, when selecting multiple images, the Caption Window will automatically switch to Multi-Edit mode where the combined captions of the selected images can be edited simultaneously. In this mode, the Gallery will additionally highlight images which contain the selected tag from the Caption Window.<br>
+See [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning) for more information.
+
+To select images, these options are available:
+- Hold the `left mouse button` and drag the mouse over multiple images in the Gallery.
+- Hold `CTRL` and click on an image to toggle its selection.
+- Hold `SHIFT` and click on an image to select a range of files, beginning at the active image.
+
+For deselecting images:
+- Hold `CTRL`+`left mouse button` and drag the mouse over multiple images.
+- Hold `CTRL` and click on an image to toggle its selection.
+- Hold `CTRL`+`SHIFT` and click on an image to deselect a range of files, beginning at the active image, but excluding it.
+
+To clear the selection:
+- Double-click on an image.
+- Use the "Clear Selection" option in the right-click context menu.
+- Select an image that is not part of the selection.
+
+The active image can be changed to any other selected image without clearing the selection.
+
+Clicking on an image while holding the `ALT` key will open the Compare Tool and load the image to the right side.
 
 
 ## Stats
