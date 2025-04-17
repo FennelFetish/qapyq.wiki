@@ -87,6 +87,8 @@ The toolbar has a section "Export Settings" which is hidden by default. Click on
 The setting for "Path" can be changed to "Dialog", which will ask for the path before saving each image.<br>
 Read more about it here: [Image Export](https://github.com/FennelFetish/qapyq/wiki/User-Guide#image-export)
 
+After an image was exported, you can open it in a new tab using the `Open Last File` button. This is useful for example if you want to create a mask for it, though, often it's faster to create all the masks together after cropping.
+
 ### Controls
 
 Use the mouse to select the crop region in the image. Click **two times** to export the image.
@@ -126,7 +128,7 @@ The different scaling modes define the target size based on the original image s
   - Scale both sides by a factor and make them a multiple of Q. This may change the aspect ratio.
   - Closest/Wider/Taller defines in which way the size is rounded.
 
-The export settings regarding path, file format, interpolation and AI scaling are similar to those in the Crop Tool.
+The toolbar and its export settings are otherwise similar to those in the Crop Tool described in the last chapter.
 
 
 ## Mask Tool
@@ -135,10 +137,10 @@ This tool is for creating and editing greyscale masks for the loaded image. The 
 Upon loading or changing the image, it attempts to load an existing mask using the defined path template.
 
 Changes to all the mask's layers and their history are kept in memory even when selecting another image. New or loaded masks are not stored, but editing a mask will use additional memory. Although the history is compressed, this may still consume a significant amount of RAM when many masks are edited.<br/>
-Reloading the folder will clear the cached masks and history.
+Reloading the mask using the `Reload` button, or (re)loading a folder will clear the cached masks and history.
 
-The "Export" button in the bottom right will turn red when changes are made.<br>
-To save the current layers, press the "Export" button or `Ctrl+E`.
+The `Export` button in the bottom right will turn red when changes are made.<br>
+To save the current layers, click this `Export` button or press `Ctrl+E`.
 
 ### Operations
 The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
@@ -162,6 +164,9 @@ The following operations are provided for editing. If not specified, a left or r
   - Pixels below the selected color are set to 0.0.
 * Normalize
   - The range of values is adjusted to fit into the selected min and max color.
+* Quantize
+  - Applies the selected mode to blocks of the mask and creates a coarse, pixelized grid.
+  - This is supposed to make drawing masks more predictable with regards to the VAE compression, but the training tool has to handle it using the right interpolation method (nearest) for scaling.
 * Morphology
   - Grow (dilate), Shrink (erode), Close Holes (closing), Open Gaps (opening)
   - The border setting defines how pixels outside the image are interpreted.
@@ -172,6 +177,10 @@ The following operations are provided for editing. If not specified, a left or r
   - Softens the layer
   - Direction "outwards" keeps bright pixels bright.
   - Direction "inwards" keeps dark pixels dark.
+* Detect Padding
+  - Detects padding or borders in the image and fills these regions with the selected color in the mask.
+  - The padding regions in the image need to have a similar color, e.g. black. The tolerance setting can be increased if the colors are too different.
+  - The min and max color settings define the range of colors in the image that can be detected as padding (the image is converted to greyscale for the detection). Use this to only detect black borders and ignore white borders, for example.
 * Blend Layers
   - Blends another layer into the currently active layer.
   - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
@@ -210,6 +219,9 @@ Macros are sets of operations that describe how a mask is formed. They serve as 
 
 After clicking the `Start Recording` button, all subsequent operations are recorded into a macro.<br/>
 Undoing operations through the history will also remove them from the recording.
+
+But note that your macro can break if you undo operations in a layer after it was blended into another layer.<br>
+As a simple rule: Don't undo operations in layers that were blended into others.
 
 Clicking "Stop & Save" will open a file save dialog to name the macro. This file name will also be the display name.<br/>
 When the save dialog is cancelled, the recording is paused and can be continued.
