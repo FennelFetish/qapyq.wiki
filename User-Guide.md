@@ -181,6 +181,7 @@ The following operations are provided for editing. If not specified, a left or r
   - Detects padding or borders in the image and fills these regions with the selected color in the mask.
   - The padding regions in the image need to have a similar color, e.g. black. The tolerance setting can be increased if the colors are too different.
   - The min and max color settings define the range of colors in the image that can be detected as padding (the image is converted to greyscale for the detection). Use this to only detect black borders and ignore white borders, for example.
+  - It only works for straight padding at the top/left/right/bottom. It can't fully detect diagonal padding for rotated images.
 * Blend Layers
   - Blends another layer into the currently active layer.
   - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
@@ -237,17 +238,42 @@ It is currently not possible to record the "Run Macro" operation into a macro.
 
 # Image Export
 ## Path Settings
-When saving images, the destination path can be set in two ways:
+When saving images from the Crop/Scale/Mask tools, the destination path can be set in two ways:
 1. Path
     - Use the template to define a dynamic path.
-    - When overwriting is disabled, an increasing counter (`_001`) is appended to the filename.
-    - When overwriting is enabled and the file already exists, the preview will show the path in red.
+    - The file extension used in the path template defines the export format.
+    - When overwriting is disabled, an increasing counter (e.g. `filename_001.ext`) is appended to the filename.
+    - When overwriting is enabled and the file already exists, the preview at the bottom of the toolbars will show the path in red.
         - In this case, **files are overwritten! It will not ask for further confirmation!**
 2. Dialog
     - Ask for the save location each time.
 
 The default export path can be changed in the `qapyq_config.json` file using the `path_export` setting.<br/>
 When using a relative path in the template, it will be based on this setting.
+
+The following variables can be used to define a dynamic path. This info is also shown in the application when editing the path template.
+```
+    {{path}}      Image path
+    {{path.ext}}  Image path with extension
+    {{name}}      Image filename
+    {{name.ext}}  Image filename with extension
+    {{ext}}       Extension
+    {{folder}}    Folder of image
+    {{folder-1}}  Parent folder 1 (or 2, 3...)
+    {{folder:/}}  Folder hierarchy from given path to image
+    {{w}}         Width
+    {{h}}         Height
+    {{region}}    Crop region number
+    {{date}}      Date yyyymmdd
+    {{time}}      Time hhmmss
+```
+
+Examples:
+```
+    {{name}}_{{w}}x{{h}}.webp
+    {{path}}-masklabel.png
+    /home/user/Pictures/{{folder}}/{{date}}-{{time}}_{{w}}x{{h}}.{{ext}}
+```
 
 ## Scaling Presets
 The Crop and Scale Tool allow choosing a scaling preset to be used when exporting images.<br>
@@ -262,7 +288,7 @@ Since the models have a fixed scaling factor, the output images are then further
 AI scaling has not been implemented for batch processing yet. From my testing, the quality of the output varies a lot and I wouldn't want to include AI upscaled images in my datasets without manual inspection.
 
 
-## Image Quality
+## Image Formats and Quality
 Scaling and rotating are performed in a single transformation to minimize quality loss. Interpolation is only applied once.
 
 ### Interpolation
@@ -273,8 +299,11 @@ Scaling and rotating are performed in a single transformation to minimize qualit
 - PNG is a lossless format. It still supports a compression parameter, which is set to the maximum (slower saving but smaller files).
 - WEBP export is done using lossless compression with maximum quality.
 - JPEG is a lossy format. Quality is set to maximum and chroma subsampling is disabled.
+- TIFF export uses tiff_lzw compression.
 
 PNG and WEBP support transparency (alpha channel). The color channels are preserved.
+
+For writing images, qapyq uses the Pillow library. All of Pillow's export formats can be chosen by using the respective file extension, but only the formats listed above use custom settings. For a full list of supported formats and their default settings see the [Pillow Documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html).
 
 
 # Auxiliary Windows
