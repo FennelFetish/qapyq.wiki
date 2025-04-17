@@ -15,7 +15,7 @@ Use the toolbar at the top of the Main Window to select tools and toggle windows
 - Zoom in and out with the mouse wheel.
 - Pan the image by dragging with the mouse.
 
-These controls are available in all Tools, but some Tools may replace them with optimized behavior.<br/>
+These controls are available in all tools, but some tools may replace them with optimized controls.<br/>
 For example, the Crop Tool uses the mouse wheel for adjusting the crop region instead of zooming.
 
 In these cases, you can hold `CTRL` to switch back to zooming and panning.
@@ -39,47 +39,72 @@ Press `SPACE` to start or pause the automatic image changing.
 - Useful for estimating:
   - Mask grow/shrink amount
   - Blur radius/kernel size
+  - Area threshold for the "Filled Area" mask operation
   - ...
 
 
 ## Compare Tool
 Load a second image
 - by dropping it onto the right side of the Main Window,
-- or by right-clicking on an image in the gallery.
+- or by clicking on an image in the Gallery while holding the `ALT` key.
 
 
 ## Crop Tool
+With this tool you can select a region of the image and save that region to a new file, scaled to the selected target size.
+
+Quick instructions:
 1. Load a bunch of images.
 2. Set the export path by clicking on the path preview in the bottom right.
     - The preview shows the destination path.
     - When overwriting files is enabled, the preview will turn red when the file already exists.
     - When overwriting is disabled, an increasing counter (`_001`) is appended to the filename.
-3. Set the target size.
-    - Exported images will be exactly this size.
-4. Use the mouse to select the crop region.
+3. Set the target size at the top of the toolbar.
+    - Exported images will be scaled to exactly this size.
+4. Use the mouse to select the crop region in the image.
 5. Press the left mouse button **twice**.
     - The first click fixes the selection, the second click confirms it.
-    - To reset the selection, left click outside of the selected region, or use the "Reset Selection" option in the context menu.
+    - To reset the selection, left click outside of the selected region, or use the "Reset Selection" option in the right-click context menu.
     - A green flash effect confirms that the export has started.
+    - The status bar will show a notification when the export has finished.
 
-The toolbar on the right side of the window has a section "Export Settings" which is hidden by default. Click on that title to expand the section. There, you can select the file format and a scaling preset which defines the interpolation method used when exporting images.<br>
+### Toolbar
+
+The toolbar on the right side of the window shows the target size at the top. This is the exact export size.<br>
+Using the list of size presets (labeled as "Pre:"), you can quickly change the target size. To edit the presets, open the list and select `Setup Sizes...` at the bottom.
+
+Below that, it shows the selection size, which is the size of the currently selected region in the image. This region will be scaled to the target size, and the green or red number with the triangle shows the scaling factor.<br>
+Downscaling to a factor below 1 is recommended, because it involves less quality loss. Upscaling images results in worse quality and is therefore displayed as red.
+
+To prevent upscaling, the selection size will have a minimum that equals your selected target size.<br>
+You can enable `Allow Upscale` to further shrink your selection.
+
+When `Constrain to Image` is enabled, which is the default, the selection cannot exit the image boundaries.<br>
+When it is disabled and outside regions are selected, they will be exported as transparency if the format allows for that, or black otherwise.
+
+The rotation can be adjusted in 90° steps through the shortcut buttons. Alternatively, you can adjust it in finer steps of 3° with the mouse wheel over the slider, or in finest steps of 0.1° using the mouse wheel over the spin box that displays the number.
+
+The toolbar has a section "Export Settings" which is hidden by default. Click on that title to expand the section. There, you can select a scaling preset which defines the interpolation method used when exporting images.<br>
+The setting for "Path" can be changed to "Dialog", which will ask for the path before saving each image.<br>
 Read more about it here: [Image Export](https://github.com/FennelFetish/qapyq/wiki/User-Guide#image-export)
+
+### Controls
+
+Use the mouse to select the crop region in the image. Click **two times** to export the image.
 
 Adjust the selection size with the mouse wheel:
   - Hold `SHIFT` to adjust in 1px steps.
   - Hold `CTRL` to pan and zoom instead.
 
-After fixing the selection by clicking with the mouse, the selection rectangle can be adjusted:
-  - Arrow keys: Nudge the position of the selection.
-  - Ctrl+Arrow key: Grow the selection in the direction of the arrow key.
-  - Alt+Arrow key: Shrink the selection in the direction of the arrow key.
+After fixing the selection by clicking with the mouse once, the selection rectangle can be adjusted:
+  - `Arrow keys`: Move the position of the selection.
+  - `CTRL`+`Arrow key`: Grow the selection in the direction of the arrow key.
+  - `ALT`+`Arrow key`: Shrink the selection from the direction of the arrow key.
   - Hold `SHIFT` to do the above in bigger steps.
   - Click on the selection or press `Ctrl+E` to export the cropped image.
 
-Pressing the right mouse button will open a context menu for quick access to size presets.<br/>
-Target size presets can be edited in the Batch Window under the Batch Crop tab (Target Size Buckets).
+Pressing the `right mouse button` will open a context menu for quick access to size presets.<br/>
 
-Pressing the middle mouse button (or clicking the Swap button) will swap the target size from vertical to horizontal or vice versa.<br>
+Pressing the `middle mouse button` (or clicking the Swap button) will swap the target size from vertical to horizontal or vice versa.<br>
 When another size preset is selected, this orientation is kept.
 
 
