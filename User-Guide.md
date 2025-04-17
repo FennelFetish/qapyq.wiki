@@ -414,17 +414,20 @@ Note that each tab has its own state for all the windows and tools.
 ### Tables
 
 #### Tag Count
-Use the selector at the top to change the data source.
+Use the selector at the top to change the data source. The captions are split by all defined separators (use `\n` to split lines).
+
+Additionally, combined tags can be split, so for example `black denim pants` would be listed as two rows: `black pants` and `denim pants`. This is useful if you have manually edited captions or some with rules already applied.<br>
+The groups in the Caption Window define which tags are split, and it will only work if the tags fully consist of words which are part of the group. If extra words are present, the tag is listed as-is, without splitting.
 
 This table will show all tags with their total count. It uses the colors of the rules and groups in the Caption Window.<br>
-Right-clicking on a row will open the context menu from where you can add the tag to the caption in the Caption Window, to groups, focus or bans.
+Right-clicking on a row will open the context menu from where you can add the tag to the caption in the Caption Window, to groups, focus or bans. The menu also provides shortcuts for Batch Processing, to add/remove/replace tags in all loaded files.
 
 #### JSON Keys
 This table will show the names of all existing keys found in `.json` files.<br>
 This is useful together with `Negate` to find images which have no caption for example.
 
 #### Image Size
-This table groups the images by resolution.
+This table groups the images by their size.
 
 This is useful for estimating the size buckets for training, and to find buckets which lack images to fill a batch.<br>
 It can also be used for filtering out low-res images during image acquisition.
@@ -444,23 +447,35 @@ When images exist with duplicate filenames but different extension (`image.png` 
 
 The Batch Window provides different ways to process all the loaded files in a tab at once. The files which are processed are the same as those listed in the Gallery.
 
+When clicking the "Start Batch" button, it will first show a confirmation where all actions are summarized. Actions that may overwrite data are shown in red.
+
 ### Batch Caption
 A more detailed guide for captioning can be found here: [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning)
 
 - Caption
-    - Generate new captions and tags and save them in a .json file.
+    - Generate new captions and/or tags and save them in a `.json` file.
+    - Optionally, use the prompt template to include tags for grounding which may potentially increase accuracy.
 - Rules
-    - Load existing tags from the .json file and transform them using pre-defined rules.
-    - Use the Caption Window to define the rules.
-        - Save the rules to a file and load them in the Batch Window Rules tab.
-        - Or load the rules from the Caption Window directly.
+    - Load existing tags from the `.json` file and transform them using rules.
+    - Use the `Preset...` menu at the top left to load or clear the rules.
+    - The Batch Rules tab has a limited interface and rules cannot be saved. Use the Caption Window to create a full preset.
+      - Save the rules to a file and load them in the Batch Window Rules tab.
+      - Or load the rules from the Caption Window directly.
 - Transform
     - Send prompts to a LLM to transform existing captions.
-    - Use variables in the prompt template to load existing captions or tags from the .json files.
+    - Use variables in the prompt template to load existing captions or tags from the `.json` files.
 - Apply
-    - Save entries from the .json file in a .txt file.
+    - Save entries from the `.json` file in a `.txt` file.
+    - Or store the entries as another key in the `.json` file.
+    - Transform the values using template [functions](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#functions)
+    - Batch Apply can be used for `.json` key maintenance.
+      - Copy entries by writing text to a different key.
+      - Delete entries by writing an empty text to them.
+      - Rename keys using the backup functionality:
+        - Backup the old value to a key with the new name.
+        - And write an empty text to the old key which should be deleted.
 
-### Batch Image Editing
+### Batch Image Processing
 - Scale
     - Resize images to new dimensions.
 - Mask
@@ -469,6 +484,12 @@ A more detailed guide for captioning can be found here: [Captioning](https://git
 - Crop
     - Run macros and use the generated mask to define crop regions.
     - The size of the cropped images will match the closest entry in the list of Target Size Buckets.
+- File
+    - Copy or move files to a new destination.
+    - Include images, or only their captions or masks
+    - Backup captions in a ZIP archive
+    - Instead of moving/copying, you can also create symlinks in a folder which refer to the existing files.
+      - This is useful for creating subsets for training. Use the Stats Window for filtering images.
 
 
 ## Caption
