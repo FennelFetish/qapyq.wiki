@@ -306,7 +306,7 @@ When the image selection is cleared and Multi-Edit mode exited without saving, t
 
 ## Splitting Tags
 Splitting a tag by inserting a comma will add a new tag to all files which contained the original tag.<br>
-The original tag is updated to one half of the split.
+The original tag is updated to the other half of the split.
 
 The comma has to be inserted in the middle of a tag. If the comma is inserted at the beginning or the end (next to another comma), it will be detected as a completely new tag and appended to all files.
 
@@ -378,6 +378,7 @@ Additionally, splits and merges have additional checks and will only be used whe
 As general rules:
 - Avoid editing text selections that span multiple tags.
 - Avoid pasting text containing the separator into a text selection that spans multiple tags.
+- Just be considerate whenever you add or remove commas.
 
 When you want to change all files anyway, you can safely paste and edit whatever you want. Some tags might only be partially present after pasting, because they inherited from an existing tag. Double-click on the bubbles to ensure full presence.
 
