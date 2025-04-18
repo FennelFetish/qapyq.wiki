@@ -131,12 +131,17 @@ When you hover the mouse over a tag in the preview, the associated tags are high
 The groups serve multiple purposes:
 * When rules are applied, they
   - define the sorting order of tags.
+  - define which tags are mutually exclusive.
   - define which tags are combined into one.
-* Click on a tag to quickly append it to the caption.
+* They define the color used for text highlighting.
+* Click on a group-tag to quickly toggle tags in the caption.
 
+As a help for building groups, you can use the list of tags in the Stats Window. There, you can right-click on a tag and add it to a group.
+
+### Group-Tags
 Add tags to groups by either:
 * Dragging a bubble into a group.
-* Or by clicking the `Add Caption` button after putting the text cursor on the respective tag.
+* Or by clicking the `Add Tag` button after putting the text cursor on the respective tag.
 
 Edit the text of an existing group-tag by right-clicking on it.
 
@@ -145,31 +150,54 @@ Alternatively, when renaming a tag to an empty name, the tag is also removed fro
 
 Reorder tags inside a group or move them between groups by dragging them around.
 
+### Group Settings
+Add a new group by pressing the `Add Group` button below the groups.<br>
+Each group has a menu on the far right side with options to remove the group, or to create a new group above the current group.
+
 You can reorder the groups themselves by using the drag handle on the far left of each group and dragging it to its new place.
 
-### Mutual Exclusive
-When "Mutual Exclusive" is enabled, only one of the tags can be present in the caption. This rule is applied before sorting, meaning it will keep the last tag that occurs in the caption.
+The group's name is only used for display and organizing.<br>
+Change the group's color by clicking on the colored rectangle next to the name.
 
-This is useful for correcting colors for example.<br>
-Group with tags: `blue eyes`, `green eyes`, `brown eyes`, Mutually Exclusive enabled<br>
-When the caption is `green eyes, brown eyes`, it will keep only the last one: `brown eyes`
+### Mutually Exclusive
+When "Mutually Exclusive" is enabled, only one of the group-tags can be present in the caption. The are 3 modes besides `Disabled`. This rule is applied before sorting, meaning:
+- `Keep Last` will keep the last tag that occurs in the caption.
+  - This will be the tag which was most recently added.
+- `Keep First` will keep the first tag that occurs in the caption.
+  - For generated tags, this will be the one with the highest confidence score.
+- `Priority` ignores the tag order in the caption and instead uses the order inside the group to create a priority order.
+  - The latest tag of the group will be kept.
 
-When "Auto Apply" is enabled, this effectively becomes a switch where the previous color is replaced by the newly selected color.
+When `Keep Last` is used together with `Auto Apply` enabled, this effectively becomes a switch where a previous tag is replaced by the newly selected tag. This is useful for correcting colors for example.<br>
+Group with tags: `blue eyes`, `green eyes`, `brown eyes`, Mutually Exclusive: `Keep Last`<br>
+When the caption is `green eyes` and you click on `brown eyes`, `green eyes` is removed and it will keep only the last one: `brown eyes`
+
+Changing the value of "Mutually Exclusive" only works with mouse clicks. The mouse wheel was disabled to prevent accidental changes to the value when scrolling the panel.
 
 ### Combine Tags
 When "Combine Tags" is enabled, it will try to merge the tags of the group into one tag. This rule is applied after sorting, so the order inside the group defines the order of words in the resulting tag (when sorting is enabled).
 
-It will only combine tags that have the same last word.
+It will only combine tags that have the same last word(s). A preview next to the checkbox shows to which words this applies.
 
 Example:<br>
-Group with tags: `black pants`, `denim pants`, `short hair`, `blue hair`, `hair bun`, Combine Tags enabled<br>
+Group with tags: `black pants`, `denim pants`, `short hair`, `blue hair`, `hair bun`, Combine Tags: enabled<br>
 Original caption: `blue hair`, `hair bun`, `denim pants`, `striped pants`, `black pants`, `short hair`<br>
 Result: `black denim pants`, `short blue hair`, `hair bun`, `striped pants`
 
 Note how `striped pants` was not included in the resulting tag because it is not part of the group.<br>
 `hair bun` was not included because the last word is different.
 
-Yes, it's a bit tedious to setup the groups for all kinds of colors and combinations. I might add wildcards in the future. For now, the list of tags in the Stats Window and a filter can help. There, you can right-click on a tag and add it to a group.
+### Wildcards
+Wildcards are lists of words that can be added to group-tags, acting like a shortcut for adding multiple tags at once. A good example would be color: I have many groups for colored clothing. Adding all the colors to each type of clothing is a hassle and it uses a lot of space.
+
+Instead, a wildcard can be defined:<br>
+`color: dark, bright, light, yellow, orange, red, purple, pink, blue, aqua, green, silver, gold, beige, brown, grey, black, white, two-tone, multicolored`
+
+When used in group-tags like `{{color}} shirt`, the wildcard variable will expand to all defined values and the group will act as if containing all tags for `blue shirt`, `red shirt`, `black shirt` etc.
+
+Clicking a group-tag with wildcards will open a menu with a list of expanded values. Clicking one of these entries will do the same as clicking any group-tag: Toggle the tag in the caption text. Multiple wildcards can be used in the same group-tag, but beware of combinatorial explosion.
+
+Wildcards are saved as part of the rules preset. To edit the wildcards, press the `Wildcards...` button on the right side below the groups.
 
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
