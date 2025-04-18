@@ -6,16 +6,20 @@ One of qapyq's key concepts is saving the captions to intermediate `.json` files
 
 When trying out training with different sets of captions, the contents of the `.txt` files can quickly be replaced with entries from the `.json` files. The old captions are not lost, as they remain in the `.json` files.
 
+This way, captions can also be modular. For example, the originally generated tags can be stored as `tags`, and a manually refined version as `refined`. Another set of tags, which are used to guide a VLM, are stored as `grounding`. Quality descriptions like "blurry" or "noise" can be stored as `quality` and another entry can be made for different activation tokens. Each entry can be used for filtering and finally, the entries are joined together and exported to the `.txt` file.
+
 Additionally, different captioning models might recognize different aspects on images. The `.json` files can store all versions, enabling us to inspect the differences. Afterwards, an LLM can summarize all captions into one, leveraging each model's strengths.
 
-JSON files can be read and edited with any text editor.
+JSON files can be read and edited with any text editor. Just make sure to include all the necessary commas and brackets.
 
 
 # Caption Window
 
 The Caption Window allows manual editing of captions. It works best with lists of comma-separated tags.
 
-The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).
+The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop). Clicking on a bubble will select the respective tag.
+
+You can move the cursor and navigate between tags inside the caption text by pressing `ALT`+`Arrow keys`. Pressing only the `ALT` key will select the current tag.
 
 The Caption Window can also be used to define rules for the automatic modification of tags.
 
@@ -52,18 +56,22 @@ The rules are applied in this order:
 1. Full text search and replace
 2. Mutually exclusive tags are removed (as specified in the groups).
 3. Banned tags are removed.
-4. Duplicate tags and subsets are removed (if selected).
+4. Conditionals are evaluated and their actions executed from top to bottom.
 5. Tags are sorted by groups (if selected).
 6. Tags are combined (as specified in the groups).
-7. Prefix is added in the front.
-8. Suffix is added at the end.
+7. Duplicate tags and subsets are removed (if selected).
+8. Prefix is added in the front.
+9. Suffix is added at the end.
 
 
 ### Search and Replace
-Enter your search text in the left cell of the table, and the replacement text in the right cell. After adding an entry, a new row will appear.<br>
+Enter your search text in the left cell of the table, press `Enter`, write the replacement text in the right cell, and press `Enter` again. After adding an entry, a new row will appear.<br>
 To delete text from the caption, leave the replacement text empty. You might need to include space characters in the search pattern.
 
 The search patterns support regex and they are matched against the full text of the caption. This is relevant only for advanced regex patterns, as they may match across separators/punctuation. Referencing parts of the pattern in the replacement text is currently not supported.
+
+But note that the `.` (point) character has a special meaning in regex and will match any single character. If you want to use a `.` in the search pattern, you have to escape it with a backslash like: `\.`<br>
+For a quick reference and for testing regex patterns see [regex101.com](https://regex101.com).
 
 The order in which the processing happens is defined by the order in which the patterns are added, and currently there's no way to change that order through the GUI (it can be changed in the .json file after saving the rules). As the list is sorted alphabetically, the GUI might display it in the wrong order.
 
@@ -80,10 +88,15 @@ A tag is considered a subset if all its words also appear in another, longer tag
 Example: `bamboo`, `forest`, `bamboo forest` becomes `bamboo forest` only.<br>
 `bamboo` and `forest` are removed because they are subsets of `bamboo forest`.
 
-When tags are combined because "Combine Tags" is enabled in groups, and a new tag is added that is also part of that group, the "Remove Subsets" rule will remove the new tag because its words already exist in the combined tag.<br>
-For example: When `black pants` and `denim pants` were combined into `black denim pants`, and another `black pants` tag is added to the caption, the new tag is considered a subset of `black denim pants` and is consequently removed.
+It also applies to combined tags. For example:<br>
+When `black pants` and `denim pants` were combined into `black denim pants`, and another `black pants` tag is added to the caption, the new tag is considered a subset of `black denim pants` and is consequently removed.
 
 The order of words doesn't matter. In the example above, `denim black` would also be removed.
+
+### Sorting of Prefix and Suffix
+The prefix and suffix are only added to the caption if they don't already exist inside the caption.
+
+If a prefix or suffix already exists, it is sorted to the front or to the back instead (if sorting is enabled). This also applies if the prefix or suffix consists of multiple tags.
 
 ### Auto Apply Rules
 With `Auto Apply` enabled (next to the "Apply Rules" button), the rules are automatically applied when:
@@ -92,13 +105,26 @@ With `Auto Apply` enabled (next to the "Apply Rules" button), the rules are auto
 * Groups are edited
 * Caption is generated
 
+Clicking the `Reload` button will restore the original caption.
+
 ### Save and Load Rules
 Access save and load options via the burger menu in the bottom left corner of the Caption Window.<br>
-The current set of rules can also be saved as the defaults. These default rules are automatically loaded when qapyq starts or a new tab is opened.
+The current set of rules can also be saved as the defaults. When chosen, these default rules are automatically loaded when qapyq starts or a new tab is opened.
+
+The rules used for new tabs can also be set to `From previous Tab`. In that case, the default rules are still used when first opening the Caption Window, but new tabs will use the same rules as the previous tab.
+
+Note that the tabs each have their own state. Making changes to the rules in one tab will NOT affect the other tab. Be careful when saving and overwriting rules. I recommend backing up the rules from time to time.
 
 When saving, all the current rules and groups are written into a `.json` file.
 
 These rule sets can be loaded here in the Caption Window. Or loaded in the Batch Window (Rules tab) and applied to all files.
+
+### Refined Preview
+In the same menu as the save and load options, there is a checkbox called `Show refined preview`. When enabled, another text field appears above the bubbles. This will show the current caption text with the current rules applied.
+
+Apart for previewing the rules, this is also useful for checking captions without having "Auto Apply" enabled. There's less clutter after the banned tags are removed and similar tags are combined, and with sorting enabled it is much easier to see what is missing and what is wrong.
+
+When you hover the mouse over a tag in the preview, the associated tags are highlighted in the text and bubbles. This makes finding the separate parts of a combined tag easier.
 
 
 ## Groups
