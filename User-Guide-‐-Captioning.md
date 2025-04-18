@@ -276,6 +276,71 @@ If multiple values are captured, they can be accessed like:
 | `{{A.all}}` | All values joined by the caption separator |
 
 
+# Multi-Edit Mode
+When multiple images are selected in the Gallery, the Caption Window will automatically switch to Multi-Edit mode.<br>
+How to select images in the Gallery: [Image Selection](https://github.com/FennelFetish/qapyq/wiki/User-Guide#image-selection)
+
+In this mode, all captions of the selected images are combined into one text. The bubbles and text highlighting will show bright colors for tags which appear in all files. Tags that are only partially present in a few files are shown in muted colors.
+
+Each tag in the text remembers which files it belongs to.<br>
+When you edit a tag, only the files which contain the original tag are changed.
+
+When the text cursor is placed over a tag, or when the mouse hovers a bubble, the images that contain that tag are highlighted in the Gallery with beveled corners and colored background behind the filename.<br>
+This highlighting shows which files would be affected if you edit a tag.
+
+Adding a new tag will append it to all selected files.<br>
+Removing a tag will remove it from all files that contain it.
+
+Saving the caption using the `Save` button or by pressing `Ctrl+S` will save each individual caption to the selected `.json` key or `.txt` file.<br>
+Pressing the `Reload` button will reload each individual caption.
+
+`Apply Rules` will apply the current rules to each individual caption, but the `Refined Preview` shows the effect of the rules on the combined Multi-Edit text. It is therefore not a preview of individual refined captions.
+
+When the image selection is cleared and Multi-Edit mode exited without saving, the edited captions for each individual image are stored in memory.
+
+
+## Splitting Tags
+Splitting a tag by inserting a comma will add a new tag to all files which contained the original tag.<br>
+The original tag is updated to one half of the split.
+
+The comma has to be inserted in the middle of a tag. If the comma is inserted at the beginning or the end, it will be detected as a completely new tag and appended to all files.
+
+The tags can be edited normally afterwards and only the files which contained the original tag are affected. This way, new tags can be added to only the files that contain a certain other tag.
+
+Example:<br>
+File 1: `denim pants, black pants`<br>
+File 2: `denim pants, black pants, short hair`<br>
+File 3: `black pants, short hair`
+
+Multi-Edit text: `denim pants, black pants, short hair`<br>
+Split first tag: `denim, pants, black pants, short hair` (insert comma)<br>
+Further editing: `denim pants, long pants, black pants, short hair`<br>
+
+Results:<br>
+File 1: `denim pants, long pants, black pants`<br>
+File 2: `denim pants, long pants, black pants, short hair`<br>
+File 3: `black pants, short hair` (unchanged)
+
+<br>
+Another way of splittig: Write into an existing tag at its start, then insert a comma to split it.
+
+Example:<br>
+File 1: `denim pants, black pants`<br>
+File 2: `denim pants, black pants, short hair`<br>
+File 3: `black pants, short hair`
+
+Multi-Edit text: `denim pants, black pants, short hair`<br>
+Edit first tag: `long pants denim pants, black pants, short hair`<br>
+Split first tag: `long pants, denim pants, black pants, short hair` (insert comma)<br>
+
+Results:<br>
+File 1: `long pants, denim pants, black pants`<br>
+File 2: `long pants, denim pants, black pants, short hair`<br>
+File 3: `black pants, short hair` (unchanged)
+
+
+
+
 # Focus Mode
 Instead of going image-by-image and tagging them completely, it can be much faster to go vertically, aspect-by-aspect. The Focus tab in the Caption Window provides mouse and keyboard controls for quickly editing tags in this way. As the name suggests, in this mode we're focusing on just a few tags, the keyboard shortcuts are easier to memorize and we can keep our eyes on the image.
 
