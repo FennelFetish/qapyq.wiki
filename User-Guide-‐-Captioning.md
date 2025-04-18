@@ -50,7 +50,7 @@ The Gallery Window shows little icons for the caption state:
 
 ## Rules
 
-When clicking the `Apply Rules` button at the bottom of the window, it will apply the current rules to the current caption. The groups described in the next chapter are also part of the rules.
+When clicking the `Apply Rules` button at the bottom of the window, it will apply the current rules to the current caption. The groups and conditionals described in the next chapters are also part of the rules.
 
 The rules are applied in this order:
 1. Full text search and replace
@@ -198,6 +198,61 @@ When used in group-tags like `{{color}} shirt`, the wildcard variable will expan
 Clicking a group-tag with wildcards will open a menu with a list of expanded values. Clicking one of these entries will do the same as clicking any group-tag: Toggle the tag in the caption text. Multiple wildcards can be used in the same group-tag, but beware of combinatorial explosion.
 
 Wildcards are saved as part of the rules preset. To edit the wildcards, press the `Wildcards...` button on the right side below the groups.
+
+
+## Conditional Rules
+
+The conditionals allow to execute actions on the tags if some conditions are met.
+
+They consist of one or multiple conditions on the left, and one or multiple actions on the right. The conditions are evaluated using the defined expression, which defaults to `and`, meaning all conditions must be met.<br>
+When the result of the expression is true, all actions are executed.
+
+The conditions all capture the value they're matching, which then can be referenced in actions (optional). The letter in front of the condition shows the variable name. It is used as `{{A}}`, `{{B}}`, etc.
+
+### Conditions
+The text field for the first parameter takes a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
+
+| Condition | Parameters | True if | Captures |
+| --------- | ---------- | ----------- | -------- |
+| All tags present | List of tags | All defined tags are present in the caption. | TBD |
+| Any tags present | List of tags | At least one tag is present in the caption. | The first present tag. |
+| Some tags present | List of tags, min count, max count | The number of present tags lies between min and max (inclusive). | List of present tags in the same order as in the caption. |
+| Any words present | List of words | Any word(s) are present in any tag. | The first present word. |
+
+### Actions
+The parameters take a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
+
+The parameters marked with "*" will not strip spaces, so write it like this: `tag1,tag2,tag3`.
+
+| Action | Parameters | Description |
+| ------ | ---------- | ----------- |
+| Add tags | List of tags | Appends the tags to the caption. |
+| Remove tags | List of tags | Removes the tags from the caption. |
+| Remove tags containing | List of strings * | Removes tags which contain any of the strings. |
+| Replace tags | List of search tags, list of replacement tags * | Replaces the first search tag with the first replacement tag. The second with the second, etc.<br>If one of the parameters has more elements than the other, it will be truncated. |
+| Replace words | List of search words, list of replacement words * | Replaces the first search word with the first replacement word. The second with the second, etc.<br>If one of the parameters has more elements than the other, it will be truncated. |
+
+### Expression
+The default expression is `and`, which means that all conditions are AND-ed together: They all must be true.<br>
+When you set the expression to `or`, the conditions will be OR-ed together: At least one condition must be true.
+
+The expression can also be written more explicitly, using the conditions' letters. Basic logic operators are supported. Examples:
+| `True` | The actions are always executed. |
+| `A` | True when condition A is true. |
+| `A and B` | True when both conditions A and B are true. |
+| `not A` | True when A is false. |
+| `A == B` | True when both A and B are true, or both are false. |
+| `A != B` | True when A and B have different values. |
+| `A.val == "tag"` | True when the captured value of A equals "tag". |
+| `A.val != B.val` | True when A and B capture different values. |
+| `A and (B or C)` | Can and should use parantheses. |
+| `(not A) xor (B and C)` | I'm gonna stop writing it out. |
+
+Conditions that evaluate to false will not capture a value. When such a variable is used in parameter for an action, it will be empty, even when the whole expression evaluates to true.
+
+### Variables
+
+
 
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
