@@ -294,6 +294,8 @@ Adding a new tag will append it to all selected files.<br>
 Removing a tag will remove it from all files that contain it.
 
 Double-clicking a bubble will add the tag to all files where it is missing.<br>
+This is also useful for copying tags from one image to another.
+
 Changing the order of tags is not 100% accurate, but a tag will be placed into the general region.
 
 Saving the caption using the `Save` button or by pressing `Ctrl+S` will save each individual caption to the selected `.json` key or `.txt` file.<br>
