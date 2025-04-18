@@ -276,6 +276,31 @@ If multiple values are captured, they can be accessed like:
 | `{{A.all}}` | All values joined by the caption separator |
 
 
+# Focus Mode
+Instead of going image-by-image and tagging them completely, it can be much faster to go vertically, aspect-by-aspect. The Focus tab in the Caption Window provides mouse and keyboard controls for quickly editing tags in this way. As the name suggests, in this mode we're focusing on just a few tags, the keyboard shortcuts are easier to memorize and we can keep our eyes on the image.
+
+The idea is to enter a few tags to focus on. For example, focus on the perspective using the tags `straight-on, three quarter view, from side, from behind` which are often missed by the tagging models. It will then display bubbles for these tags. When clicking a bubble, the tag will be appended to the current caption if it doesn't already exist.
+
+Additionally, the bubbles show the keyboard shortcut for setting the tag. To enable them, press the `Enable Keyboard Shortcuts` button below. It will turn green. The keyboard shortcuts are disabled when another GUI element is selected, or when you press `ESC`.
+
+Up to 9 tags can be controlled using the numbers `1-9` on the keyboard.<br>
+Press `0` or click the `Unselect All` bubble to remove all focus tags from the current caption.
+
+When `Mutually Exclusive` is enabled, setting a tag will remove all other focus tags from the caption.
+
+Pressing `Enter` will save the current caption and load the next image.<br>
+Use the left and right `Arrow keys` to navigate between images without saving the caption.
+
+While the focus mode is active, text highlighting will use muted colors for all other tags. Switch to another tab in the Caption Window to restore the colors without losing your focus tags.
+
+## Auto Save Captions and Skip Images
+When `Auto Save` is enabled, the current caption is saved each time you add or remove a tag through the focus tab.
+
+To automatically load the next image after saving, you can click and enable the toggle button in the bottom right corner of the Caption Window. This is a fast way for editing lots of captions: Each key press will set a tag, save the caption and skip to the next image.
+
+The title bar of the Main Window shows the current and total image number. Auto-skipping will not loop the images, so when the images stop changing, you know you're done. 
+
+
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
 1. Generate captions and/or tags.
