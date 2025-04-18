@@ -280,6 +280,8 @@ If multiple values are captured, they can be accessed like:
 When multiple images are selected in the Gallery, the Caption Window will automatically switch to Multi-Edit mode.<br>
 How to select images in the Gallery: [Image Selection](https://github.com/FennelFetish/qapyq/wiki/User-Guide#image-selection)
 
+At the bottom of the Caption Window there will be an additional toggle button showing the number of selected files. Click this button to toggle between Multi-Edit and Single-Edit mode without losing the image selection. Right-click that button to clear the selection and return to Single-Edit mode.
+
 In this mode, all captions of the selected images are combined into one text. The bubbles and text highlighting will show bright colors for tags which appear in all files. Tags that are only partially present in a few files are shown in muted colors.
 
 Each tag in the text remembers which files it belongs to.<br>
@@ -290,6 +292,9 @@ This highlighting shows which files would be affected if you edit a tag.
 
 Adding a new tag will append it to all selected files.<br>
 Removing a tag will remove it from all files that contain it.
+
+Double-clicking a bubble will add the tag to all files where it is missing.<br>
+Changing the order of tags is not 100% accurate, but a tag will be placed into the general region.
 
 Saving the caption using the `Save` button or by pressing `Ctrl+S` will save each individual caption to the selected `.json` key or `.txt` file.<br>
 Pressing the `Reload` button will reload each individual caption.
@@ -303,11 +308,11 @@ When the image selection is cleared and Multi-Edit mode exited without saving, t
 Splitting a tag by inserting a comma will add a new tag to all files which contained the original tag.<br>
 The original tag is updated to one half of the split.
 
-The comma has to be inserted in the middle of a tag. If the comma is inserted at the beginning or the end, it will be detected as a completely new tag and appended to all files.
+The comma has to be inserted in the middle of a tag. If the comma is inserted at the beginning or the end (next to another comma), it will be detected as a completely new tag and appended to all files.
 
 The tags can be edited normally afterwards and only the files which contained the original tag are affected. This way, new tags can be added to only the files that contain a certain other tag.
 
-Example:<br>
+Example: Adding "long pants" to File 1 and 2 which contain "denim pants".<br>
 File 1: `denim pants, black pants`<br>
 File 2: `denim pants, black pants, short hair`<br>
 File 3: `black pants, short hair`
@@ -339,6 +344,42 @@ File 2: `long pants, denim pants, black pants, short hair`<br>
 File 3: `black pants, short hair` (unchanged)
 
 
+## Merging Tags
+You can merge two neighboring tags by removing the comma between them. The resulting tag will appear in the same files as the left AND right tag. It is added to the files of both tags if necessary.
+
+When merging multiple tags for `... pants` for example, the resulting tag is present in all captions containing any `pants` tag. This is a quick method to ensure all pants are tagged the same way.
+
+Before merging multiple tags, you may have to reorder the tags so they are next to each other.
+
+Example: Change all pants to "long black denim pants".<br>
+File 1: `denim pants, black pants`<br>
+File 2: `long pants, blue pants`<br>
+File 3: `pants, short hair`
+
+Multi-Edit text: `denim pants, long pants, pants, black pants, blue pants, short hair`<br>
+Merge tags: `denim pants long pants pants black pants blue pants, short hair` (remove commas)<br>
+Editing: `long black denim pants, short hair`<br>
+
+Results:<br>
+File 1: `long black denim pants`<br>
+File 2: `long black denim pants`<br>
+File 3: `long black denim pants, short hair`
+
+You can also just hold `Backspace` in the last tag to merge the tags after reordering. When characters are deleted, the tags are edited. And when a comma is deleted, two tags are merged.
+
+
+## Pasting Text or Editing Selections
+Whenever a change is made to the caption text in Multi-Edit mode, the difference is calculated and operations are performed to transform the old state into the new one.
+
+When making changes to multiple tags at the same time, by for example pasting text into the middle or overwriting a long text selection, the update can become hard to predict. The state will be consistent, but without knowing the rules in-depth, you might not foresee which files are affected.
+
+Additionally, splits and merges have additional checks and will only be used when the intent is clear (single commas are inserted or removed). Otherwise it will fall back to simply replacing/changing tags.
+
+As general rules:
+- Avoid editing text selections that span multiple tags.
+- Avoid pasting text containing the separator into a text selection that spans multiple tags.
+
+When you want to change all files anyway, you can safely paste and edit whatever you want. Some tags might only be partially present after pasting, because they inherited from an existing tag. Double-click on the bubbles to ensure full presence.
 
 
 # Focus Mode
