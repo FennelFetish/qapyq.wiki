@@ -363,7 +363,7 @@ Selected images are shown with a dashed border. The active image, which is displ
 The active image is always part of the selection, and the Gallery's status bar shows the number of selected images.
 
 Most notably, when selecting multiple images, the Caption Window will automatically switch to Multi-Edit mode where the combined captions of the selected images can be edited simultaneously. In this mode, the Gallery will additionally highlight images which contain the selected tag from the Caption Window.<br>
-See [Captioning](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning) for more information.
+See [Multi-Edit Mode](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#multi-edit-mode) for more information.
 
 To select images, these options are available:
 - Hold the `left mouse button` and drag the mouse over multiple images in the Gallery.
