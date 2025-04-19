@@ -1,4 +1,4 @@
-![Screenshot of qapyq with its 4 windows open.](https://www.alchemists.ch/qapyq/overview-2.jpg)
+![Screenshot of qapyq with its 5 windows open.](https://www.alchemists.ch/qapyq/overview-3.jpg)
 
 ![Quick cropping](https://www.alchemists.ch/qapyq/crop.gif)
 
