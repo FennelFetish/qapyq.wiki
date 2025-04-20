@@ -17,7 +17,8 @@ JSON files can be read and edited with any text editor. Just make sure to includ
 
 The Caption Window allows manual editing of captions. It works best with lists of comma-separated tags.
 
-The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop). Clicking on a bubble will select the respective tag.
+The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).<br>Clicking on a bubble will select the respective tag and focus the text field for writing.<br>
+Clicking on a bubble while holding `CTRL` will move that tag after the selected tag (where the text cursor is).
 
 You can move the cursor and navigate between tags inside the caption text by pressing `ALT`+`Arrow keys`. Pressing only the `ALT` key will select the current tag.
 
@@ -351,7 +352,8 @@ You can merge two neighboring tags by removing the comma between them. The resul
 
 When merging multiple tags for `... pants` for example, the resulting tag is present in all captions containing any `pants` tag. This is a quick method to ensure all pants are tagged the same way.
 
-Before merging multiple tags, you may have to reorder the tags so they are next to each other.
+Before merging multiple tags, you may have to reorder the tags so they are next to each other.<br>
+You can click on a bubble while holding `CTRL` to move it after the currently selected tag (where the text cursor is). CTRL-clicking multiple bubbles will place them next to each other and prepare them for merging.
 
 Example: Change all pants to "long black denim pants".<br>
 File 1: `denim pants, black pants`<br>
