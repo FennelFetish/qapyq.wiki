@@ -13,3 +13,7 @@
 ![Draw masks manually or apply automatic detection and segmentation](https://www.alchemists.ch/qapyq/mask-2.gif)
 
 ![Create masks and record operations into macros, which serve as basis for automated cropping.](https://www.alchemists.ch/qapyq/macro.jpg)
+
+![Transform tags using Conditional Rules](https://www.alchemists.ch/qapyq/cond-footwear-hair-floor.gif)
+
+![Caption Multi-Edit and Focus Mode](https://www.alchemists.ch/qapyq/multiedit-focus.gif)
