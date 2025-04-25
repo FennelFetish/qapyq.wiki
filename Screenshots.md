@@ -16,4 +16,4 @@
 
 ![Transform tags using Conditional Rules](https://www.alchemists.ch/qapyq/cond-footwear-hair-floor.gif)
 
-![Caption Multi-Edit and Focus Mode](https://www.alchemists.ch/qapyq/multiedit-focus.gif)
+![Caption Multi-Edit and Focus Mode](https://www.alchemists.ch/qapyq/multiedit-focus-compressed.gif)
