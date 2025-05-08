@@ -251,7 +251,7 @@ When saving images from the Crop/Scale/Mask tools, the destination path can be s
 The default export path can be changed in the `qapyq_config.json` file using the `path_export` setting.<br/>
 When using a relative path in the template, it will be based on this setting.
 
-The following variables can be used to define a dynamic path. This info is also shown in the application when editing the path template.
+The following variables can be used to define a dynamic path. This info is also shown in the application when editing the path template. Functions and variables for referencing entries from the json/txt files are also available. See [Templates](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#templates) for more information.
 ```
     {{path}}      Image path
     {{path.ext}}  Image path with extension
@@ -272,7 +272,8 @@ Examples:
 ```
     {{name}}_{{w}}x{{h}}.webp
     {{path}}-masklabel.png
-    /home/user/Pictures/{{folder}}/{{date}}-{{time}}_{{w}}x{{h}}.{{ext}}
+    /home/user/Pictures/{{w}}x{{h}}/{{folder}}/{{name}}_{{date}}.jpg
+    {{name}}_{{tags.tags#replace:, :_}}.{{ext}}
 ```
 
 ## Scaling Presets
