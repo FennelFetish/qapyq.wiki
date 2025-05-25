@@ -505,7 +505,7 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
 | `#join` | `variable`, `separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality:, }}` |
 | `#noprefix` | `prefixes` = `A ,a ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
-| `#nosubsets` | `variable`, `separator` = `, `,<br>`variable separator` = `,.:;` | Removes elements from the value for which all words exist in any element of `variable`. Ignores case. Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
+| `#nosubsets` | `variable`, `separator` = `, `,<br>`variable separator` = `,.:;`,<br>`word separator` = ` -` | Removes elements from the value for which all words exist in any element of `variable`.<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Ignores case. To make words, it splits all elements by all characters in `word separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
 
 Examples:<br>
 `{{captions.caption#lower}}`<br>
