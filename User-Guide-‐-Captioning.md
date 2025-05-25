@@ -212,15 +212,17 @@ The conditions all capture the value they're matching, which then can be referen
 
 The condition letters and the expression will preview the state for the current caption. Green means it evaluates to true. Red means false.
 
+Conditions and actions that take a list of words as parameters will accept multiple words such as `blue sky`. They will check if the words are really single words surrounded by whitespace, thus `deep blue sky` would match, but `deepblue sky` wouldn't. It's not a substring search.
+
 ### Conditions
 The text field for the first parameter takes a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
 
 | Condition | Parameters | True if | Captures |
 | --------- | ---------- | ----------- | -------- |
-| All tags present | List of tags | All defined tags are present in the caption. | TBD |
+| All tags present | List of tags | All defined tags are present in the caption. | List of present tags in the same order as in the caption. |
 | Any tags present | List of tags | At least one tag is present in the caption. | The first present tag. |
 | Some tags present | List of tags,<br>min count, max count | The number of present tags lies between min and max (inclusive). | List of present tags in the same order as in the caption. |
-| Any words present | List of words | Any word(s) are present in any tag. | The first present word. |
+| Any words present | List of words | Any word(s) are present in any tag. | The first present word(s). |
 
 ### Actions
 The parameters take a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
@@ -232,8 +234,8 @@ The parameters marked with "*" will not strip spaces, so you may want to write i
 | Add tags | List of tags | Appends the tags to the caption. |
 | Remove tags | List of tags | Removes the tags from the caption. |
 | Remove tags containing | List of strings * | Removes tags which contain any of the strings. |
-| Replace tags | List of search tags,<br>list of replacement tags * | Replaces the first search tag with the first replacement tag. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
-| Replace words | List of search words,<br>list of replacement words * | Replaces the first search word with the first replacement word. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
+| Replace tags | List of search tags,<br>List of replacement tags * | Replaces the first search tag with the first replacement tag. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
+| Replace words | List of search words,<br>List of replacement words * | Replaces the first search word(s) with the first replacement word(s). The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
 
 ### Expression
 The default expression is `and`, which means that all conditions are AND-ed together: They all must be true.<br>
