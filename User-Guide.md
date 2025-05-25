@@ -144,6 +144,8 @@ To save the current layers, click this `Export` button or press `Ctrl+E`.
 
 ### Operations
 The following operations are provided for editing. If not specified, a left or right click into the image will apply the operation.
+
+**Basic Operations:**
 * Brush
   - Draw brush strokes while holding left mouse button.
   - Erase while holding right mouse button.
@@ -177,15 +179,25 @@ The following operations are provided for editing. If not specified, a left or r
   - Softens the layer
   - Direction "outwards" keeps bright pixels bright.
   - Direction "inwards" keeps dark pixels dark.
+* Blend Layers
+  - Blends another layer into the currently active layer.
+  - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
+    - The exception is "Subtract", which subtracts the source layer from the active layer.
+
+**Generate:**
 * Detect Padding
   - Detects padding or borders in the image and fills these regions with the selected color in the mask.
   - The padding regions in the image need to have a similar color, e.g. black. The tolerance setting can be increased if the colors are too different.
   - The min and max color settings define the range of colors in the image that can be detected as padding (the image is converted to greyscale for the detection). Use this to only detect black borders and ignore white borders, for example.
   - It only works for straight padding at the top/left/right/bottom. It can't fully detect diagonal padding for rotated images.
-* Blend Layers
-  - Blends another layer into the currently active layer.
-  - Most of the modes are commutative, meaning the result is the same whether A is blended into B, or B into A.
-    - The exception is "Subtract", which subtracts the source layer from the active layer.
+* Centroid Rectangle
+  - Creates a maximally enlarged rectangle around the centroid of white pixels in the mask.
+    - Helps with cropping images to new aspect ratios while keeping the region of interest (use a detection model).
+  - The rectangle will have the defined aspect ratio. Its orientation depends on the orientation of the image.
+  - All pixels above the value 0 are used to calculate the geometric center.
+  - If the mask is completely black, the rectangle is placed at the center of the image.
+
+**Conditions:**
 * Condition: Color Range
   - Retrieves the minimum and maximum color values from the mask layer and compares them to the specified range.
   - Sets the whole layer to white if the values are inside the range.
@@ -202,12 +214,14 @@ The following operations are provided for editing. If not specified, a left or r
   - Use this together with "Detect" and "Blend Layers" in macros to, for example, conditionally skip images with multiple people. Or to only process images where the head and feet are detected.
   - All pixel values above 0 will connect regions. If your background is not black, you may need to binarize your mask first using "Threshold".
   - You can copy the layer with the detections to a new layer (Blend Layers - Add), do the processing there and evaluate the condition, then multiply the result back into the original layer.
-* Run Macro
-  - Replay a previously recorded macro.
+
+**User-Defined:**
 * Detect
   - Run a model that detects boxes (e.g. face detection).
 * Segment
   - Run a model that segments the image with pixel-accuracy (e.g. masks foreground and removes background).
+* Run Macro
+  - Replay a previously recorded macro.
 
 ### History
 A history of operations is kept per layer.<br/>
