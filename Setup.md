@@ -1,5 +1,5 @@
 # Installation
-Requires Python.
+Requires Python 3.10 or later.
 
 By default, prebuilt packages for CUDA 12.4 are installed. If you need a different CUDA version, change the index URL in `requirements-pytorch.txt` and `requirements-llamacpp.txt` before running the setup script.
 
@@ -22,6 +22,20 @@ If git was used to clone the repository, simply use `git pull` to update.
 If the repository was downloaded as a zip archive, download it again and replace the installed files.
 
 New dependencies may be added. If the program crashes or fails to start, run the setup script again to install the missing packages.
+
+### Installation Troubleshooting
+
+
+#### No space left on device
+During installation, packages are extracted into your temporary folder. Some packages may require a few GB of temporary space. If you encounter this error even though your disk has plenty of space left, you might be running out of space on the RAM disk for the `/tmp` folder.
+
+Try setting a different temporary folder and start the `setup.sh` like this:<br>
+```
+cd qapyq
+mkdir tmp
+TMPDIR=./tmp ./setup.sh
+rmdir tmp
+```
 
 
 # Configuration
