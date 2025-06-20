@@ -179,12 +179,12 @@ Use `ssh-add "/path/to/private.key"` or PuTTY's `pageant` to decrypt and store t
 
 The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, multiple hosts can be configured with different device numbers. Note that the device number is currently only used in transformer backends.
 
-Speedup can also be achieved by spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.<br/>
+Speedup can also be achieved by spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.
 To start additional processes locally:
 - `sh -c "/path/to/qapyq/run-host.sh 0"`
-  - On Linux clients
+  - On Linux
 - `cmd.exe /c "C:\path\to\qapyq\run-host.bat 0"`
-  - On Windows clients, probably. I haven't tested this.
+  - On Windows, probably. I haven't tested this.
 
 ## Per-Host Model Settings
 If your local or remote hosts have a different amount of VRAM, you may have to use different settings per host for loading the models (number of layers, quantization).
@@ -196,4 +196,4 @@ The console will show "Using preset ..." when it found the overriding preset.
 
 The sample settings are the same across all hosts and model paths are still translated, which allows to test the presets locally.
 
-It might also be possible to set a different model for a host, for example one with more or less parameters, but I haven't tested this. It would of course produce different captions for the images that were queued to this host.
+It might also be possible to set a different model for a host, for example one with more or less parameters, but I haven't tested this. It would of course produce different captions for the images that were processed on this host.
