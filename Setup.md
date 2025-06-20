@@ -77,9 +77,11 @@ An exception is the `transparent-background` package for the "InSPyReNet RemBg" 
 
 - GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
 - The WD tagging models need the `.onnx` file + the `selected_tags.csv`.
+  - The CSV file is the same for all WD variants.
 - Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.
   - Models made for Adetailer should work too, since Adetailer also uses YOLO.
 - All other models (transformers, torch) need the whole folder with all the files.
+  - I haven't fully tested which files are necessary for each model, but generally, you don't have to download screenshots or examples.
 
 ## Prequantized Models (AWQ/GPTQ)
 These should work, but the required packages are not installed by default.
@@ -106,7 +108,8 @@ If your results contain lots of inaccurate tags, try raising the threshold a bit
 
 ### Mask
 
-Some models, like YOLO detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.
+Some models, like YOLO detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.<br/>
+The "Detect" operation in the Mask Tool has a "Retrieve" button which can load the classes directly from a model.
 
 Often, we're only interested in a few of the classes. Put these classes into the text box and separate them with comma. You can create presets using the same model, but for different classes.<br/>
 If the text box is empty, all detections are added to the mask.
@@ -133,3 +136,64 @@ If the text box is empty, all detections are added to the mask.
 | Qwen2-VL 2B/7B | None | 100% | 100% |
 
 I haven't tried InternVL-2-76B or Qwen2-VL-72B.
+
+# Host Setup for Remote Inference
+qapyq supports running inference on remote machines over SSH. For this, you need to:
+1. Setup the SSH server on the remote machine.
+2. Setup the SSH client on your local machine.
+   - On Windows, PuTTY can be used as the SSH client.
+3. Install qapyq on the remote machine using the setup script.
+4. Upload your models to the remote machine.
+   - Models need to be placed into the same folder structure as locally.
+   - The paths are translated using the "Model Base Path" setting in the Hosts Window.
+5. Add the remote machine as a host in qapyq's Hosts Window (opens with Ctrl+H).
+   - See below for example commands.
+
+Communication between the qapyq GUI and the remote host works exclusively through pipes over the secure SSH connection.
+
+When starting a task, images are uploaded and the remote host caches them only in memory. The number of images which are kept in the cache can be configured with the "Queue Size" option in the Hosts Window.
+
+Multiple hosts can be used in the same task, which scales well and speeds up the task considerably. Images are queued to all hosts that are selected in the Hosts Window.<br/>
+Alternatively, only one host can be activated before starting a task, which keeps other hosts available for other tasks.
+
+## Commands
+Below are a few example commands which you can enter in the Hosts Window.<br/>
+Replace the path to the `run-host.sh` or `run-host.bat` script with the actual path on the remote host.
+
+For Linux clients:
+- `ssh hostname "/srv/qapyq/run-host.sh"`
+  - Use this if you made a profile for `hostname` in your `~/.ssh/config`.
+- `ssh -i "/path/to/private.key" -l [remote-username] -p [port] [ip-address] "/srv/qapyq/run-host.sh"`
+  - For Linux remote hosts.
+- `ssh -i "/path/to/private.key" -l [remote-username] -p [port] [ip-address] "C:\qapyq\run-host.bat"`
+  - For Windows remote hosts.
+
+For Windows clients when using PuTTY, create a profile in PuTTY and then use `plink.exe`:
+- `"C:\Program Files\PuTTY\plink.exe" profile "/srv/qapyq/run-host.sh"`
+  - For Linux remote hosts.
+- `"C:\Program Files\PuTTY\plink.exe" profile "C:\qapyq\run-host.bat"`
+  - For Windows remote hosts.
+
+qapyq won't ask for passwords for logins or keys. The command must run without expecting input, otherwise the connection will fail.
+Use `ssh-add "/path/to/private.key"` or PuTTY's `pageant` to decrypt and store the key beforehand. You could also add the password to the command, but it would be saved as plaintext in `qapyq_config.json`.
+
+The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, multiple hosts can be configured with different device numbers. Note that the device number is currently only used in transformer backends.
+
+Speedup can also be achieved by spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.<br/>
+To start additional processes locally:
+- `sh -c "/path/to/qapyq/run-host.sh 0"`
+  - On Linux clients
+- `cmd.exe /c "C:\path\to\qapyq\run-host.bat 0"`
+  - On Windows clients, probably. I haven't tested this.
+
+## Per-Host Model Settings
+If your local or remote hosts have a different amount of VRAM, you may have to use different settings per host for loading the models (number of layers, quantization).
+
+This works for caption and LLM presets: To create an overriding preset for a host, open the Model Settings Window, duplicate the original preset and add ` [hostname]` at the end of the preset name (replace hostname with the exact name from the Hosts Window, case-sensitive). Spaces between the preset name and the `[` are optional.
+
+When starting a task, select the original preset without hostnames. The overriding preset with `[hostname]` is then used for the denoted host, or if no per-host preset exists, the selected original preset is used.<br/>
+The console will show "Using preset ..." when it found the overriding preset.
+
+The sample settings are the same across all hosts and model paths are still translated, which allows to test the presets locally.
+
+It might also be possible to set a different model for a host, for example one with more or less parameters, but I haven't tested this. It would of course produce different captions for the images that were queued to this host.
