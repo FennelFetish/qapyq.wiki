@@ -67,6 +67,14 @@ Currently, it simply checks if the filename ends with this suffix. For showing i
 
 The Mask Tool allows defining a more flexible path template for loading and saving masks.
 
+## GPU Device Number
+If you have multiple GPUs, you can set the device number in the `infer_devices` setting. This setting takes a list of values, but only the first one is used currently.
+
+Also note that only transformer backends will currently use this value.
+
+To use multiple GPUs at once for data parallel processing, you can setup multiple hosts for the local machine and spawn multiple inference subprocesses.<br/>
+See [Host Setup for Remote Inference](https://github.com/FennelFetish/qapyq/wiki/Setup#host-setup-for-remote-inference).
+
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
 
