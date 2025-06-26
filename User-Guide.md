@@ -315,15 +315,17 @@ Scaling and rotating are performed in a single transformation to minimize qualit
 - "Lanczos" is great for upscaling, but it has a slight sharpening effect. If that's undesired, you can choose "Cubic" instead.
 
 ### Formats
-- PNG is a lossless format. It still supports a compression parameter, which is set to the maximum (slower saving but smaller files).
-- WEBP export is done using lossless compression with maximum quality.
+For writing images, qapyq uses the Pillow library with an additional JXL plugin. All of Pillow's export formats can be chosen by using the respective file extension, but only the formats listed below use custom settings. For a full list of supported formats and their default settings see the [Pillow Documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html).
+
 - JPEG is a lossy format. Quality is set to maximum and chroma subsampling is disabled.
-- TIFF export uses tiff_lzw compression.
+- JXL export uses lossless compression.
+- PNG is a lossless format. Its compression is set to the maximum (slower saving but smaller files).
+- TIFF export uses lossless tiff_lzw compression.
+- WEBP export uses lossless compression.
 
-PNG and WEBP support transparency (alpha channel). The color channels are preserved.
+PNG, WEBP and JXL support transparency (alpha channel). The color channels are preserved.
 
-For writing images, qapyq uses the Pillow library. All of Pillow's export formats can be chosen by using the respective file extension, but only the formats listed above use custom settings. For a full list of supported formats and their default settings see the [Pillow Documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html).
-
+Altough PNG is a widely supported format, it's very slow for saving RGB images. Consider using another lossless format for saving images, if your training software allows.
 
 # Auxiliary Windows
 
