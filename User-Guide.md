@@ -4,11 +4,11 @@ Use the toolbar at the top of the Main Window to select tools and toggle windows
 
 
 ## Main Window
-- Burger menu in top left corner of Main Window:
+- There's a burger menu (☰) in the top left corner of the Main Window:
   - Shows available keyboard shortcuts (global shortcuts that work in all windows).
-  - Use the Model Settings to configure your models.
-- Load image by drag and dropping files or folders into the Main Window.
-  - Hold SHIFT while dropping to append files.
+  - Use the [Model Settings](https://github.com/FennelFetish/qapyq/wiki/Setup#model-setup) to configure your models.
+- Load images by drag and dropping files or folders into the Main Window.
+  - Hold `SHIFT` while dropping to append files.
 
 
 ## Image Viewer
@@ -20,12 +20,16 @@ For example, the Crop Tool uses the mouse wheel for adjusting the crop region in
 
 In these cases, you can hold `CTRL` to switch back to zooming and panning.
 
+Reset the view (zoom and pan) with the `0` key.
+
 To navigate between images, press the `LEFT` or `RIGHT` arrow key, or the forward/backward mouse button.<br/>
 Pressing the `UP` and `DOWN` arrow keys will navigate to the next or previous folder.
 
 When another window is focused, like when editing captions in the Gallery's list view, you can change the image with `Ctrl+PageDown` and `Ctrl+PageUp`.
 
 # Tools
+
+In addition to the buttons in the tool bar, you can also switch between tools by pressing `Ctrl+1` - `Ctrl+7`.
 
 ## Slideshow Tool
 In this viewing mode you can navigate through images with the mouse wheel.
@@ -324,7 +328,9 @@ For writing images, qapyq uses the Pillow library. All of Pillow's export format
 # Auxiliary Windows
 
 qapyq's interface is split into multiple windows which can be placed on multiple monitors.<br/>
-These windows all depend on the currently loaded and displayed image in the Main Window. When the image is changed, so does the content in the auxiliary windows.
+These windows all depend on the currently loaded and displayed image in the Main Window. When the image changes, so does the content in the auxiliary windows.
+
+Toggle windows by clicking the respective button in the tool bar, or by pressing `F1` - `F4`.
 
 ## Gallery
 
