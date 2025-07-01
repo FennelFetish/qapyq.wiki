@@ -388,6 +388,14 @@ As general rules:
 
 When you want to change all files anyway, you can safely paste and edit whatever you want. Some tags might only be partially present after pasting, because they inherited from an existing tag. Double-click on the bubbles to ensure full presence.
 
+## Tips for Multi-Edit Mode
+When many images with automatically generated tags are selected, the amount of tags can be overwhelming. To get a better overview you can sort the tags:
+1. In the Caption Window's burger menu in the bottom left corner, go to the `Apply Rules` submenu.
+2. Unselect all rules but keep `Remove banned tags` and `Sort tags`.
+3. After selecting images and entering Multi-Edit Mode, click the `Apply Rules` button.
+   - This will apply the selected rules to the individual captions of all selected images.
+
+This presumes you have created groups for sorting.
 
 # Focus Mode
 Instead of going image-by-image and tagging them completely, it can be much faster to go vertically, aspect-by-aspect. The Focus tab in the Caption Window provides mouse and keyboard controls for quickly editing tags in this way. As the name suggests, in this mode we're focusing on just a few tags, the keyboard shortcuts are easier to memorize and we can keep our eyes on the image.
