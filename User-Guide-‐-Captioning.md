@@ -492,6 +492,10 @@ In the Caption and Batch Window, you can define prompt and save formats using te
 | `{{folder}}` | Folder name of the image |
 | `{{folder-1}}` | Parent folder 1 (or 2, 3...) |
 | `{{folder:/home}}` | Folder hierarchy from `/home` to the image |
+| `{{date}}` | Date yyyymmdd |
+| `{{time}}` | Time hhmmss |
+| `{{static:text}}` | Returns the entered `text` for further processing with functions, e.g. shuffle.
+| `{{coinflip}}` | Randomly returns 0 or 1 with a 50/50 chance by default. Takes arguments:<br>`{{coinflip:TrueText:FalseText:chance}}`, where `chance` is an integer.<br>The chance for "TrueText" to appear is `1 / chance`.
 
 Variables are highlighted in different colors, and the preview shows the replacement text in the same color.
 
@@ -506,6 +510,7 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#upper` |  | Converts to uppercase |
 | `#strip` |  | Removes whitespace like space and newlines from the beginning and the end. |
 | `#oneline` |  | Removes all line separators and condenses the value to one line. |
+| `#default` | `text` | Returns `text` when the value is empty. |
 | `#first` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and returns the first `count` elements. |
 | `#drop` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and removes the last `count` elements. |
 | `#replace` | `search string`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search string` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
@@ -527,3 +532,6 @@ This will randomize the order of tags while keeping the first 3 tags at the begi
 
 You can chain multiple functions: `{{captions.caption#lower#replace:,:#shufflekeep:1:. }}`<br>
 This will convert the caption to lowercase, remove all commas and shuffle the sentences while keeping the first sentence at the beginning.
+
+`{{tags.tags#shuffle#first}}`<br>
+This will return a random tag.
