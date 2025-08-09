@@ -285,7 +285,7 @@ How to select images in the Gallery: [Image Selection](https://github.com/Fennel
 
 At the bottom of the Caption Window there will be an additional toggle button showing the number of selected files. Click this button to toggle between Multi-Edit and Single-Edit mode without losing the image selection. Right-click that button to clear the selection and return to Single-Edit mode.
 
-In this mode, all captions of the selected images are combined into one text. The bubbles and text highlighting will show bright colors for tags which appear in all files. Tags that are only partially present in a few files are shown in muted colors.
+In Multi-Edit mode, all captions of the selected images are combined into one text. The bubbles and text highlighting will show bright colors for tags which appear in all files. Tags that are only partially present in a few files are shown in muted colors.
 
 Each tag in the text remembers which files it belongs to.<br>
 When you edit a tag, only the files which contain the original tag are changed.
@@ -298,6 +298,8 @@ Removing a tag will remove it from all files that contain it.
 
 Double-clicking a bubble will add the tag to all files where it is missing.<br>
 This is also useful for copying tags from one image to another.
+
+Right-clicking a bubble will open a menu for selecting images only with or without the tag.
 
 Changing the order of tags is not 100% accurate, but a tag will be placed into the general region.
 
@@ -371,7 +373,7 @@ File 1: `long black denim pants`<br>
 File 2: `long black denim pants`<br>
 File 3: `long black denim pants, short hair`
 
-You can also just hold `Backspace` in the last tag to merge the tags after reordering. When characters are deleted, the tags are edited. And when a comma is deleted, two tags are merged.
+**Easier:** You can also just hold `Backspace` when the text cursor is inside the last tag to merge the tags after reordering. When characters are deleted, the tags are edited. And when a comma is deleted, two tags are merged.
 
 
 ## Pasting Text or Editing Selections
@@ -397,6 +399,15 @@ When many images with automatically generated tags are selected, the amount of t
 
 This presumes you have created groups for sorting.
 
+## Limitations
+Focus mode and Multi-Edit mode make little sense together. So when the Focus tab is open, Multi-Edit mode is disabled to prevent adding focus tags to all files by accident.
+
+The Generate tab prefers Single-Edit mode to provide a proper preview of the variables, and will switch modes when opened. It will always load the individual captions when using `{{current}}` or `{{refined}}`, and save individual captions, even if Multi-Edit mode was manually enabled and the preview shows the combined text.
+
+Undoing changes with `Ctrl+Z` is disabled in Multi-Edit mode, as this would also need to restore the tag-file associations. Hooking this into Qt's undo/redo system appears to be a lot of work.<br>
+Instead, I recommend saving often and using the reload button to jump back to previous states.
+
+
 # Focus Mode
 Instead of going image-by-image and tagging them completely, it can be much faster to go vertically, aspect-by-aspect. The Focus tab in the Caption Window provides mouse and keyboard controls for quickly editing tags in this way. As the name suggests, in this mode we're focusing on just a few tags, the keyboard shortcuts are easier to memorize and we can keep our eyes on the image.
 
@@ -410,14 +421,15 @@ Press `0` or click the `Unselect All` bubble to remove all focus tags from the c
 When `Mutually Exclusive` is enabled, setting a tag will remove all other focus tags from the caption.
 
 Pressing `Enter` will save the current caption and load the next image.<br>
-Use the left and right `Arrow keys` to navigate between images without saving the caption.
+Use the left and right `Arrow keys` to navigate between images without saving the caption.<br>
+When multiple images are selected, it will only navigate between those images.
 
 While the focus mode is active, text highlighting will use muted colors for all other tags. Switch to another tab in the Caption Window to restore the colors without losing your focus tags.
 
 ## Auto Save Captions and Skip Images
 When `Auto Save` is enabled, the current caption is saved each time you add or remove a tag through the focus tab.
 
-To automatically load the next image after saving, you can click and enable the toggle button in the bottom right corner of the Caption Window. This is a fast way for editing lots of captions: Each key press will set a tag, save the caption and skip to the next image.
+To automatically load the next (selected) image after saving, you can click and enable the toggle button in the bottom right corner of the Caption Window. This is a fast way for editing lots of captions: Each key press will set a tag, save the caption and skip to the next image.
 
 The title bar of the Main Window shows the current and total image number. Auto-skipping will not loop the images, so when the images stop changing, you know you're done. 
 
