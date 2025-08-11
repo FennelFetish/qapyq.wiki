@@ -455,6 +455,18 @@ This table groups the images by their size.
 This is useful for estimating the size buckets for training, and to find buckets which lack images to fill a batch.<br>
 It can also be used for filtering out low-res images during image acquisition.
 
+#### Mask
+Masks are loaded using the defined path template. Multiple modes for the stats are available:
+- White Area: Calculates the area with white pixels. The masks are grouped into buckets and each row displays a range of area values. Files with completely white (1.0) or completely black (0.0) masks are listed in a separate bucket.
+- White Region Count: Counts the connected white regions.
+- Black Region Count: Counts the connected black regions.
+
+In all modes, any pixel with a value above 0 is considered white. Use the `threshold` option to define a different threshold. For example, when all your masks have a background of 0.8, use a threshold of 0.8 to only count foreground pixels.
+
+A row with red text is shown for files without mask.
+
+If you used detection or segmentation models to generate your masks, I recommend checking the masks with low area (possibly failed detections). The region count stats are useful for checking watermark detection, for example.
+
 #### File Suffix
 This table groups images by existing filename suffixes. It scans the folders and tries to associate files with the loaded images. If a filename begins with the same name as the image, and lies in the same folder, it will be associated with that image.
 
@@ -465,6 +477,16 @@ And selecting that row together with `Negate` will show images without mask.
 
 When images exist with duplicate filenames but different extension (`image.png` and `image.jpg` for example) in the same folder, they can be found by selecting multiple extensions and combining them with `List files with: Multiple`.<br>
 (Such images would share the same `.txt` caption and mask file and should be renamed.)
+
+#### Folders
+This tab shows the the loaded folders in a tabular tree, along with the total and relative count of contained images.
+Values in parantheses are shown for parent folders which themselves contain images.
+
+Hold the mouse cursor over the column headers to display tooltips.
+
+This tree is useful for balancing concepts for training. An estimate for the repeats is shown in the rightmost column.<br>
+The value is calculated as: `average folder size / folder size`
+
 
 ## Batch
 
