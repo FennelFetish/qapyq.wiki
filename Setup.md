@@ -114,6 +114,24 @@ These models output all the known tags together with a confidence score. The `th
 
 If your results contain lots of inaccurate tags, try raising the threshold a bit. If you want to include more uncertain tags, lower the threshold.
 
+The WD models can also find character tags and a SFW rating for the image. These tags are prepended at the front of the output.<br>
+When "Only Best Match" is enabled for the character tags, it will only output the character tag with the best score (if it lies above the threshold).
+
+#### Adaptive Threshold
+MCUT is a simple yet efficient algorithm used for classification problems that finds the biggest gap in scores. For example, when tags with the scores `0.9, 0.8, 0.5, 0.4` are returned, MCUT will define a dynamic threshold in the middle between 0.8 and 0.5.<br>
+However, the threshold found this way is often very high and would exclude many valid tags. And since it ignores and overrides the user-defined threshold, it's not tunable.
+
+qapyq implements two experimental threshold modes that are based on MCUT. It repeatedly applies MCUT to the remaining scores to create clusters of tags, separated by the largest gaps in scores.<br>
+For example: `0.9, 0.8 | 0.5, 0.4, 0.3 | 0.1` (3 clusters separated by `|`)
+
+Which clusters are included in the output depends on the selected threshold and mode:
+- "Adaptive Strict" excludes the whole cluster when some of its tags have a score below the threshold.
+  - In the example above, a threshold of 0.35 would exclude the second cluster, because it ends with 0.3.
+- "Adaptive Lax" will include this cluster, even when some scores are below the threshold.
+  - In the example above, a threshold of 0.35 would include the second cluster, because it starts with 0.5.
+
+All tags of the best cluster are always included when an adaptive mode is selected. A threshold of 1.0 for both modes is equivalent to the original MCUT.
+
 ### Mask
 
 Some models, like YOLO detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.<br/>
