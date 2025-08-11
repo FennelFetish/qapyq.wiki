@@ -49,6 +49,14 @@ The Gallery Window shows little icons for the caption state:
 * With a green icon, the caption was edited and saved.
 
 
+## Token Counter
+You can enable the CLIP token counter in the burger menu in the bottom left corner of the Caption Window. Whenever a change is made to the text, the counter at the bottom of the window is updated. The tokenizer runs on the CPU and consumes no VRAM.
+
+Additionally, red lines appear inside the text at intervals of 75 tokens - or at the beginning of new lines. They mark the boundaries where the text would be split into separate chunks when used for training with an increased token count of 150, 225, etc.
+
+Other text encoders, like T5, have such a high maximum length that I think it's unnecessary to count the tokens.
+
+
 ## Rules
 
 When clicking the `Apply Rules` button at the bottom of the window, it will apply the current rules to the current caption. The groups and conditionals described in the next chapters are also part of the rules.
