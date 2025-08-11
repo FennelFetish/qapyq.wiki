@@ -357,13 +357,13 @@ These icons can appear on the thumbnails. They show the status and availability 
 
 The Gallery supports two viewing modes, which can be changed at the bottom of the window:
 - Grid View
-- List View with captions
+- List View with editable captions
 
-### List View with Captions
-The source and destination of captions in the List View can be selected in the top right corner of the window. After changing the caption source, the captions need to be reloaded by pressing the reload (↻) button.<br>
-This selector has no effect in Grid View.
+### Captions in Gallery
+The source of captions in can be selected in the top right corner of the window. After changing the caption source, reload the texts by pressing the reload (↻) button.<br>
+This selector is automatically enabled when switching to List View. In Grid View, the captions have to be manually enabled and are shown in place of the filenames.
 
-Captions can be edited in-place. Pressing `Ctrl+S` or the Save button will save the text to the selected destination.<br>
+In List View, captions can be edited in-place. The text fields support navigation between tags with `Alt+Arrow keys`. Pressing `Ctrl+S` or the Save button will save the text to the selected destination (as defined in the selector).<br>
 You can use `Ctrl+PageDown` and `Ctrl+PageUp` to navigate to the next/previous caption.
 
 ### Folder Menu
@@ -373,8 +373,6 @@ Clicking on the image count or menu icon inside the folder header opens a menu w
 - Select images
 - Open Files in New Tab
 - Unload Files
-
-Note that unloading files will currently rebuild the whole Gallery, which may take a moment for large number of files.
 
 ### Image Selection
 Multiple images in the Gallery can be selected. Right-clicking on one of the selected images will open a menu:
