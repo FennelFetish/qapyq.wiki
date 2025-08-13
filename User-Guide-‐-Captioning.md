@@ -20,7 +20,8 @@ The Caption Window allows manual editing of captions. It works best with lists o
 The current caption is shown in the text field in the bottom half of the window. Directly above it are the `bubbles`, which mirror the content from the text field and allow for fast deletion and reordering using the mouse (drag & drop).<br>Clicking on a bubble will select the respective tag and focus the text field for writing.<br>
 Clicking on a bubble while holding `CTRL` will move that tag after the selected tag (where the text cursor is).
 
-You can move the cursor and navigate between tags inside the caption text by pressing `ALT`+`Arrow keys`. Pressing only the `ALT` key will select the current tag.
+You can move the cursor and navigate between tags inside the caption text by pressing `ALT`+`Arrow keys`.<br>
+Pressing only the `ALT` key will select the current tag. `ALT`+`Delete` removes the current tag.
 
 The Caption Window can also be used to define rules for the automatic modification of tags.
 
