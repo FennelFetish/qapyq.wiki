@@ -58,6 +58,14 @@ When the path is empty, it will use the default monospace font as defined in you
 ## GUI Scale
 The user interface should be scaled automatically to your display's DPI and OS settings. If you wish to scale it further for better readability or space utilization, you can change the `gui_scale` setting in the config file.
 
+## Image EXIF Transformation
+Images may contain information about rotation or flipping. This transformation is ignored by default, because:
+1) Some training tools seem to ignore EXIF information, so it's probably better to see the images in their native state and rotate them manually.
+2) Applying transformation might invalidate existing masks.
+3) It can slow down thumbnail generation a bit.
+
+To enable EXIF transformation globally, change the `exif_transform` setting from "false" to "true", and also change it on remote hosts if needed. The image viewer, thumbnails in the gallery, variables in path templates, image size stats and inference backends will then use the transformed versions of the images.
+
 ## Filename suffix for masks
 Masks are not loaded as images. They are ignored when loading files and folders, and they don't appear in the Gallery.<br>
 The Gallery will check if a mask exists and display an icon.
