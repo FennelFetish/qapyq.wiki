@@ -327,6 +327,11 @@ PNG, WEBP and JXL support transparency (alpha channel). The color channels are p
 
 Altough PNG is a widely supported format, it's very slow for saving RGB images. Consider using another lossless format for saving images, if your training software allows.
 
+### Color Profiles
+Images with a color profile different from sRGB are converted to sRGB when loaded for display and inference.<br>
+When saving images, no color profile is written. This is usually interpreted as sRGB and maintains compatibility with training tools.
+
+
 # Auxiliary Windows
 
 qapyq's interface is split into multiple windows which can be placed on multiple monitors.<br/>
