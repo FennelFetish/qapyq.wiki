@@ -78,8 +78,6 @@ The Mask Tool allows defining a more flexible path template for loading and savi
 ## GPU Device Number
 If you have multiple GPUs, you can set the device number in the `infer_devices` setting. This setting takes a list of values, but only the first one is used currently.
 
-Also note that only transformer backends will currently use this value.
-
 To use multiple GPUs at once for data parallel processing, you can setup multiple hosts for the local machine and spawn multiple inference subprocesses.<br/>
 See [Host Setup for Remote Inference](https://github.com/FennelFetish/qapyq/wiki/Setup#host-setup-for-remote-inference).
 
@@ -211,7 +209,7 @@ For Windows clients when using PuTTY, create a profile in PuTTY and then use `pl
 qapyq won't ask for passwords for logins or keys. The command must run without expecting input, otherwise the connection will fail.
 Use `ssh-add "/path/to/private.key"` or PuTTY's `pageant` to decrypt and store the key beforehand. You could also add the password to the command, but it would be saved as plaintext in `qapyq_config.json`.
 
-The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, multiple hosts can be configured with different device numbers. Note that the device number is currently only used in transformer backends.
+The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, multiple hosts can be configured with different device numbers.
 
 Speedup can also be achieved by spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.
 To start additional processes locally:
