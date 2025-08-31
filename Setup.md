@@ -94,8 +94,12 @@ An exception is the `transparent-background` package for the "InSPyReNet RemBg" 
   - The CSV file is the same for all WD variants.
 - Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.
   - Models made for Adetailer should work too, since Adetailer also uses YOLO.
+- Embedding models for the ONNX backend need the folder with the configuration files + a text model and vision model in `.onnx` format.
+  - The linked pages provide ONNX models in different sizes. I suggest using the largest text model and the fp16 vision model.
+  - If there's a `.onnx` and `.onnx_data` file, you'll need both. Choose the `.onnx` file in qapyq's Model Settings.
 - All other models (transformers, torch) need the whole folder with all the files.
   - I haven't fully tested which files are necessary for each model, but generally, you don't have to download screenshots or examples.
+  - Some model weights are available in multiple formats. In that case you generally only need one of the files. If available, take the `.safetensors` file.
 
 ## Prequantized Models (AWQ/GPTQ)
 These should work, but the required packages are not installed by default.
@@ -146,6 +150,56 @@ The "Detect" operation in the Mask Tool has a "Retrieve" button which can load t
 Often, we're only interested in a few of the classes. Put these classes into the text box and separate them with comma. You can create presets using the same model, but for different classes.<br/>
 If the text box is empty, all detections are added to the mask.
 
+### Embedding
+Embedding models encode images and text prompts into feature vectors, each around 3-6 KB in size. The image features are cached to disk with hashed filenames inside the `qapyq/.cache/embedding` folder. Each `.npy` file corresponds to a folder. Simply delete the `.cache` folder to clear the cache.
+
+I recommend SigLIP2 (giant-opt-384) with the ONNX backend: It loads and processes faster, it only loads the required model (text/vision), and the models are available with different quantizations.
+
+#### Prompt Templates
+To better extract the meaning, text prompts are augmented with templates. This means, when we enter for example "a cat" to sort the images by their "catness", the average of multiple text embeddings is used:
+```
+a photo of a cat
+a drawing of a cat
+a cat shown in an illustration
+...
+```
+You can see and change the templates inside the `qapyq/user/embedding-prompt-templates/` folder. Each line must contain a `{}`-placeholder, which is replaced with the prompt. Empty lines and comments starting with `#` are ignored.<br>
+Creating new `.txt` files inside that folder and subfolders will make them available for selection in the Model Settings.
+
+`default.txt` contains a list of templates. `prompt-only.txt` disables the augmentation.<br>
+These two files will be reset when updating. Create new files if you want to add your own templates.
+
+#### Image Processing
+The original models were trained on center-cropped square images, and they expect square images as the input during inference. However, center-cropping could miss some important parts of the images that we're looking for.
+
+qapyq implements different processing strategies (ONNX backend only) to handle non-square images:
+- Center Crop
+  - Like the original. Might cut away important parts of an image.
+- Squish to Square:
+  - Simply resize an image and distort it by changing the aspect ratio.
+  - Is fast and works quite well, despite the distortion.
+- Multi Patch
+  - Create multiple crops along the longer axis and combine the embeddings using the selected aggregate function.
+  - The number of patches depends on the aspect ratio, while an overlap of at least 1/8 is ensured.
+  - If the aspect ratio is close to square, it resizes and squishes the image instead.
+  - This is slower and the speed depends on the aspect ratios in your dataset.
+
+Multi Patch has different modes:
+- Force centering in landscape orientation
+  - For images which are wider than tall, the number of patches is rounded up to the next odd number. This ensures that the middle patch is still a "center crop", like the model expects.
+- Force centering in portrait orientation
+  - Likewise, for images which are taller than wide.
+- Always force centering
+  - Always round up the patch count to the next odd number.
+
+Since "force centering" generates more patches that need to be encoded, it will be slower. I settled on "Force centering in landscape orientation". Images in portrait orientation seem to be captured well enough even without centering, but this depends on the dataset.
+
+#### Patch Aggregate
+The Patch Aggregate setting only affects Multi Patch processing.
+- `Mean` works well but could dilute some details that only appear in one patch.
+- `Max` preserves strong signals from each patch, but might be noisy.
+
+When changing the processing strategy, new image embeddings are created and cached to a different folder.
 
 ## Known Issues
 * For Ovis-1.6 to run multiple times, I had to make these changes to the model's code: [GitHub Issue](https://github.com/AIDC-AI/Ovis/issues/31#issuecomment-2395469771)
