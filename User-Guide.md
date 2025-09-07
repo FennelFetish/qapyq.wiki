@@ -412,6 +412,35 @@ The active image can be changed to any other selected image without clearing the
 
 Clicking on an image while holding the `ALT` key will open the Compare Tool and load the image to the right side.
 
+### Semantic Sort
+The thumbnails in the Gallery can be sorted by the image contents and their similarity to a prompt. This can help with finding similar images that need similar captions. Then, you can select them all and use Multi-Edit to add a tag to all captions. It's also helpful for filtering images during acquisition.
+
+To enable semantic sorting, you first have to [download and setup](https://github.com/FennelFetish/qapyq/wiki/Setup#model-setup) an embedding model.
+The chapter [Embedding Settings](https://github.com/FennelFetish/qapyq/wiki/Setup#embedding) explains the processing settings.
+
+When clicking the `Sort` toggle button in the bottom right corner in the Gallery Window, another panel appears with options for semantic sorting:
+- Embedding model selection
+- Toggle button for ascending order (`∇`)
+- Positive and negative prompt
+- Checkbox for disabling folder-grouping
+
+Images that match the positive prompt are sorted to the top. Use the negative prompt for aspects which you don't want at the top.<br>
+Every word affects the meaning of the prompt. Be specific with aspects that you're actually looking for. But use less specific, neutral terms for aspects which only add context but shouldn't influence the meaning. For example, use "person" instead of woman/man, if the gender is irrelevant and you only want to sort by perspective.
+
+You can sometimes improve the results with a neutral negative prompt. For example:
+- Positive: `a person seen from behind`
+- Negative: `a person`
+
+You can combine multiple positive or multiple negative prompts by using the `|` character as the separator in the text:<br>
+`a person seen from behind|a sitting person|indoors`
+
+Press `Enter` after writing a prompt to update the sorting. When images are sorted for the first time, it first needs to create the embeddings. You can speed up this process by using multiple hosts, even when running locally. It will take more VRAM, but the embedding models aren't very large. See the [Remote Inference](https://github.com/FennelFetish/qapyq/wiki/Setup#host-setup-for-remote-inference) chapter for how to setup hosts.
+
+When `right-clicking` on a thumbnail in the Gallery, you can choose to sort all images by their similarity to the selected file(s).
+
+The images are grouped into folders by default. You can uncheck the `By Folders` checkbox to disable the folders and sort all images instead.<br>
+Unchecking it also works without prompt and the images will be shown next to each other without folder headers.
+
 
 ## Stats
 The Stats Window provides summaries of your loaded images in sortable tables. After loading the data, you can select rows in the table and the associated images will be listed on the right. In the case of tags for example, each row is a tag, and the listed files are the images with captions containing that tag.
