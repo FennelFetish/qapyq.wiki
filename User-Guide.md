@@ -365,11 +365,22 @@ The Gallery supports two viewing modes, which can be changed at the bottom of th
 - List View with editable captions
 
 ### Captions in Gallery
-The source of captions in can be selected in the top right corner of the window. After changing the caption source, reload the texts by pressing the reload (↻) button.<br>
-This selector is automatically enabled when switching to List View. In Grid View, the captions have to be manually enabled and are shown in place of the filenames.
+Select the source of captions in the top right corner of the window. Then reload the texts by pressing the reload (↻) button.
 
-In List View, captions can be edited in-place. The text fields support navigation between tags with `Alt+Arrow keys`. Pressing `Ctrl+S` or the Save button will save the text to the selected destination (as defined in the selector).<br>
+Captions are automatically reloaded when changed with the Caption Window. But for performance reasons, the colored text highlighting is not always updated when editing the rules/groups. Press the reload button to manually reload the colors.
+
+#### Grid View
+In Grid View, the captions have to be manually enabled and are shown in place of the filenames. If the text exceeds the maximum height, it is truncated and "..." will show at the bottom.
+
+Activate the "Filter" checkbox to process the captions with the current settings from the Caption Window (if it's open): Only tags from **visible** groups are shown, all other tags are hidden. Use the filter text field in the Caption Window's Groups tab to hide groups and restrict the displayed tags.
+
+Activating the filter will also apply the current rules, but without adding the prefix and suffix.<br>
+This filter is helpful when editing captions for a certain aspect. The Gallery then provides an overview of existing tags and shows where tags are missing.
+
+#### List View
+In List View, captions are always enabled and can be edited in-place. The text fields support navigation between tags with `Alt+Arrow keys`. Pressing `Ctrl+S` or the Save button will save the text to the selected destination (as defined in the top right corner of the window).<br>
 You can use `Ctrl+PageDown` and `Ctrl+PageUp` to navigate to the next/previous caption.
+
 
 ### Folder Menu
 The images in the Gallery are divided into a section for each folder. Each folder header shows its name at the left, and the number of images at the far right side.
@@ -378,6 +389,8 @@ Clicking on the image count or menu icon inside the folder header opens a menu w
 - Select images
 - Open Files in New Tab
 - Unload Files
+
+The folder headers can be disabled by activating "Sort" and unchecking "By Folder".
 
 ### Image Selection
 Multiple images in the Gallery can be selected. Right-clicking on one of the selected images will open a menu:
