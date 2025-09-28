@@ -237,10 +237,12 @@ qapyq supports running inference on remote machines over SSH. For this, you need
 
 Communication between the qapyq GUI and the remote host works exclusively through pipes over the secure SSH connection.
 
-When starting a task, images are uploaded and the remote host caches them only in memory. The number of images which are kept in the cache can be configured with the "Queue Size" option in the Hosts Window.
+When starting a task, images are uploaded and the remote host caches them only in memory until it is processed. The number of images which are uploaded in advance and kept in the cache can be configured with the "Queue Size" option in the Hosts Window. A size of 2-3 seems best for Gigabit LAN connections.
 
 Multiple hosts can be used in the same task, which scales well and speeds up the task considerably. Images are queued to all hosts that are selected in the Hosts Window.<br/>
 Alternatively, only one host can be activated before starting a task, which keeps other hosts available for other tasks.
+
+Speedup can also be achieved by increasing the "Process Count" setting and spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.
 
 ## Commands
 Below are a few example commands which you can enter in the Hosts Window.<br/>
@@ -263,14 +265,13 @@ For Windows clients when using PuTTY, create a profile in PuTTY and then use `pl
 qapyq won't ask for passwords for logins or keys. The command must run without expecting input, otherwise the connection will fail.
 Use `ssh-add "/path/to/private.key"` or PuTTY's `pageant` to decrypt and store the key beforehand. You could also add the password to the command, but it would be saved as plaintext in `qapyq_config.json`.
 
-The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, multiple hosts can be configured with different device numbers.
+The `run-host` scripts take the device number as an optional argument. For a machine with multiple GPUs, you can add multiple hosts with different device numbers. The first GPU is usually 0.
 
-Speedup can also be achieved by spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.
-To start additional processes locally:
-- `sh -c "/path/to/qapyq/run-host.sh 0"`
+Local processes for a different GPU can be started with the following commands (replace "1" with the actual device number):
+- `sh -c "/path/to/qapyq/run-host.sh 1"`
   - On Linux
-- `cmd.exe /c "C:\path\to\qapyq\run-host.bat 0"`
-  - On Windows, probably. I haven't tested this.
+- `cmd.exe /c "C:\path\to\qapyq\run-host.bat 1"`
+  - On Windows
 
 ## Per-Host Model Settings
 If your local or remote hosts have a different amount of VRAM, you may have to use different settings per host for loading the models (number of layers, quantization).
