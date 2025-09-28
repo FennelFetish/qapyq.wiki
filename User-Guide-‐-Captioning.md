@@ -87,10 +87,10 @@ The order in which the processing happens is defined by the order in which the p
 
 
 ### Banned Tags
-To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
-You can also drag bubbles into the area for the banned tags.
+Banned tags are removed from the caption.
 
-The banned tags are sorted alphabetically.
+To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
+You can also drag bubbles into the area for the banned tags. This list is sorted alphabetically.
 
 ### Subsets
 A tag is considered a subset if all its words also appear in another, longer tag.
@@ -146,7 +146,7 @@ The groups serve multiple purposes:
 * They define the color used for text highlighting.
 * Click on a group-tag to quickly toggle tags in the caption.
 
-As a help for building groups, you can use the list of tags in the Stats Window. There, you can right-click on a tag and add it to a group.
+As a help for building groups, you can auto-generate tags and then use the list of tags in the Stats Window. There, you can right-click on a tag and add it to a group.
 
 ### Group-Tags
 Add tags to groups by either:
@@ -207,7 +207,17 @@ When used in group-tags like `{{color}} shirt`, the wildcard variable will expan
 
 Clicking a group-tag with wildcards will open a menu with a list of expanded values. Clicking one of these entries will do the same as clicking any group-tag: Toggle the tag in the caption text. Multiple wildcards can be used in the same group-tag, but beware of combinatorial explosion.
 
-Wildcards are saved as part of the rules preset. To edit the wildcards, press the `Wildcards...` button on the right side below the groups.
+Wildcards are saved as part of the rules preset. To edit the wildcards, press the `Wildcards...` button below the groups.
+
+### Filter
+When you have lots of groups, you can hide some of them using the filter below the groups. This text field accepts [regex](https://regex101.com/) and the pattern is matched against the group's name and all group-tags by default. To search for multiple words, enter the text like `search1|search2` (no spaces).
+
+When the groups are filtered, the colored text highlighting will be restricted to only the visible groups by default. This helps with finding certain tags inside the text, especially in Multi-Edit mode with many tags.
+
+Click on the menu button to the left to show filter options. You can select to only filter by group names, or to always keep the full highlighting.
+
+This filter also affects the captions in the Gallery. When enabled, filtering the groups in the Caption Window also defines which tags are shown in the Gallery.<br>
+See [Captions in Gallery](https://github.com/FennelFetish/qapyq/wiki/User-Guide#captions-in-gallery).
 
 
 ## Conditional Rules
