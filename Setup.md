@@ -100,6 +100,7 @@ An exception is the `transparent-background` package for the "InSPyReNet RemBg" 
 - All other models (transformers, torch) need the whole folder with all the files.
   - I haven't fully tested which files are necessary for each model, but generally, you don't have to download screenshots or examples.
   - Some model weights are available in multiple formats. In that case you generally only need one of the files. If available, take the `.safetensors` file.
+  - Avoid using `.` (dot) in folder names for transformers models. Apparently there are issues with loading and the resulting error message is misleading.
 
 ## Prequantized Models (AWQ/GPTQ)
 These should work, but the required packages are not installed by default.
