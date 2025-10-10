@@ -49,14 +49,17 @@ When using a relative path in a path template for exporting files, it will also 
 
 The default is the application's installation folder which is probably impractical. I suggest changing it to the top path of your datasets folder.
 
+## GUI Scale
+The user interface should be scaled automatically to your display's DPI and OS settings. If you wish to scale it further for better readability or space utilization, you can change the `gui_scale` setting in the config file.
+
+## Color Scheme
+The appearance should automatically match your OS settings. If this detection fails, you can change the color scheme manually by setting `color_scheme` to either `dark` or `light`.
+
 ## Font
 For better readability, qapyq uses a monospace font throughout the interface. A default font is included (DejaVu).
 
 To change the font, edit the `font_monospace` path in the config file and point it to another TTF font file.<br>
 When the path is empty, it will use the default monospace font as defined in your OS.
-
-## GUI Scale
-The user interface should be scaled automatically to your display's DPI and OS settings. If you wish to scale it further for better readability or space utilization, you can change the `gui_scale` setting in the config file.
 
 ## Image EXIF Transformation
 Images may contain information about rotation or flipping. This transformation is ignored by default, because:
