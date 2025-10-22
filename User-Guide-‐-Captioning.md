@@ -246,15 +246,17 @@ The text field for the first parameter takes a comma-separated list of tags or w
 ### Actions
 The parameters take a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
 
-The parameters marked with "*" will not strip spaces, so you may want to write it like this: `tag1,tag2,tag3` (no spaces)
+The parameters marked with "🟉" will not strip spaces, so you may want to write it like this: `tag1,tag2,tag3` (no spaces)
 
 | Action | Parameters | Description |
 | ------ | ---------- | ----------- |
 | Add tags | List of tags | Appends the tags to the caption. |
 | Remove tags | List of tags | Removes the tags from the caption. |
-| Remove tags containing | List of strings * | Removes tags which contain any of the strings. |
-| Replace tags | List of search tags,<br>List of replacement tags * | Replaces the first search tag with the first replacement tag. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
-| Replace words | List of search words,<br>List of replacement words * | Replaces the first search word(s) with the first replacement word(s). The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
+| Remove tags containing | List of strings 🟉 | Removes tags which contain any of the strings. |
+| Replace tags | List of search tags,<br>List of replacement tags 🟉 | Replaces the first search tag with the first replacement tag. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
+| Replace words | List of search words,<br>List of replacement words 🟉 | Replaces the first search word(s) with the first replacement word(s). The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
+| Replace last words | List of search words,<br>List of replacement words 🟉 | Like "Replace words", but only replaces words when the search words are at the very end of a tag. |
+| Replace strings | List of search strings 🟉,<br>List of replacement strings 🟉 | Simple string replacement without check for whitespaces. Replaces the first search string with the first replacement string. The second with the second, etc.<br>If one parameter has more elements than the other, it will be truncated. |
 
 ### Expression
 The default expression is `and`, which means that all conditions are AND-ed together: They all must be true.<br>
