@@ -92,6 +92,8 @@ Banned tags are removed from the caption.
 To add tags to the banned list, place the text cursor on the tag and click the `Ban` button.<br />
 You can also drag bubbles into the area for the banned tags. This list is sorted alphabetically.
 
+Right-click on a banned tag to edit its text.
+
 ### Subsets
 A tag is considered a subset if all its words also appear in another, longer tag.
 
