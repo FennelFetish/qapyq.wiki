@@ -304,15 +304,26 @@ When the first level has a scaling factor above 1.0 (1.25 for example), it will 
 
 Since the models have a fixed scaling factor, the output images are then further scaled to your selected target size. For this resizing, it will also use the selected interpolation method. This means when you want to scale an image by 1.5 and use an AI model that scales by 2.0, the model's output is **downscaled** using your selected **downscaling interpolation**.
 
-AI scaling has not been implemented for batch processing yet. From my testing, the quality of the output varies a lot and I wouldn't want to include AI upscaled images in my datasets without manual inspection.
+AI scaling has not been implemented for batch cropping yet.
 
 
 ## Image Formats and Quality
-Scaling and rotating are performed in a single transformation to minimize quality loss. Interpolation is only applied once.
+
+### Anti-Aliasing
+When downscaling images to less than half their original size, aliasing or moiré artifacts may appear when the smaller size can't resolve fine details. Anti-aliasing aims to prevent that by slightly blurring the image and thus remove details.
+
+qapyq implements an adaptive anti-aliasing mode that only blurs aliasing-prone regions while leaving other parts sharp. It results in visibly more details, sharper textures, but it also retains more noise and is slower.
 
 ### Interpolation
-- The interpolation mode "Area" is preferred for downscaling.
-- "Lanczos" is great for upscaling, but it has a slight sharpening effect. If that's undesired, you can choose "Cubic" instead.
+Scaling and rotating are performed in a single transformation to minimize quality loss. Interpolation is only applied once.
+
+- `Linear`, `Area`, `Cubic` or `Lanczos` are viable for downscaling when anti-aliasing is enabled.
+  - I recommend `Cubic` for sharper results or `Linear`/`Area` to remove a bit more noise.
+- `Lanczos` is great for upscaling.
+
+`Cubic` and `Lanczos` have a sharpenig effect and might produce ringing artifacts around high contrast regions. `Lanczos` more than `Cubic`.
+
+When `Area` is selected for downscaling, adaptive anti-aliasing is disabled. However, `Area` is only used in the Scale Tool/Batch Scaling and with a rotation of 0. When cropping or scaling with rotation, it will always use `Linear` instead of `Area` (affine transformations in OpenCV don't work with Area).
 
 ### Formats
 For writing images, qapyq uses the Pillow library with an additional JXL plugin. All of Pillow's export formats can be chosen by using the respective file extension, but only the formats listed below use custom settings. For a full list of supported formats and their default settings see the [Pillow Documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html).
