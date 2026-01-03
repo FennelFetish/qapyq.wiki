@@ -50,6 +50,17 @@ The Gallery Window shows little icons for the caption state:
 * With a green icon, the caption was edited and saved.
 
 
+## Autocomplete
+When typing, a popup will automatically open and show suggestions for completing a tag.
+- Press `Ctrl+Space` to open the suggestions manually.
+- Press `Esc` to close the popup.
+- Press `Tab`/`Shift+Tab` or the `Arrow Keys` to navigate between suggestions.
+- Press `Enter` to accept a suggestion and insert the tag.
+
+Tags from your groups are automatically included in the suggestions.<br>
+To load more tags from CSV files, see [Setup CSV Files for Autocomplete](https://github.com/FennelFetish/qapyq/wiki/Setup#setup-csv-files-for-autocomplete).
+
+
 ## Token Counter
 You can enable the CLIP token counter in the burger menu in the bottom left corner of the Caption Window. Whenever a change is made to the text, the counter at the bottom of the window is updated. The tokenizer runs on the CPU and consumes no VRAM.
 
