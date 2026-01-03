@@ -84,6 +84,16 @@ If you have multiple GPUs, you can set the device number in the `infer_devices` 
 To use multiple GPUs at once for data parallel processing, you can setup multiple hosts for the local machine and spawn multiple inference subprocesses.<br/>
 See [Host Setup for Remote Inference](https://github.com/FennelFetish/qapyq/wiki/Setup#host-setup-for-remote-inference).
 
+
+# Setup CSV Files for Autocomplete
+To load CSV files with tags for autocomplete, copy the CSV files into the `qapyq/user/autocomplete` folder.
+
+qapyq will try to detect columns with tags, aliases, category and count. A column with tags is required, the others are optional.
+
+You can use the `selected_tags.csv` from tagging models, or download a more extensive Danbooru/e621 tag list from:<br>
+https://github.com/DraconicDragon/dbr-e621-lists-archive
+
+
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
 
@@ -93,7 +103,7 @@ Models need to be downloaded manually from https://huggingface.co. Some links to
 An exception is the `transparent-background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
 
 - GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
-- The WD tagging models need the `.onnx` file + the `selected_tags.csv`.
+- The WD and PixAI tagging models need the `.onnx` file + the `selected_tags.csv`.
   - The CSV file is the same for all WD variants.
 - Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.
   - Models made for Adetailer should work too, since Adetailer also uses YOLO.
