@@ -56,6 +56,18 @@ When typing, a popup will automatically open and show suggestions for completing
 - Press `Esc` to close the popup.
 - Press `Tab`/`Shift+Tab` or the `Arrow Keys` to navigate between suggestions.
 - Press `Enter` to accept a suggestion and insert the tag.
+  - It will automatically add a separator (e.g. `, `) when the cursor is at the end of a line.
+  - Press `Ctrl+Enter` to prevent adding the separator.
+
+Suggestions with an arrow are aliases: `alias → tag`<br>
+When pressing `Enter`, the tag on the right side of the arrow is inserted.<br>
+Press `Shift+Enter` to insert the alias instead.
+
+Autocomplete uses fuzzy search and can provide suggestions even when you only type a short part of a tag or when you make a spelling mistake. It can auto-correct typos also handle some shortcuts.<br>
+For example: Type `look a vi` and `looking at viewer` will be suggested. This works best when the words are already in the correct order.
+
+When inserting a tag, it needs to find out which words to replace. This detection can fail when similar words are present. But when text is selected (for example after navigating with `Alt+Arrow Keys`), accepting a suggestion will replace exactly the selected text.<br>
+Accept a suggestion with `Alt+Enter` to completely replace the current tag.
 
 Tags from your groups are automatically included in the suggestions.<br>
 To load more tags from CSV files, see [Setup CSV Files for Autocomplete](https://github.com/FennelFetish/qapyq/wiki/Setup#setup-csv-files-for-autocomplete).
