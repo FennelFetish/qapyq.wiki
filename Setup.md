@@ -90,9 +90,18 @@ To load CSV files with tags for autocomplete, copy the CSV files into the `qapyq
 
 qapyq will try to detect columns with tags, aliases, category and count. A column with tags is required, the others are optional.
 
-You can use the `selected_tags.csv` from tagging models, or download a more extensive Danbooru/e621 tag list from:<br>
-https://github.com/DraconicDragon/dbr-e621-lists-archive
+You can use the `selected_tags.csv` from tagging models, or download a more extensive Danbooru/e621 tag list from: https://github.com/DraconicDragon/dbr-e621-lists-archive
 
+By default, tags from the Artist and Copyright category are excluded. You can change the list of excluded categories through the `exclude_categories` setting in `qapyq_config.json`. These are the common categories in Danbooru and e621 lists:
+
+| Nr | Category |
+| -- | ----- |
+| 0  | General |
+| 1  | Artists |
+| 3  | Copyright |
+| 4  | Character |
+
+For a guide to using autocomplete and keyboard shortcuts, see [Autocomplete](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#autocomplete).
 
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
