@@ -70,7 +70,7 @@ When inserting a tag, it needs to find out which words to replace. This detectio
 Accept a suggestion with `Alt+Enter` to completely replace the current tag.
 
 Tags from your groups are automatically included in the suggestions.<br>
-To load more tags from CSV files, see [Setup CSV Files for Autocomplete](https://github.com/FennelFetish/qapyq/wiki/Setup#setup-csv-files-for-autocomplete).
+To load more tags from CSV files, see [Setup Autocomplete](https://github.com/FennelFetish/qapyq/wiki/Setup#setup-autocomplete).
 
 
 ## Token Counter
