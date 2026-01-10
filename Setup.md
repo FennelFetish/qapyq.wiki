@@ -85,15 +85,24 @@ To use multiple GPUs at once for data parallel processing, you can setup multipl
 See [Host Setup for Remote Inference](https://github.com/FennelFetish/qapyq/wiki/Setup#host-setup-for-remote-inference).
 
 
-# Setup CSV Files for Autocomplete
-To load CSV files with tags for autocomplete, copy the CSV files into the `qapyq/user/autocomplete` folder.
+# Setup Autocomplete
+Tags from your groups in the Caption Window are automatically included in the autocomplete suggestions when typing. They are prioritized before tags from CSV files.
 
-qapyq will try to detect columns with tags, aliases, category and count. A column with tags is required, the others are optional.
+For a guide to using autocomplete and keyboard shortcuts, see [Autocomplete](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#autocomplete).
+
+## Load Tags from CSV Files
+To load CSV files with tags for autocomplete, copy the CSV files into the `qapyq/user/autocomplete` folder.
 
 You can use the `selected_tags.csv` from tagging models, or download a more extensive Danbooru/e621 tag list from: https://github.com/DraconicDragon/dbr-e621-lists-archive
 
-By default, tags from the Artist and Copyright category are excluded. You can change the list of excluded categories through the `exclude_categories` setting in `qapyq_config.json`. These are the common categories in Danbooru and e621 lists:
+qapyq will try to detect columns with tags, aliases, category and count. A column with tags is required, the others are optional.
 
+You can load multiple CSV files and also add your own file with aliases for shortcuts. Duplicate tags and aliases are ignored.
+
+### Categories
+By default, tags from the Artist and Copyright category are excluded. You can change the list of excluded categories through the `exclude_categories` setting in `qapyq_config.json`. Reducing the number of tags like that will improve loading and search time.
+
+These are the common categories in Danbooru and e621 lists:
 | Nr | Category |
 | -- | ----- |
 | 0  | General |
@@ -101,7 +110,6 @@ By default, tags from the Artist and Copyright category are excluded. You can ch
 | 3  | Copyright |
 | 4  | Character |
 
-For a guide to using autocomplete and keyboard shortcuts, see [Autocomplete](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#autocomplete).
 
 # Model Setup
 To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
