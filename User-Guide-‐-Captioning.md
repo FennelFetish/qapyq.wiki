@@ -117,6 +117,8 @@ You can also drag bubbles into the area for the banned tags. This list is sorted
 
 Right-click on a banned tag to edit its text.
 
+You can also choose to treat groups as whitelists, in which case all other tags are removed.
+
 ### Subsets
 A tag is considered a subset if all its words also appear in another, longer tag.
 
