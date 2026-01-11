@@ -63,7 +63,7 @@ Suggestions with an arrow are aliases: `alias → tag`<br>
 When pressing `Enter`, the tag on the right side of the arrow is inserted.<br>
 Press `Shift+Enter` to insert the alias instead.
 
-Autocomplete uses fuzzy search and can provide suggestions even when you only type a short part of a tag or when you make a spelling mistake. It can auto-correct typos also handle some shortcuts.<br>
+Autocomplete uses fuzzy search and can provide suggestions even when you only type a short part of a tag or when you make a spelling mistake. It can auto-correct typos and handle some shortcuts.<br>
 For example: Type `look a vi` and `looking at viewer` will be suggested. This works best when the words are already in the correct order.
 
 When inserting a tag, it needs to find out which words to replace. This detection can fail when similar words are present. But when text is selected (for example after navigating with `Alt+Arrow Keys`), accepting a suggestion will replace exactly the selected text.<br>
