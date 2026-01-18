@@ -52,6 +52,21 @@ Load a second image
 - by dropping it onto the right side of the Main Window,
 - or by clicking on an image in the Gallery while holding the `ALT` key.
 
+The two images are displayed on top of each other. Use the mouse to move the dividing line. The left side of the line shows the current image.
+
+Enable the difference overlay to see which regions are different between the two images. Black regions are identical, bright regions are different.<br>
+If the two images have different aspect ratios, the overlay is restricted to the intersection. Exporting the overlay will only save this intersection.
+
+### VAE Reconstruction
+You can also load a VAE (Variational Autoencoder) model and process the current image with it: The image will be encoded into latent space and then decoded back to pixel space.<br>
+This reconstruction shows how a model sees the image during training. If your model struggles to learn certain details, use the VAE to check if those details can even be represented in latent space.<br>
+Newer VAEs (Flux, Qwen) are very accurate, but the SD1.5 or SDXL VAE are rather bad at encoding fine details.
+
+Some models reuse an existing VAE from another model. For example, Chroma, HiDream and Z-Image all use the Flux.1 VAE. 
+
+VAEs come in different formats. While most image generation tools include their own logic to deal with different names for the contained layers, qapyq simply uses the `diffusers` model loader for now.<br>
+If the VAE fails to load, you can try the VAE from the original model's repo on huggingface.
+
 
 ## Crop Tool
 With this tool you can select a region of the image and save that region to a new file, scaled to the selected target size.
