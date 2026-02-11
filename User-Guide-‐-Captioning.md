@@ -461,9 +461,12 @@ Instead of going image-by-image and tagging them completely, it can be much fast
 
 The idea is to enter a few tags to focus on. For example, focus on the perspective using the tags `straight-on, three quarter view, from side, from behind` which are often missed by the tagging models. It will then display bubbles for these tags. When clicking a bubble, the tag will be appended to the current caption if it doesn't already exist.
 
-Additionally, the bubbles show the keyboard shortcut for setting the tag. To enable them, press the `Enable Keyboard Shortcuts` button below. It will turn green. The keyboard shortcuts are disabled when another GUI element is selected, or when you press `ESC`.
+Additionally, the bubbles show the keyboard shortcut for setting the tag. To enable them, press the `Enable Keyboard Shortcuts` button below. It will turn green. The keyboard shortcuts are disabled when another GUI element is selected, or when you press `Esc`.
+
+You can also press `Ctrl+K` to toggle the keyboard shortcuts and switch from/to the caption text for writing. 
 
 Up to 9 tags can be controlled using the numbers `1-9` on the keyboard.<br>
+Press `Alt`+`1-9` or right-click on a bubble to remove a tag.<br>
 Press `0` or click the `Unselect All` bubble to remove all focus tags from the current caption.
 
 When `Mutually Exclusive` is enabled, setting a tag will remove all other focus tags from the caption.
