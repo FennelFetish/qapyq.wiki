@@ -559,6 +559,7 @@ In the Caption and Batch Window, you can define prompt and save formats using te
 | `{{time}}` | Time hhmmss |
 | `{{static:text}}` | Returns the entered `text` for further processing with functions, e.g. shuffle.
 | `{{coinflip}}` | Randomly returns 0 or 1 with a 50/50 chance by default. Takes arguments:<br>`{{coinflip:TrueText:FalseText:chance}}`, where `chance` is an integer.<br>The chance for "TrueText" to appear is `1 / chance`.
+| `{{load:name}}` | Returns the value that was previously stored with the `#store:name` function.
 
 Variables are highlighted in different colors, and the preview shows the replacement text in the same color.
 
@@ -586,7 +587,8 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#noprefix` | `prefixes` = `A ,a ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
 | `#nosubsets` | `variable`, `separator` = `, `,<br>`variable separator` = `,.:;`,<br>`word separator` = ` -` | Removes elements from the value for which all words exist in any element of `variable`.<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Ignores case. To make words, it splits all elements by all characters in `word separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
 | `#nodup` | `separator` = `, ` | Splits the value by `separator` and removes duplicate elements. |
-| `#ifcontains` | `search text`, `true text`=`""`, `false text`=`""` | Checks if the value contains `search text` and returns `true text` if it does, `false text` otherwise.
+| `#ifcontains` | `search text`, `true text`=`""`, `false text`=`""` | Checks if the value contains `search text` and returns `true text` if it does, `false text` otherwise. |
+| `#store` | `name` | Stores the current value as `name` and returns an empty text instead.<br>The stored value can later be loaded multiple times with `{{load:name}}`. |
 
 Examples:<br>
 `{{captions.caption#lower}}`<br>
