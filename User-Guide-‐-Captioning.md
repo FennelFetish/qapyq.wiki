@@ -90,7 +90,7 @@ The rules are applied in this order:
 2. Mutually exclusive tags are removed (as specified in the groups).
 3. Banned tags are removed.
 4. Conditionals are evaluated and their actions executed from top to bottom.
-5. Tags are sorted by groups (if selected).
+5. Tags are sorted (if selected).
 6. Tags are combined (as specified in the groups).
 7. Duplicate tags and subsets are removed (if selected).
 8. Prefix is added in the front.
@@ -129,6 +129,12 @@ It also applies to combined tags. For example:<br>
 When `black pants` and `denim pants` were combined into `black denim pants`, and another `black pants` tag is added to the caption, the new tag is considered a subset of `black denim pants` and is consequently removed.
 
 The order of words doesn't matter. In the example above, `denim black` would also be removed.
+
+### Sorting
+If sorting is enabled, tags will follow the order as defined in the groups - from top to bottom and from left to right.<br>
+Only tags from groups are sorted by default. The sorting is stable, so non-group tags stay in their original order.
+
+You can choose to sort the non-group tags as well, which is helpful in Multi-Edit mode with many tags. All non-group tags will still come after the group-tags, but similar tags (with the same words) are placed next to each other (or close to each other when forks/cycles exist).
 
 ### Sorting of Prefix and Suffix
 The prefix and suffix are only added to the caption if they don't already exist inside the caption.
