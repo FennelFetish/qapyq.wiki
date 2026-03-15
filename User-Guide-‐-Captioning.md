@@ -101,13 +101,23 @@ The rules are applied in this order:
 Enter your search text in the left cell of the table, press `Enter`, write the replacement text in the right cell, and press `Enter` again. After adding an entry, a new row will appear.<br>
 To delete text from the caption, leave the replacement text empty. You might need to include space characters in the search pattern.
 
-The search patterns support regex and they are matched against the full text of the caption. This is relevant only for advanced regex patterns, as they may match across separators/punctuation. Referencing parts of the pattern in the replacement text is currently not supported.
+The search patterns support regex and they are matched against the full text of the caption. This is relevant only for advanced regex patterns, as they may match across separators/punctuation.
 
 But note that the `.` (point) character has a special meaning in regex and will match any single character. If you want to use a `.` in the search pattern, you have to escape it with a backslash like: `\.`<br>
 For a quick reference and for testing regex patterns see [regex101.com](https://regex101.com).
 
 The order in which the processing happens is defined by the order in which the patterns are added, and currently there's no way to change that order through the GUI (it can be changed in the .json file after saving the rules). As the list is sorted alphabetically, the GUI might display it in the wrong order.
 
+#### Referencing patterns in replacement
+When you use groups in the pattern (with parentheses like `prefix (.+?) suffix`), you can reference the captured text in the replacement with a variable `{{0}}`. You can reference multiple groups. They are numbered sequentially, starting at 0.
+
+You can transform the captured text with [template functions](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#functions): `{{0:upper}}`
+
+**Example:**<br>
+This pattern removes dots from quoted URLs because these dots would start a new sentence when `.` is set as the caption separator.<br>
+Pattern: `"([^"]+?)"`<br>
+Replacement: `"{{0#replace:.:}}"`<br>
+You can then use a conditional rule with "Remove tags containing": `text ,name ,word ,tag ,watermark` to remove all sentences that mention watermarks.
 
 ### Banned Tags
 Banned tags are removed from the caption.
