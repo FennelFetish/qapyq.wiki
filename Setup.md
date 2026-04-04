@@ -119,6 +119,8 @@ Models need to be downloaded manually from https://huggingface.co. Some links to
 
 An exception is the `transparent-background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
 
+For some models, you have to enter a path to a file in the Model Settings. For other models, you have to enter a folder. Use the `Choose` button - the dialog tells you what the backend expects.
+
 - GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
 - The WD and PixAI tagging models need the `.onnx` file + the `selected_tags.csv`.
   - The CSV file is the same for all WD variants.
