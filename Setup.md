@@ -1,30 +1,8 @@
 # Installation
-Requires Python 3.10 or later.
 
-By default, prebuilt packages for CUDA 12.4 are installed. If you need a different CUDA version, change the index URL in `requirements-pytorch.txt` and `requirements-llamacpp.txt` before running the setup script.
+See [Setup](https://github.com/FennelFetish/qapyq?tab=readme-ov-file#setup) in the readme.
 
-1. Git clone or [download](https://github.com/FennelFetish/qapyq/archive/refs/heads/main.zip) this repository.
-2. Run `setup.sh` on Linux, `setup.bat` on Windows.
-   - This will create a virtual environment that needs 7-9 GB.
-
-If the setup scripts didn't work for you, but you manually got it running, please share your solution and raise an issue.
-
-### Startup
-- Linux: `run.sh`
-- Windows: `run.bat` or `run-console.bat`
-
-You can open files or folders directly in qapyq by associating the file types with the respective run script in your OS.<br/>
-For shortcuts, icons are available in the `qapyq/res` folder.
-
-### Update
-If git was used to clone the repository, simply use `git pull` to update.
-
-If the repository was downloaded as a zip archive, download it again and replace the installed files.
-
-New dependencies may be added. If the program crashes or fails to start, run the setup script again to install the missing packages.
-
-### Installation Troubleshooting
-
+## Troubleshooting
 
 #### No space left on device
 During installation, packages are extracted into your temporary folder. Some packages may require a few GB of temporary space. If you encounter this error even though your disk has plenty of space left, you might be running out of space on the RAM disk for the `/tmp` folder.
