@@ -7,9 +7,9 @@ Use the toolbar at the top of the Main Window to select tools and toggle windows
 - There's a burger menu (☰) in the top left corner of the Main Window:
   - Shows available keyboard shortcuts (global shortcuts that work in all windows).
   - Use the [Model Settings](https://github.com/FennelFetish/qapyq/wiki/Setup#model-setup) to configure your models.
-- Load images by drag and dropping files or folders into the Main Window.
+  - Select which files types to load (images/videos).
+- Load files or folders by dragging them into the Main Window.
   - Hold `SHIFT` while dropping to append files.
-
 
 ## Image Viewer
 - Zoom in and out with the mouse wheel.
@@ -26,6 +26,42 @@ To navigate between images, press the `LEFT` or `RIGHT` arrow key, or the forwar
 Pressing the `UP` and `DOWN` arrow keys will navigate to the next or previous folder.
 
 When another window is focused, like when editing captions in the Gallery's list view, you can change the image with `Ctrl+PageDown` and `Ctrl+PageUp`.
+
+
+## Video Player
+The zoom and pan controls for images also apply to videos.
+
+Press `SPACE` to toggle play/pause.
+
+### Seek Bar
+For videos, the Main Window will additionally show a seek bar at the bottom.<br>
+Move the mouse to the lower part of the window to expand the seek bar. It will show thumbnails for the hovered timestamp.
+
+- `Left click` on the seek bar to jump to that timestamp in the video.
+- `Middle click` on the seek bar to toggle play/pause.
+- Use the `mouse wheel` on the seek bar to skip 5 seconds forward/back.
+  - Or if the video is short, skip max 20% of the duration.
+  - While paused, it will skip one frame.
+
+`Right click` on the seek bar to open a menu with:
+- Keyframe navigation (these might have better quality and sometimes align with scene transitions)
+- Playback speed control
+
+### Volume Control
+While moving the mouse in the Main Window, a volume symbol will briefly appear above the seek bar.
+
+- Use the `mouse wheel` on the volume symbol to adjust the volume.
+- `Click` on the symbol to toggle mute.
+
+If the video has no audio track, the volume symbol won't show.
+
+### Disable playback to save VRAM
+Playing videos will allocate VRAM for buffers even when hardware acceleration is disabled.<br>
+To save VRAM for loading captioning models, you can disable video playback in the Main Window's menu.
+
+When playback is disabled, it will only show single extracted frames.
+Seek bar navigation behaves the same as when paused.
+
 
 # Tools
 
