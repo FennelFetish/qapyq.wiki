@@ -106,6 +106,7 @@ On KDE you can create window rules for remembering the window positions.
    - There's a `Detect Window Properties` button that you can use to auto-fill values for a window.
 3. Open qapyq and use `Detect Window Properties` on qapyq's Main Window.
    - Use the detected window class (for example `python3.12 python3`)
+   - Make sure "Match whole window class" is set to "Yes".
 4. Manually set these values:
    - Window types: Normal window
    - Window title: Regular expression<br>
