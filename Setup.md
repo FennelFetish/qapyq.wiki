@@ -4,7 +4,7 @@ See [Setup](https://github.com/FennelFetish/qapyq?tab=readme-ov-file#setup) in t
 
 ## Troubleshooting
 
-#### No space left on device
+### No space left on device
 During installation, packages are extracted into your temporary folder. Some packages may require a few GB of temporary space. If you encounter this error even though your disk has plenty of space left, you might be running out of space on the RAM disk for the `/tmp` folder.
 
 Try setting a different temporary folder and start the `setup.sh` like this:<br>
@@ -87,6 +87,39 @@ These are the common categories in Danbooru and e621 lists:
 | 1  | Artists |
 | 3  | Copyright |
 | 4  | Character |
+
+
+# Window positioning on Wayland
+Size and position of all windows are saved and restored when qapyq starts. When using a Wayland display server on Linux however, global positioning of windows is not allowed.
+
+To enable window positioning on Wayland, you can apply one of these fixes:
+
+### A) Fallback to XWayland
+Set this environment variable before executing qapyq's run script:<br>
+`export QT_QPA_PLATFORM="xcb"`
+
+### B) KDE Window Rules (recommended)
+On KDE you can create window rules for remembering the window positions.
+
+1. Go to `System Settings` ➜ `Window Management` ➜ `Window Rules`.
+2. Create a new rule
+   - There's a `Detect Window Properties` button that you can use to auto-fill values for a window.
+3. Open qapyq and use `Detect Window Properties` on qapyq's Main Window.
+   - Use the detected window class (for example `python3.12 python3`)
+4. Manually set these values:
+   - Window types: Normal window
+   - Window title: Regular expression<br>
+     `^((?!Caption|Gallery|Stats|Batch).)*qapyq$`
+5. Add a property:
+   - Position: Remember
+6. Save this rule
+
+Then go back to the list of window rules and duplicate this rule.
+1. Only change "Window title" to "Exact match" and the value `Gallery - qapyq`
+2. Repeat this step and create rules for the other windows:
+   - `Caption - qapyq`
+   - `Stats - qapyq`
+   - `Batch - qapyq`
 
 
 # Model Setup
