@@ -93,8 +93,8 @@ The rules are applied in this order:
 5. Tags are sorted (if selected).
 6. Tags are combined (as specified in the groups).
 7. Duplicate tags and subsets are removed (if selected).
-8. Prefix is added in the front.
-9. Suffix is added at the end.
+8. Implications are removed (if selected).
+9. Prefix is added in the front. Suffix is added at the end.
 
 
 ### Search and Replace
@@ -139,6 +139,23 @@ It also applies to combined tags. For example:<br>
 When `black pants` and `denim pants` were combined into `black denim pants`, and another `black pants` tag is added to the caption, the new tag is considered a subset of `black denim pants` and is consequently removed.
 
 The order of words doesn't matter. In the example above, `denim black` would also be removed.
+
+### Tag Implications
+Tagging models often output multiple tags describing the same aspect at different levels. When there are specific tags, the general tags might be unnecessary and only strain the token budget.
+While the subset filter removes many of them, it won't catch tags with different wording.
+
+Example: `ocarina` (specific) implies `instrument` (general)<br>
+`instrument` could be removed whenever `ocarina` exists in the caption.
+
+The databases of Danbooru and e621 contain implied tags. You can download these lists and load them in qapyq. When enabled in the rules settings, it will remove implications (consequent tags) when a certain other tag (antecedent tag) exists.<br>
+Transitive implications are also removed: `A → B → C` removes C even when A only implies B, but then B implies C.
+
+- I've prepared the Danbooru implications here: https://gist.github.com/FennelFetish/1925d036e548de7fc2e5babaebd5ff24#file-danbooru_tag_implications_2026-05-23-csv
+- Download e621 tag implications here: https://e621.net/db_export/
+
+Place the CSV files into the `qapyq/user/tag-implications/` folder. The folder is empty by default and enabling "Remove Implications" in the Caption Window will do nothing.
+
+You can also create your own files inside that folder (or subfolders). Just make sure to add a header with the column names as the first line: `antecedent_name,consequent_name`
 
 ### Sorting
 If sorting is enabled, tags will follow the order as defined in the groups - from top to bottom and from left to right.<br>
