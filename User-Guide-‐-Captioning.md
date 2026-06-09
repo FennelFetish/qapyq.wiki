@@ -681,6 +681,7 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#noprefix` | `prefixes` = `A ,a ,An ,an ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
 | `#ifcontains` | `search text`,<br>`true text`=`""`,<br>`false text`=`""` | Checks if the value contains `search text` and returns `true text` if it does, `false text` otherwise. |
 | `#store` | `name` | Stores the current value as `name` and returns an empty text instead.<br>The stored value can later be loaded multiple times with `{{load:name}}`. |
+| `#rules` | `path` | Loads a rules preset from `path` and transforms the value accordingly.<br>`path` can be relative to the `path_export` setting in the config, and the `.json` extension can be omitted.<br>The rules processor is cached globally and reloaded when the modification time of the preset file changes. |
 
 ### List Functions
 | Function | Arguments and Defaults | Description |
