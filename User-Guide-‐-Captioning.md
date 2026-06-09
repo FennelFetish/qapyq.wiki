@@ -518,6 +518,71 @@ To automatically load the next (selected) image after saving, you can click and 
 The title bar of the Main Window shows the current and total image number. Auto-skipping will not loop the images, so when the images stop changing, you know you're done. 
 
 
+# Cascading Updates
+The "Cascade Templates" tab in the Caption Window allows editing a template hierarchy for cascading updates.<br>
+These work similar to Batch Apply, but they're automatic and resolve dependencies between templates: When you update a key in a JSON file, all templates that depend on this key are re-processed and updated as well.
+
+For example, define a template `{{captions.caption#oneline}} {{tags.tags#join:tags.quality}}` for the text key,
+and it will always update the .txt file whenever you update `captions.caption`, `tags.tags` or `tags.quality` in the JSON file.
+
+Cascading updates are enabled by default but only effective when you define templates.<br>
+Use the toggle button in the bottom right corner of the Caption Window to disable them. The Batch and Gallery windows have a separate toggle.<br>
+When saving captions, it will log other affected keys to the console.
+
+The "List" tab in the Caption Window does not cascade updates. It saves all values for the file as shown.
+
+## Hierarchical Templates
+The template editor shows a tab for each parent folder of the current file. Only writable folders are shown. The leftmost tab shows templates defined at the file level. Subfolders and files inherit the templates from parent folders. You can add overrides at each level.
+
+- Define templates at a folder level to apply them to all files in that folder and subfolders.
+  - The templates are stored in a `qapyq_cascade.json` file per folder.
+- Define templates at the file level to override folder templates.
+  - These templates are stored in the same JSON file as the file's captions.
+
+This means each concept folder can define different output formats, text augmentations or dropouts - while common formats can be shared at the dataset folder level.
+
+If a dependency cycle exists between templates, it will show an error and prevent saving.
+
+When you edit templates and then select another file before saving the templates, it will cache them in memory - but only for folders. Templates defined at the file level are lost when switching files!
+
+### Evaluate upstream templates to retrieve default values
+Updates are only propagated downwards, but if a file is missing values for a variable, it will generate the value if an upstream template is available. Example:
+
+- Template for key `tags.refined` = `{{tags.tags#rules:preset.json}}`
+- Template for key `captions.final` = `{{captions.caption#lower#oneline}}`
+- Template for key `text` = `{{captions.final}} {{tags.refined}}`
+
+A change to `tags.tags` will propagate to downstream keys: `tags.refined` and `text`.<br>
+`captions.final` however does not depend on the value of `tags.tags`, so it won't be regenerated.<br>
+But if the value for `captions.final` is missing, it will use its template to generate the value based on `captions.caption`.
+
+> [!NOTE]
+> It will only save the downstream keys. In this case: `tags.refined` and `text`<br>
+> **The generated value for the upstream template of `captions.final` is used for `text`, but not saved to the JSON file.**
+
+If `captions.caption` is also missing, the value for `captions.final` will be blank in `text`. When you later also set `captions.caption`, the change will also update `caption.final` and `text`.
+
+### Use upstream templates to define folder defaults
+This allows to set default values at a folder level. Example:
+- Template for key `tags.class` = `horse`
+  - Note: No variables required. This means the `tags.class` key is never automatically created for files since the template doesn't have dependencies.
+- Template for key `text` = `{{tags.class}}, {{tags.tags}}`
+
+Here, it will use the folder's default class to generate the text.<br>
+Set a value `tags.class`=`zebra` normally for a file, and that file will use `zebra` instead of the folder's default `horse`.
+
+### Show defined templates in Stats Window
+The "JSON Keys" tab in the Stats Window also shows templates defined at the file level. The keys are prefixed with `cascade.`.
+
+The "Folders" tab has a column "Cascade" which shows the number of templates defined at a folder level.
+
+### Sync after updating templates
+After defining cascade templates, you can use Batch Apply to sync the text files with the new templates. For that, just rewrite the same value to a key that is at the top of the template hierarchy.
+
+E.g. apply the template `{{tags.tags}}` to the destination [tags.tags].<br>
+This will trigger cascading updates for that overridden key and update dependent values as well.
+
+
 # Batch Window
 AI-assisted batch captioning consists of multiple steps:
 1. Generate captions and/or tags.
