@@ -666,6 +666,7 @@ You can transform the values of variables by calling functions on them. The func
 
 Since `#` and `:` have a special meaning, avoid using these characters for separators or for storing captions.
 
+### String Functions
 | Function | Arguments and Defaults | Description |
 | -------- | --------- | ----------- |
 | `#lower` |  | Converts to lowercase |
@@ -674,21 +675,34 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#oneline` |  | Removes all line separators and condenses the value to one line. |
 | `#default` | `text` | Returns `text` when the value is empty. |
 | `#defaultvar` | `variable` | Returns the value of `variable` when the input value is empty. |
-| `#first` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and returns the first `count` elements. |
-| `#drop` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and removes the last `count` elements. |
 | `#replace` | `search text`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search text` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
 | `#replacevar` | `search text`, `variable`,<br>`count` = `-1` | Replaces the first `count` occurences of `search text` with another `variable`.<br>Example: `{{captions.caption#replacevar:car:tags.car_model:1}}` |
-| `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
-| `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
-| `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
 | `#join` | `variable`, `separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality:, }}` |
-| `#noprefix` | `prefixes` = `A ,a ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
-| `#nosubsets` | `variable`, `separator` = `, `,<br>`variable separator` = `,.:;`,<br>`word separator` = ` -` | Removes elements from the value for which all words exist in any element of `variable`.<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Ignores case. To make words, it splits all elements by all characters in `word separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
-| `#nodup` | `separator` = `, ` | Splits the value by `separator` and removes duplicate elements. |
+| `#noprefix` | `prefixes` = `A ,a ,An ,an ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
 | `#ifcontains` | `search text`, `true text`=`""`, `false text`=`""` | Checks if the value contains `search text` and returns `true text` if it does, `false text` otherwise. |
 | `#store` | `name` | Stores the current value as `name` and returns an empty text instead.<br>The stored value can later be loaded multiple times with `{{load:name}}`. |
 
-Examples:<br>
+### List Functions
+| Function | Arguments and Defaults | Description |
+| -------- | --------- | ----------- |
+| `#first` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and returns the first `count` elements. |
+| `#drop` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and removes the last `count` elements. |
+| `#shuffle` | `separator` = `, ` | Splits the value by `separator` and randomizes the order. |
+| `#shufflekeep` | `count` = `1`, `separator` = `, ` | Splits the value by `separator` and randomizes the order, while keeping `count` elements at the beginning. |
+| `#reverse` | `separator` = `, ` | Splits the value by `separator` and reverses the order. |
+
+### Set Functions
+| Function | Arguments and Defaults | Description |
+| -------- | --------- | ----------- |
+| `#add` | `tags`,<br>`separator` = `, ` | Adds `tags` to the value (skips duplicates that already exist).<br>Splits both, `tags` and the value by `separator`. |
+| `#addvar` | `variable`,<br>`separator` = `, `,<br>`variable separator` = `,.:;` | Adds the tags of `variable` to the value (skips duplicates that already exist).<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`. |
+| `#subtract` | `tags`,<br>`separator` = `, ` | Removes `tags` from the value.<br>Splits both, `tags` and the value by `separator`. |
+| `#subtractvar` | `variable`,<br>`separator` = `, `,<br>`variable separator` = `,.:;` | Removes the tags of `variable` from the value.<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`. |
+| `#nodup` | `separator` = `, ` | Splits the value by `separator` and removes duplicate elements. |
+| `#nosubsets` | `variable`,<br>`separator` = `, `,<br>`variable separator` = `,.:;`,<br>`word separator` = ` -` | Removes elements from the value for which all words exist in any element of `variable`.<br>Splits the value by `separator` and splits the other `variable` by all characters in `variable separator`.<br>Ignores case. To make words, it splits all elements by all characters in `word separator`.<br>Example: `{{tags.refined#nosubsets:captions.caption}}` will remove tags that exist in the caption. |
+
+
+### Examples
 `{{captions.caption#lower}}`<br>
 This will convert the caption to lowercase.
 
