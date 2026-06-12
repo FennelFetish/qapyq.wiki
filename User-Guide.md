@@ -164,6 +164,51 @@ Pressing the `right mouse button` will open a context menu for quick access to s
 Pressing the `middle mouse button` (or clicking the Swap button) will swap the target size from vertical to horizontal or vice versa.<br>
 When another size preset is selected, this orientation is kept.
 
+### Video Cropping
+When cropping videos, you can choose to export single frames or video clips:
+- To export a single frame as image, the destination path has to end with an image extension (`.png`, `.jpg`, etc.).
+- To export videos, the destination path has to end with a video extension (e.g. `.mp4`)
+
+#### Export single frames from videos
+Select the crop region with the mouse. When you `click`, the video will pause on the exact frame that will be exported.<br>
+You can then use the `mouse wheel` on the seek bar at the bottom to change the frame but keep the selected crop region.
+
+`Right click` on the seek bar to open a menu for keyframe navigation. Keyframes might have better quality and they sometimes align with scene changes.
+
+After choosing the frame and fixing the selection, click again or press `Ctrl+E` to export the image.
+
+#### Export video clips
+Choose the crop region like you would do for images. When you click, the current frame is selected as the starting frame. It fixes the time range and shows a green rectangle on the video seek bar at the bottom. This is in addition to the crop region, which means you can crop and trim videos by spatial size and temporal position/duration. It will also apply the selected rotation.
+
+After fixing the selection, the playback will loop the selected time range.<br>
+When pausing the video, it will reset the position to the beginning of the selected time range.<br>
+You can skip to any position within this time range without clearing the selection. When you manually skip outside of the range, the selection is cleared.
+
+While paused, you can use the `mouse wheel` on the seek bar to skip single frames. The video will loop, thus skipping one frame backwards from the first frame will skip to the last frame instead. This provides a preview of the exported clip, though it's not 100% frame-accurate.
+
+Hold `CTRL` while using the `mouse wheel` on the seek bar to move the selected time range.<br>
+While paused, this will move the time range by one frame.
+
+`Right click` on the seek bar to open a menu for keyframe navigation. Use the buttons to align the start of the selected time range with keyframes.
+
+After choosing a video extensions for the export path, the toolbar will show additional settings for selecting the exported time range:
+
+- **Time Range**
+  - `Len`: This is the length of the exported clip in frames.
+    - The label to the right shows the duration in seconds which depends on the chosen FPS and speed (see below).
+    - You can create size presets that include this length, e.g. `1280x720x49` where `49` is the frame count.
+  - Clicking the `Set: End Frame` button will skip the video back in time by the displayed duration in seconds.
+    - When you then click and fix the selection, the selected time range ends at the position where you clicked this button.
+    - Use this button to choose the last frame for the exported clip.
+  - `Change Speed`: Apply the playback speed to the exported clip.
+    - When enabled, the time selection rectangle will expand or shrink depending on the speed setting in the seek bar's right click menu, while the number of frames stays constant. This can help to fit a bit more content into a video clip so it captures the full motion.
+    - When disabled, the speed setting only affects the preview. Increasing the speed can save time when preparing clips, but the exported video will have the original speed.
+
+- **Export Settings**
+  - `FPS`: The frames per second of the exported video.
+    - If the target FPS is larger than 133% of the effective source FPS (= video FPS * speed), it will use ffmpeg's `minterpolate` filter to interpolate frames. This can take a minute for short clips and easily hours for whole movies (don't do that), but it's worth it for training. Otherwise it would train on duplicated frames which could introduce stutter in the generated videos.
+  - The scaling preset is ignored when exporting videos. It will always use ffmpeg's Lanczos filter to scale the videos.
+
 
 ## Scale Tool
 Right clicking onto the image or pressing `Ctrl+E` saves it at the defined destination.
