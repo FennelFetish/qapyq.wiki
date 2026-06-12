@@ -532,7 +532,7 @@ When saving captions, it will log other affected keys to the console.
 The "List" tab in the Caption Window does not cascade updates. It saves all values for the file as shown.
 
 ## Hierarchical Templates
-The template editor shows a tab for each parent folder of the current file. Only writable folders are shown. The leftmost tab shows templates defined at the file level. Subfolders and files inherit the templates from parent folders. You can add overrides at each level.
+The template editor shows a tab for each parent folder of the current file. Only writable folders are shown. The rightmost tab shows templates defined at the file level. Subfolders and files inherit the templates from parent folders. You can add overrides at each level.
 
 - Define templates at a folder level to apply them to all files in that folder and subfolders.
   - The templates are stored in a `qapyq_cascade.json` file per folder.
