@@ -92,8 +92,8 @@ The rules are applied in this order:
 4. Conditionals are evaluated and their actions executed from top to bottom.
 5. Tags are sorted (if selected).
 6. Tags are combined (as specified in the groups).
-7. Duplicate tags and subsets are removed (if selected).
-8. Implications are removed (if selected).
+7. Implications are removed (if selected).
+8. Duplicate tags and subsets are removed (if selected).
 9. Prefix is added in the front. Suffix is added at the end.
 
 
