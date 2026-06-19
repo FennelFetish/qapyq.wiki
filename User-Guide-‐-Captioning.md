@@ -282,9 +282,11 @@ See [Captions in Gallery](https://github.com/FennelFetish/qapyq/wiki/User-Guide#
 
 ## Conditional Rules
 
-The conditionals allow to execute actions on the tags if some conditions are met.
+The conditionals allow to execute actions on the tags if some conditions are met.<br>
+Set the separator to `.` to process sentences instead.<br>
+Set the separator to something like `@@@` (any string that won't occur in the captions), to process the whole caption text without splitting.
 
-They consist of one or multiple conditions on the left, and one or multiple actions on the right. The conditions are evaluated using the defined expression, which defaults to `and`, meaning all conditions must be met.<br>
+The rules consist of one or multiple conditions on the left, and one or multiple actions on the right. The conditions are evaluated using the defined expression, which defaults to `and`, meaning all conditions must be met.<br>
 When the result of the expression is true, all actions are executed.
 
 The conditions all capture the value they're matching, which then can be referenced in actions (optional). The letter in front of the condition shows the variable name. It is used as `{{A}}`, `{{B}}`, etc.
@@ -293,8 +295,32 @@ The condition letters and the expression will preview the state for the current 
 
 Conditions and actions that take a list of words as parameters will accept multiple words such as `blue sky`. They will check if the words are really single words surrounded by whitespace, thus `deep blue sky` would match, but `deepblue sky` wouldn't. It's not a substring search.
 
+### Sidechain (Output Only)
+This checkbox below the conditional rules will enable sidechain mode.
+
+When enabled, the input text is cleared and replaced by the output of conditional rules.<br>
+All conditions evaluate the original text, but actions (adding tags) create a fresh output instead.<br>
+
+This is useful for flagging errors or contradictions in auto-generated captions for manual inspection. Save the output under a separate key to keep the original intact, then use the Stats Window to filter the files.
+
+For example:
+- Add a `length`-tag when the resulting caption is exceptionally short or long
+- Add `text` when the caption mentions `watermark, text, name, word, tag, website, url`, or contains the `"` character
+- Add `think` when the text contains `<` or `>` (to catch cpations where the `</think>` block wasn't correctly removed)
+- Add `lighting` when the word `skin` is present in the tags (to catch `yellow skin, red skin, blue skin` etc. resulting from colored light)
+
+The sidechain output is always joined with comma. This means you can change the separator to process sentences or the whole text, but the resulting tags are separated by `, `.
+
+After creating and saving a rule preset, you can use [cascade templates](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#cascading-updates) to automatically update the flags. They will re-check the values whenever you generate or edit a caption:
+- Template for `tags.check` = `{{tags.tags#rules:/path/to/rules.json}}`
+
+Or for checking both, tags and captions:
+- `{{tags.tags#rules:/path/to/tag-rules.json#add:[captions.caption#lower#rules:/path/to/caption-rules.json]}}`
+
+
 ### Conditions
-The text field for the first parameter takes a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
+Most parameters takes a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.<br>
+Some parameters expect an integer number.
 
 The parameters marked with "🟉" will not strip spaces, so you may want to write it like this: `str1,str2,str3` (no spaces)
 
