@@ -752,7 +752,7 @@ This will convert the caption to lowercase, remove all commas and shuffle the se
 This will return a random tag.
 
 
-### Sub-Expressions
+## Sub-Expressions
 With sub-expressions you can evaluate a variable and use the result as an argument to another variable or function.<br>
 They are enclosed in `[` and `]`. To use a literal `[` or `]` in a text or argument, escape it with a backslash: `\[`, `\]`
 
