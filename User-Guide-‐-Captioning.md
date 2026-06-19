@@ -695,7 +695,8 @@ Variables are highlighted in different colors, and the preview shows the replace
 ## Functions
 You can transform the values of variables by calling functions on them. The functions have a name and they may take arguments. To apply a function, write `#` after the variable name, followed by the function name. Function arguments are separated by `:`.
 
-Since `#` and `:` have a special meaning, avoid using these characters for separators or for storing captions.
+To use a literal `#`, `:` or `}` in arguments, escape it with a backslash: `\#`, `\:`, `\}`<br>
+To use a line break inside an argument, you can use `\n` or insert an actual newline.
 
 ### String Functions
 | Function | Arguments and Defaults | Description |
@@ -749,3 +750,24 @@ This will convert the caption to lowercase, remove all commas and shuffle the se
 
 `{{tags.tags#shuffle#first}}`<br>
 This will return a random tag.
+
+
+### Sub-Expressions
+With sub-expressions you can evaluate a variable and use the result as an argument to another variable or function.<br>
+They are enclosed in `[` and `]`. To use a literal `[` or `]` in a text or argument, escape it with a backslash: `\[`, `\]`
+
+Functions inside a sub-expression only affect the value of the sub-expression.
+
+A sub-expression can appear anywhere inside a `{{...}}` tag, but when it does, it must be the only element of an argument (only surrounded by whitespace but no text left or right).
+- Dynamic arguments:
+  - `{{tags.class#append: [tags.refined#shuffle] }}`
+  - `{{tags.refined#shuffle#store:shuffled}} {{tags.class#append: [load:shuffled] }}`
+- Dynamic functions:
+  - `{{tags.tags# [static:shuffle,reverse#shuffle#first] }}`<br>(Randomly choose between the `shuffle` or `reverse` function)
+  - `{{tags.tags# [tags.func] : [tags.func-arg] }}`<br>(Function and argument defined in .json)
+- Dynamic variables:
+  - `{{ [static:tags.tags,captions.caption#shuffle#first] }}`<br>(Randomly choose between `tags.tags` or `captions.caption`)
+  - `{{ [tags.var] # [tags.func] }}`<br>(Variable and function defined in .json)
+
+Sub-expressions can be nested:<br>
+`{{tags.class#append: [tags.refined# [static:shuffle,reverse#shuffle#first] ] }}`
