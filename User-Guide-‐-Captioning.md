@@ -332,7 +332,7 @@ The parameters marked with "🟉" will not strip spaces, so you may want to writ
 | Any words present | List of words | Any word(s) are present in any tag. | The first present word(s). |
 | Any strings present | List of strings 🟉 | Any string is present in any tag. | The first tag that contains any string. |
 | All tag lengths between | min length,<br>max length | Length of all tags lies between min and max (inclusive). | The minimum and maximum length across all tags. |
-| Any tag contains regex | Regex pattern | Any tag contains the regex pattern (ignores case).<br>Use `^` to anchor the pattern to the start of a tag. | Matched groups in the first tag which contains the pattern. |
+| Any tag contains regex | Regex pattern 🟉 | Any tag contains the regex pattern (ignores case).<br>Use `^` to anchor the pattern to the start of a tag. | Matched groups in the first tag which contains the pattern. |
 
 ### Actions
 The parameters take a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
