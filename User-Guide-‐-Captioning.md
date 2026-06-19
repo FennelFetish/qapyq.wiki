@@ -708,7 +708,9 @@ Since `#` and `:` have a special meaning, avoid using these characters for separ
 | `#defaultvar` | `variable` | Returns the value of `variable` when the input value is empty. |
 | `#replace` | `search text`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search text` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
 | `#replacevar` | `search text`, `variable`,<br>`count` = `-1` | Replaces the first `count` occurences of `search text` with another `variable`.<br>Example: `{{captions.caption#replacevar:car:tags.car_model:1}}` |
-| `#join` | `variable`,<br>`separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Example: `{{tags.tags#join:tags.quality:, }}` |
+| `#join` | `variable`,<br>`separator` = `, ` | Appends `separator` and another `variable` to the value, if the variable is not empty.<br>Equivalent to `#append:[variable]` (with subexpression)<br>Example: `{{tags.tags#join:tags.quality:, }}` |
+| `#append` | `text`,<br>`separator` = `, ` | Appends `separator` and `text` to the value, if the text is not empty. |
+| `#prepend` | `text`,<br>`separator` = `, ` | Prepends `text` and `separator` at the front of the value, if the text is not empty. |
 | `#noprefix` | `prefixes` = `A ,a ,An ,an ,The ,the ` | Removes the specified `prefixes` at the beginning of the value. Takes a comma-seaparated list of prefixes, case-sensitive. |
 | `#ifcontains` | `search text`,<br>`true text`=`""`,<br>`false text`=`""` | Checks if the value contains `search text` and returns `true text` if it does, `false text` otherwise. |
 | `#store` | `name` | Stores the current value as `name` and returns an empty text instead.<br>The stored value can later be loaded multiple times with `{{load:name}}`. |
