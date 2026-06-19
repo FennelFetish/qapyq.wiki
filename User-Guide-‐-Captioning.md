@@ -296,12 +296,17 @@ Conditions and actions that take a list of words as parameters will accept multi
 ### Conditions
 The text field for the first parameter takes a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
 
+The parameters marked with "🟉" will not strip spaces, so you may want to write it like this: `str1,str2,str3` (no spaces)
+
 | Condition | Parameters | True if | Captures |
 | --------- | ---------- | ----------- | -------- |
 | All tags present | List of tags | All defined tags are present in the caption. | List of present tags in the same order as in the caption. |
 | Any tags present | List of tags | At least one tag is present in the caption. | The first present tag. |
-| Some tags present | List of tags,<br>min count, max count | The number of present tags lies between min and max (inclusive). | List of present tags in the same order as in the caption. |
+| Some tags present | List of tags,<br>min count,<br>max count | The number of present tags lies between min and max (inclusive). | List of present tags in the same order as in the caption. |
 | Any words present | List of words | Any word(s) are present in any tag. | The first present word(s). |
+| Any strings present | List of strings 🟉 | Any string is present in any tag. | The first tag that contains any string. |
+| All tag lengths between | min length,<br>max length | Length of all tags lies between min and max (inclusive). | The minimum and maximum length across all tags. |
+| Any tag contains regex | Regex pattern | Any tag contains the regex pattern (ignores case).<br>Use `^` to anchor the pattern to the start of a tag. | Matched groups in the first tag which contains the pattern. |
 
 ### Actions
 The parameters take a comma-separated list of tags or words. The separator is always `,` and independent from the caption separator.
