@@ -33,6 +33,10 @@ The user interface should be scaled automatically to your display's DPI and OS s
 ## Color Scheme
 The appearance should automatically match your OS settings. If this detection fails, you can change the color scheme manually by setting `color_scheme` to either `dark` or `light`.
 
+## Color Palette
+Some system themes, like the popular Breeze theme, have unfortunate color combinations which make it hard to discern certain UI elements. Hence, qapyq defines its own color palette while preserving your system's highlight color.<br>
+To use your system colors instead, set `load_color_palette` to `false` in the config.
+
 ## Font
 For better readability, qapyq uses a monospace font throughout the interface. A default font is included (DejaVu).
 
