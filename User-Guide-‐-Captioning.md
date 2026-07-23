@@ -654,7 +654,7 @@ In this example, only the summary is displayed and saved to the `.json` file.
 
 ## Multiple conversations
 When prompts are separated by `---`, they will be sent in one conversation and the model will remember previous messages.
-To start a new conversation, use `===` instead:
+To start a new conversation with a clean history, use `===` instead:
 
 ```
 Describe the image in detail.
@@ -663,6 +663,21 @@ Describe the image using funny language.
 ```
 
 As shown in this example, these prompts also can have names.
+
+## Force start of answer (prefill)
+You can force the model to begin its answer with your custom text or even put thoughts in its mind.<br>
+For that, use `>>>` at the end of a prompt. All following lines are part of the prefill until a new prompt begins with `---` or `===`:
+
+```
+Describe the image in detail.
+>>> Wow, this is such a
+---
+Summarize your last answer.
+>>> <think>I should only write a single sentence in all CAPS.</think>
+```
+
+Prefill is currently only supported in the llama.cpp backend with GGUF models.<br>
+Note that it can deteriorate the output quality if the text doesn't align with the prompt.
 
 
 # Templates
