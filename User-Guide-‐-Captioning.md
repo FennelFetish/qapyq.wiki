@@ -704,7 +704,7 @@ To use a line break inside an argument, you can use `\n` or insert an actual new
 | `#lower` |  | Converts to lowercase |
 | `#upper` |  | Converts to uppercase |
 | `#strip` |  | Removes whitespace like space and newlines from the beginning and the end. |
-| `#oneline` |  | Removes all line separators and condenses the value to one line. |
+| `#oneline` | `separator` = ` `  | Removes all line separators and condenses the value to one line, joined by `separator`. |
 | `#default` | `text` | Returns `text` when the value is empty. |
 | `#defaultvar` | `variable` | Returns the value of `variable` when the input value is empty. |
 | `#replace` | `search text`, `replacement`,<br>`count` = `-1` | Replaces the first `count` occurences of `search text` with `replacement`.<br>Replaces all occurences when `count` is `-1`.<br>The replacement string can be empty. Does not support regex. |
