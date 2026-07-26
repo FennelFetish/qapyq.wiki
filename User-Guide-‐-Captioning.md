@@ -194,7 +194,10 @@ In the same menu as the save and load options, there is a checkbox called `Show 
 
 Apart for previewing the rules, this is also useful for checking captions without having "Auto Apply" enabled. There's less clutter after the banned tags are removed and similar tags are combined, and with sorting enabled it is much easier to see what is missing and what is wrong.
 
-When you hover the mouse over a tag in the preview, the associated tags are highlighted in the text and bubbles. This makes finding the separate parts of a combined tag easier.
+When you hover the mouse over a tag in the preview, the associated tags are highlighted in the text and bubbles. This helps with finding the separate parts of a combined tag.
+
+`Left click` to select the first associated tag in the caption text.<br>
+`Middle click` to remove all associated tags.
 
 
 ## Groups
