@@ -160,6 +160,8 @@ After fixing the selection by clicking with the mouse once, the selection rectan
   - Click on the selection or press `Ctrl+E` to export the cropped image.
 
 Pressing the `right mouse button` will open a context menu for quick access to size presets.<br/>
+While the menu is open, you can cycle through the size presets with the `mouse wheel`.<br/>
+The menu auto-closes when you move the mouse away from it.
 
 Pressing the `middle mouse button` (or clicking the Swap button) will swap the target size from vertical to horizontal or vice versa.<br>
 When another size preset is selected, this orientation is kept.
