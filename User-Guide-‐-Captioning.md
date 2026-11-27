@@ -207,6 +207,7 @@ The groups serve multiple purposes:
   - define which tags are mutually exclusive.
   - define which tags are combined into one.
 * They define the color used for text highlighting.
+* And they may define custom thresholds for tag generation.
 * Click on a group-tag to quickly toggle tags in the caption.
 
 As a help for building groups, you can auto-generate tags and then use the list of tags in the Stats Window. There, you can right-click on a tag and add it to a group.
@@ -259,6 +260,17 @@ Result: `black denim pants`, `short blue hair`, `hair bun`, `striped pants`
 
 Note how `striped pants` was not included in the resulting tag because it is not part of the group.<br>
 `hair bun` was not included because the last word is different.
+
+### Tag Generation Overrides
+Each group can define a separate threshold for generating tags. This threshold will be used for all tags which are part of the group, if the model recognizes them.
+
+Use a low threshold with "Only Best Match" when you always want to generate the best matching composition tag (full body, cowboy shot, etc.), for example. Or lower the threshold to make your dataset's core concepts more likely to appear, without affecting the accuracy of other tags.
+
+The UI elements are hidden by default. To enable them, click the `☰`-menu next to the "Add Group" button and select "Show Tag Generation Overrides". Each group will then show an additional row of controls below its name.
+The mouse wheel is disabled to prevent accidental changes when scrolling the panel.
+
+These overrides are included when saving a caption rules preset. In the Model Settings Window (Tags tab) you can set the path to a saved preset so it uses the settings when generating tags. The "Generate" tab in the Caption Window can use the settings from the groups directly.<br/>
+When loading a tagging model, the recognized tags and thresholds are logged to the console.
 
 ### Wildcards
 Wildcards are lists of words that can be added to group-tags, acting like a shortcut for adding multiple tags at once. A good example would be color: I have many groups for colored clothing. Adding all the colors to each type of clothing is a hassle and it uses a lot of space.
