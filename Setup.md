@@ -2,6 +2,10 @@
 
 See [Setup](https://github.com/FennelFetish/qapyq?tab=readme-ov-file#setup) in the readme.
 
+If you encounter errors during setup, you can try deleting the `.venv` folder that was created inside the qapyq folder, then run the setup script again.
+
+Deleting the `.venv` folder is also needed to switch between Python versions. When changing the compute platform, it might also be safer to delete the `.venv` and reinstall from scratch.
+
 ## Troubleshooting
 
 ### No space left on device
@@ -94,9 +98,9 @@ These are the common categories in Danbooru and e621 lists:
 
 
 # Window positioning on Wayland
-Size and position of all windows are saved and restored when qapyq starts. When using a Wayland display server on Linux however, global positioning of windows is not allowed.
+Size and position of all windows are saved and restored when qapyq starts. When using a Wayland display server on Linux however, restoring the positions of windows is not allowed.
 
-To enable window positioning on Wayland, you can apply one of these fixes:
+To restore window positions on Wayland, you can apply one of these fixes:
 
 ### A) Fallback to XWayland
 Set this environment variable before executing qapyq's run script:<br>
@@ -109,12 +113,12 @@ On KDE you can create window rules for remembering the window positions.
 2. Create a new rule
    - There's a `Detect Window Properties` button that you can use to auto-fill values for a window.
 3. Open qapyq and use `Detect Window Properties` on qapyq's Main Window.
-   - Use the detected window class (for example `python3.12 python3`)
+   - Use the detected window class and change it to `Substring match`: `python3`
    - Make sure "Match whole window class" is set to "Yes".
 4. Manually set these values:
    - Window types: Normal window
    - Window title: Regular expression<br>
-     `^((?!Caption|Gallery|Stats|Batch).)*qapyq$`
+     `^((?!Caption|Gallery|Stats|Batch|Model Settings).)*qapyq$`
 5. Add a property:
    - Position: Remember
 6. Save this rule
@@ -128,53 +132,152 @@ Then go back to the list of window rules and duplicate this rule.
 
 
 # Model Setup
-To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the burger menu in the top left corner of the Main Window.
+To use automated captioning and masking, you first have to create presets for the AI models in the Model Settings, accessible via the `☰`-menu in the top left corner of the Main Window.
 
 qapyq makes no internet connections (except during the setup script) and does not automatically download models.<br>
 Models need to be downloaded manually from https://huggingface.co. Some links to the model download pages are listed in the [Readme](https://github.com/FennelFetish/qapyq?tab=readme-ov-file#supported-models).
 
 An exception is the `transparent-background` package for the "InSPyReNet RemBg" backend. When running this backend, it will attempt to download the model if it couldn't find it locally. It will also compile the model and create a new file next to it.
 
-For some models, you have to enter a path to a file in the Model Settings. For other models, you have to enter a folder. Use the `Choose` button - the dialog tells you what the backend expects.
 
-- GGUF vision models (for llama.cpp) consist of a single `.gguf` file + a multi-modal projector model (mmproj...gguf).
-- The WD and PixAI tagging models need the `.onnx` file + the `selected_tags.csv`.
-  - The CSV file is the same for all WD variants.
-- Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.
-  - Models made for Adetailer should work too, since Adetailer also uses YOLO.
-- Embedding models for the ONNX backend need the folder with the configuration files + a text model and vision model in `.onnx` format.
-  - The linked pages provide ONNX models in different sizes. I suggest using the largest text model and the fp16 vision model.
-  - If there's a `.onnx` and `.onnx_data` file, you'll need both. Choose the `.onnx` file in qapyq's Model Settings.
-- All other models (transformers, torch) need the whole folder with all the files.
-  - I haven't fully tested which files are necessary for each model, but generally, you don't have to download screenshots or examples.
-  - Some model weights are available in multiple formats. In that case you generally only need one of the files. If available, take the `.safetensors` file.
-  - Avoid using `.` (dot) in folder names for transformers models. Apparently there are issues with loading and the resulting error message is misleading.
+## Required Model Files
+The `Backend` options in the Model Settings show which inference library they use in parentheses. Each library expects different file formats.
+
+For some models, you have to enter a path to a single file in the Model Settings. For other models, you have to enter a folder.<br>
+This is not always consistent for a library. Use the `Choose` button - the dialog tells you in its title what the backend expects.
+
+The following sections describe the expected files per library.
+
+### Files for llama.cpp Backends (GGUF)
+GGUF vision models are available in different quantizations. For best speed, choose one that fits your GPU. The total file size is a good estimate of how much memory it takes, but leave some space for context and your desktop (2-3 GB).
+
+You'll need:
+- One `.gguf` file.
+  - Sometimes there are multiple shards with names like `001-of-002.gguf`. Place them into the same folder and choose the first file in the Model Settings.
+  - Note that the second shard for `Qwen4-35B-A3B` stays on the disk and does not consume RAM or VRAM.
+- One multi-modal projector model: `mmproj...gguf`
+  - Choose `FP16`/`BF16` for faster encoding. `FP32` is slightly more accurate but slower.
+
+LLMs for Batch Transform don't need the `mmproj` file.<br>
+You can also load vision models in the LLM tab, just without the projector.
+
+To speed up inference with the "Draft Tokens" setting (speculative decoding), the model must include MTP layers. The linked Qwen 3.8/4 GGUF files from unsloth include these.
+
+### Files for Torch / Transformers Backends
+Both these libraries usually load a folder and need multiple or all the files that are listed on the download page, including:
+- Model weights (`.safetensors`/`.bin`/`.pt`)
+  - Some models are available in multiple formats. In that case you generally only need one of the files. If available, take the `.safetensors` file.
+- Configuration (`.json`/`.txt`/`.jinja`)
+- And possibly Python code (`.py`)
+
+Download these files into the same folder.<br>
+Avoid using `.` (dot) in folder names for transformers models. Apparently there are issues with loading and the resulting error message is misleading.
+
+I haven't fully tested which files are necessary for each model, but generally, you don't need docs (`.md`), images or examples.<br>
+For the tagging models specifically:
+
+| Tagging Backend                     | Required Files |
+|-------------------------------------|----------------|
+| JoyTag <sup>(torch)</sup>           | `config.json`, `model.safetensors`, `top_tags.txt` |
+| PixAI 1.0 <sup>(transformers)</sup> | `config.json`, `model.safetensors`, `preprocessor_config.json`, `tagger_pipeline.py` |
+
+### Files for ONNX Backends
+ONNX models are used for tagging, masking and embeddings (semantic sorting).<br>
+
+#### ONNX Tagging Models
+The `WD` and `PixAI 0.9` backends need:
+- One `.onnx` model file.
+- The tag list: `selected_tags.csv`
+
+The CSV file is the same for all WD variants. PixAI uses a different tag list.
+
+#### ONNX Masking Models
+The `SAM3` backend expects 3 ONNX files in the same folder. Download one of each: `decoder`, `image_encoder`, `language_encoder`<br>
+Take the `fused_fp16` variants for CUDA, `fp16` for GPU inference generally, and FP32 for CPU (no special suffix in the filename).<br>
+If you place multiple variants into the same folder, the loader will prioritize in the above order.
+
+For YOLO, see below (ultralytics).
+
+#### ONNX Embedding Models
+Embedding models for the ONNX backend need:
+- The whole folder with the configuration and tokenizer files (`*.json`, `tokenizer.model`).
+- One ONNX vision model: `vision_model_fp16.onnx`
+- One ONNX text model: `text_model.onnx`
+- If there's an `.onnx` and `.onnx_data` file, you'll need both.
+  - Choose the `.onnx` file in qapyq's Model Settings.
+
+The linked pages provide ONNX models in different sizes. I suggest using the FP16 vision model and the largest text model, since the latter is fast and only used once for encoding the prompt.
+
+### Files for the Ultralytics Backend (Masking)
+Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.<br>
+
+Search for [object detection](https://huggingface.co/models?pipeline_tag=object-detection) models on huggingface.<br>
+Models made for Adetailer should work too, since Adetailer also uses YOLO.
+
+### Files for the Spandrel Backend (Image Upscaling)
+The upscale models are single files and come in different formats: `.safetensors`, `.pth` and possibly others.<br>
+For a list of supported architectures, check the [spandrel](https://github.com/chaiNNer-org/spandrel#model-architecture-support) documentation.
+
 
 ## Prequantized Models (AWQ/GPTQ)
 These should work, but the required packages are not installed by default.
 Installing those requires downgrading torch and CUDA versions and may have to be built from source.
 
+
 ## Configuration
 
 ### Caption / LLM
-Visual models consists of a LLM and a visual part, which translates the image into something the LLM can understand. These models may require a great amount of video memory (VRAM). To reduce VRAM usage, you can enable quantization and/or load layers into your normal RAM on the CPU side. The more layers are loaded to the GPU, the faster the model will work. Support for quantization and layer offloading depends on the model and its version.
+Visual models consists of an LLM and a visual part, which translates the image into something the LLM can understand. These models may require a great amount of video memory (VRAM). To reduce VRAM usage, you can use quantization and/or load layers into your normal RAM on the CPU side. The more layers are loaded to the GPU however, the faster the model will work. 
 
-The available quantization options can compress the model's weights to 4 or 8 bits. This will reduce the quality of the output, though quantized large models might still perform better than smaller models. The inference speed with quantization depends on hardware support.
+`LLM GPU Layers` accepts relative values from `0%` (only CPU) to `100%` (fully loaded to GPU). While loading the model, the actual number of layers is logged to the console. The values may be different for each model.
 
-The Model Settings allow to specify the number of layers that should be loaded into the GPU's VRAM. It accepts relative values from `0%` (only CPU) to `100%` (fully loaded to GPU). While loading the model, the actual number of layers is logged to the console. The values may be different for each model.
+Use your OS' system monitor or your GPU driver's control panel to see the VRAM usage and adjust the settings accordingly.
 
-Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM on the GPU and offload some visual layers to the CPU first by reducing the `%` value in the Model Settings.
+#### llama.cpp Backend
+Choose the backend that matches the model so it uses the right settings for inference. Try the `Generic GGUF` backend if no dedicated backend exists.
 
-Use your OS' system monitor or your GPU driver's control panel to see the VRAM usage and adjust the layer settings accordingly.
+The llama.cpp backend uses a fixed context size which directly influences VRAM usage. To fit a model on your GPU, `Context Length` should be the first thing to tune. A size of 3072-4096 should be enough for 1-2 megapixel images, and lower values may be faster. Larger input (massive prompts or videos), thinking mode or multi-turn conversations with long answers will need more.
+
+For GGUF Mixture-of-Experts models you can keep some experts on the CPU to save VRAM (increase `MoE CPU Layers` one-by-one). This runs faster than reducing `LLM GPU Layers`. `Batch Size` affects input processing speed and VRAM too. Try different combinations of these settings until the model fits and you get the best end-to-end speed for your prompts.
+
+For models that include MTP layers (Qwen 3.8 and 4), increase `Draft Tokens` to 2-4 to enable speculative decoding which provides a large speed boost. Adjust it one-by-one and watch the logged timings and acceptance rate in the console. The `Batch Size` setting seems particularly relevant with speculative decoding.
+
+#### Transformers Backend
+The transformers backend loads models in BF16 if supported, or FP16 otherwise. For CPU inference it's always FP32.
+
+The available quantization options can compress the model's weights to 4 or 8 bits. This will reduce the quality of the output, though quantized large models might still be more accurate than smaller models in 16 bit. The inference speed with quantization depends on library/hardware support.
+
+The transformers backend additionally allows to load some visual layers to the CPU instead of the GPU.<br>
+Most time is usually spent generating the text. Encoding the image is faster. So when VRAM is short, it makes sense to keep the LLM fully on the GPU and reduce `Vis GPU Layers` first in the Model Settings.
+
+Support for quantization and layer offloading depends on the model and its version.
+
+#### Sampling Settings
+Each model may prefer different settings for `Temperature`, `Top K`, the penalties, etc. The defaults work, but check the model's documentation on huggingface for their optimal values which may affect accuracy. Note however, the presented values are not necessarily the best. E.g. with grounding tags, increasing `Presence Penalty` might have a detrimental effect since llama.cpp includes the prompt in its 64-token window for penalties.
+
+#### Examples for 24GB VRAM
+RTX 4090, AMD Ryzen 9 5950X 16C32T, 64GB DDR4 RAM @ 3800 MT/s, PCIe v4.0 NVMe<br>
+The following configurations use around 22GB on top of ~2GB that the desktop + browser uses.<br>
+`tok/s` shows the rough magnitude of effective tokens per second for reference, 1MP image, includes processing.
+
+| Model                  | mmproj | Context | LLM GPU Layers | MoE CPU Layers | Draft Tokens | Threads | Batch Size | tok/s |
+|------------------------|--------|---------|----------------|----------------|--------------|---------|------------|-------|
+| Qwen3.6 35B-A3B Q4_K_M | BF16   | 4096    | 100%           | 3              | -            | 15      | 832        | ~90
+| Qwen3.8 27B Q5_K_XL    | BF16   | 3072    | 100%           | -              | 2            | 15      | 512        | ~50
+| Qwen4 35B-A3B IQ4_XS   | FP16   | 4096    | 100%           | 0              | 2            | 15      | 832        | ~130
+
 
 ### Tags
 
-These models output all the known tags together with a confidence score. The `threshold` setting defines how to filter the tags: Only tags with a confidence score above the threshold are kept.
+Tagging models output all the known tags together with a confidence score. The `threshold` setting defines how to filter the tags: It keeps only the tags with a score above the threshold, then sorts them by score with the most confident tags first.
 
+The thresholds default to a model's recommended values.<br>
 If your results contain lots of inaccurate tags, try raising the threshold a bit. If you want to include more uncertain tags, lower the threshold.
 
-The WD models can also find character tags and a SFW rating for the image. These tags are prepended at the front of the output.<br>
-When "Only Best Match" is enabled for the character tags, it will only output the character tag with the best score (if it lies above the threshold).
+Some models group their tags into categories, like characters or SFW rating. qapyq sorts each category individually and merges them in the displayed order with rating and characters at the front.<br>
+When "Only Best Match" is enabled for a category, it will only output the tag with the best score (if it lies above the threshold).
+
+You can override the threshold for each of your groups in the Caption Window. Tags that you've added to the group then use the overridden value, but are still sorted with the original category. See [Tag Generation Overrides](https://github.com/FennelFetish/qapyq/wiki/User-Guide-%E2%80%90-Captioning#tag-generation-overrides).
 
 #### Adaptive Threshold
 MCUT is a simple yet efficient algorithm used for classification problems that finds the biggest gap in scores. For example, when tags with the scores `0.9, 0.8, 0.5, 0.4` are returned, MCUT will define a dynamic threshold in the middle between 0.8 and 0.5.<br>
@@ -186,23 +289,31 @@ For example: `0.9, 0.8 | 0.5, 0.4, 0.3 | 0.1` (3 clusters separated by `|`)
 Which clusters are included in the output depends on the selected threshold and mode:
 - "Adaptive Strict" excludes the whole cluster when some of its tags have a score below the threshold.
   - In the example above, a threshold of 0.35 would exclude the second cluster, because it ends with 0.3.
+  - Thus, this mode would *raise* the defined threshold to 0.65.
 - "Adaptive Lax" will include this cluster, even when some scores are below the threshold.
   - In the example above, a threshold of 0.35 would include the second cluster, because it starts with 0.5.
+  - Thus, this mode would *lower* the defined threshold to 0.2.
 
-All tags of the best cluster are always included when an adaptive mode is selected. A threshold of 1.0 for both modes is equivalent to the original MCUT.
+Adaptive thresholds are computed across all scores, not per-category. All tags of the best cluster are always included when an adaptive mode is selected. A threshold of 1.0 for both modes is equivalent to the original MCUT.
+
 
 ### Mask
 
-Some models, like YOLO detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.<br/>
+Some models, like `YOLO` detection models, can detect various "classes" (types of objects, like person, face, hand, car, etc.). The list of supported classes should be part of the model's documentation. If it doesn't mention the classes, it might only support one class.<br/>
 The "Detect" operation in the Mask Tool has a "Retrieve" button which can load the classes directly from a model.
 
 Often, we're only interested in a few of the classes. Put these classes into the text box and separate them with comma. You can create presets using the same model, but for different classes.<br/>
 If the text box is empty, all detections are added to the mask.
 
+For using a multi-modal LLM for detection (i.e. `Qwen`), you first have to create a caption preset, then reuse that preset in the Mask tab. The sampling settings are ignored and it will use greedy sampling for detection tasks. Use any word or short sentence for the classes.
+
+`SAM3` prefers short noun phrases like "man", "dark hair" or "left arm".
+
+
 ### Embedding
 Embedding models encode images and text prompts into feature vectors, each around 3-6 KB in size. The image features are cached to disk with hashed filenames inside the `qapyq/.cache/embedding` folder. Each `.npy` file corresponds to a folder. Simply delete the `.cache` folder to clear the cache.
 
-I recommend SigLIP2 (giant-opt-384) with the ONNX backend: It loads and processes faster, it only loads the required model (text/vision), and the models are available with different quantizations.
+I recommend SigLIP2 (giant-opt-384) with the ONNX backend: It loads and processes faster than the transformers backend, it only loads the required model (text/vision), and the models are available with different quantizations.
 
 #### Prompt Templates
 To better extract the meaning, text prompts are augmented with templates. This means, when we enter for example "a cat" to sort the images by their "catness", the average of multiple text embeddings is used:
@@ -250,27 +361,26 @@ The Patch Aggregate setting only affects Multi Patch processing.
 
 When changing the processing strategy, new image embeddings are created and cached to a different folder.
 
-## Known Issues
-* For Ovis-1.6 to run multiple times, I had to make these changes to the model's code: [GitHub Issue](https://github.com/AIDC-AI/Ovis/issues/31#issuecomment-2395469771)
-* InternVL2 doesn't follow system prompts well.
-* InternVL2-26B couldn't see the images and only wrote about its hallucinations.
-* Qwen2VL raises out-of-memory error when visual layers are offloaded to CPU, or when describing very large images.
-* The onnx version of RMBG-2.0 issued warnings and was very slow. The transformers version works well.
 
-## Example Configuration
+# Model Loading and VRAM Management
+Inference runs in a subprocess so a hard crash doesn't take the GUI with it. Quitting the inference subprocess frees all VRAM.
 
-### Model Settings for 24GB VRAM
+When switching between models of the same type, the subprocess will restart to free VRAM for the new model.<br>
+Loading a second LLM or a second tagging model will restart the subprocess, so you cannot load two of them at the same time on the same host. But when loading a model of a different type, it keeps the other models loaded.
 
-| Model | Quantization | LLM GPU Layers | Visual GPU Layers |
-| ----- | ------------ | -------------- | ----------------- |
-| InternVL2 1B-8B | None | 100% | 100% |
-| InternVL2 40B | NF4 | 100% | 0% |
-| MiniCPM-V-2.6 32K Context | Q8 / f16 | 100% | 100% |
-| Molmo-7B-D | None | 100% | 100% |
-| Ovis1.6-Gemma2-9B | None | 100% | 0% |
-| Qwen2-VL 2B/7B | None | 100% | 100% |
+The exception are masking and upscale models: You can load multiple masking models and use them in the same macro, or load multiple upscale models for different scaling levels.
 
-I haven't tried InternVL-2-76B or Qwen2-VL-72B.
+- **Possible**:
+  - LLM + tagging model + embedding model + VAE + multiple masking models + multiple upscale models
+- **Forces restart** and unloads all models:
+  - LLM → LLM
+  - PixAI Tagger → WD
+  - Flux VAE → SDXL VAE
+  - siglip2-so400 → siglip2-giant-opt
+
+If loading a model fails, press `Ctrl+R` to clear VRAM and try again.<br>
+The Main Window's menu has an option `Terminate Inference` which will immediately abort any loading or running tasks and kill the subprocess.
+
 
 # Host Setup for Remote Inference
 qapyq supports running inference on remote machines over SSH. For this, you need to:
@@ -286,12 +396,14 @@ qapyq supports running inference on remote machines over SSH. For this, you need
 
 Communication between the qapyq GUI and the remote host works exclusively through pipes over the secure SSH connection.
 
-When starting a task, images are uploaded and the remote host caches them only in memory until it is processed. The number of images which are uploaded in advance and kept in the cache can be configured with the "Queue Size" option in the Hosts Window. A size of 2-3 seems best for Gigabit LAN connections.
+When starting a task, images are uploaded and the remote host caches them only in memory until they are processed. The number of images which are uploaded in advance and kept in the cache can be configured with the "Queue Size" option in the Hosts Window. A size of 2-3 seems best for Gigabit LAN connections.
 
 Multiple hosts can be used in the same task, which scales well and speeds up the task considerably. Images are queued to all hosts that are selected in the Hosts Window.<br/>
-Alternatively, only one host can be activated before starting a task, which keeps other hosts available for other tasks.
+Alternatively, you can activate a single host before starting a task, which keeps other hosts available for other tasks or another model of the same type.
 
 Speedup can also be achieved by increasing the "Process Count" setting and spawning multiple processes on one machine for the same GPU, if the VRAM allows for it.
+
+When updating qapyq, remember to also update it on remote hosts to ensure the backends and protocol are compatible with the UI.
 
 ## Commands
 Below are a few example commands which you can enter in the Hosts Window.<br/>
