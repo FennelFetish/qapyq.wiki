@@ -143,7 +143,7 @@ An exception is the `transparent-background` package for the "InSPyReNet RemBg" 
 ## Required Model Files
 The `Backend` options in the Model Settings show which inference library they use in parentheses. Each library expects different file formats.
 
-For some models, you have to enter a path to a single file in the Model Settings. For other models, you have to enter a folder.<br>
+For some models, you have to enter a path to a single file in the Model Settings. For other models, you have to enter a folder.
 This is not always consistent for a library. Use the `Choose` button - the dialog tells you in its title what the backend expects.
 
 The following sections describe the expected files per library.
@@ -165,15 +165,16 @@ To speed up inference with the "Draft Tokens" setting (speculative decoding), th
 
 ### Files for Torch / Transformers Backends
 Both these libraries usually load a folder and need multiple or all the files that are listed on the download page, including:
-- Model weights (`.safetensors`/`.bin`/`.pt`)
-  - Some models are available in multiple formats. In that case you generally only need one of the files. If available, take the `.safetensors` file.
-- Configuration (`.json`/`.txt`/`.jinja`)
-- And possibly Python code (`.py`)
+- Model weights: `.safetensors`/`.bin`/`.pt`
+  - Some models are available in multiple formats. In that case you generally only need one of the files.
+  - If available, take the `.safetensors` file.
+- Configuration: `.json`/`.txt`/`.jinja`
+- And possibly Python code: `.py`
 
 Download these files into the same folder.<br>
 Avoid using `.` (dot) in folder names for transformers models. Apparently there are issues with loading and the resulting error message is misleading.
 
-I haven't fully tested which files are necessary for each model, but generally, you don't need docs (`.md`), images or examples.<br>
+I haven't fully tested which files are necessary for each model, but generally, you don't need docs (`.md`), images or examples.
 For the tagging models specifically:
 
 | Tagging Backend                     | Required Files |
@@ -192,9 +193,10 @@ The `WD` and `PixAI 0.9` backends need:
 The CSV file is the same for all WD variants. PixAI uses a different tag list.
 
 #### ONNX Masking Models
-The `SAM3` backend expects 3 ONNX files in the same folder. Download one of each: `decoder`, `image_encoder`, `language_encoder`<br>
-Take the `fused_fp16` variants for CUDA, `fp16` for GPU inference generally, and FP32 for CPU (no special suffix in the filename).<br>
-If you place multiple variants into the same folder, the loader will prioritize in the above order.
+The `SAM3` backend expects 3 ONNX files in the same folder:
+- Download one of each: `decoder`, `image_encoder`, `language_encoder`
+- Take the `fused_fp16` variants for CUDA, `fp16` for GPU inference generally, and FP32 for CPU (no special suffix in the filename).
+- If you place multiple variants into the same folder, the loader will prioritize in the above order.
 
 For YOLO, see below (ultralytics).
 
@@ -210,8 +212,7 @@ The linked pages provide ONNX models in different sizes. I suggest using the FP1
 
 ### Files for the Ultralytics Backend (Masking)
 Ultralytics/YOLO detection models usually come as single files in `.onnx` or `.pt` format.<br>
-
-Search for [object detection](https://huggingface.co/models?pipeline_tag=object-detection) models on huggingface.<br>
+Search for [object detection](https://huggingface.co/models?pipeline_tag=object-detection) models on huggingface.
 Models made for Adetailer should work too, since Adetailer also uses YOLO.
 
 ### Files for the Spandrel Backend (Image Upscaling)
